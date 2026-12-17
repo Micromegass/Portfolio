@@ -1,16 +1,14 @@
 ---
 interface Props {
-  eyebrow: string;
   title: string;
   intro?: string;
   centered?: boolean;
 }
 
-const { eyebrow, title, intro, centered = false } = Astro.props;
+const { title, intro, centered = false } = Astro.props;
 ---
 
 <div class:list={['section-head', { 'section-head--center': centered }]} data-reveal>
-  <span class="eyebrow">{eyebrow}</span>
   <h2>{title}</h2>
   {intro && <p class="lead">{intro}</p>}
 </div>

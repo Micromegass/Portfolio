@@ -174,7 +174,7 @@ export const de: SiteContent = {
       navLabel: 'Relaunch',
       cardTitle: 'Website-Relaunch & Modernisierung',
       cardDesc:
-        'Ihre Seite sieht aus wie 2014 und lädt auch so. Wir bauen sie neu — gleiches Unternehmen, aktueller Stand.',
+        'Ihre Seite sieht aus wie 2014 und lädt auch so. Wir bauen sie neu — gleiches Unternehmen, aktueller Stand, auf Wunsch mit eigenem Redaktionssystem.',
       eyebrow: 'Leistung 01',
       title: 'Eine Website, die endlich zu Ihrem Unternehmen passt.',
       lead: 'Die meisten Firmenwebsites wurden vor Jahren gebaut, von jemandem, der längst weitergezogen ist. Sie laden langsam, brechen auf dem Handy und schicken Kunden still und leise zur Konkurrenz. Wir bauen sie von Grund auf neu — für Praxen, Handwerksbetriebe, Kanzleien und Einzelhandel in Fürth, Nürnberg und der Metropolregion, und remote für Kunden überall.',
@@ -184,7 +184,7 @@ export const de: SiteContent = {
       },
       solution: {
         title: 'Was wir dagegen tun',
-        body: 'Wir behalten, was Ihr Unternehmen ausmacht, und bauen alles drumherum neu: klare Struktur, ehrliche Texte, schneller moderner Code und ein Design, das jahrelang aktuell aussieht statt monatelang. Ihre Inhalte kommen mit, Ihre Rankings bleiben geschützt, und die neue Seite ist so gebaut, dass auch jemand ohne Technikhintergrund sie pflegen kann.',
+        body: 'Wir behalten, was Ihr Unternehmen ausmacht, und bauen alles drumherum neu: klare Struktur, ehrliche Texte, schneller moderner Code und ein Design, das jahrelang aktuell aussieht statt monatelang. Ihre Inhalte kommen mit, Ihre Rankings bleiben geschützt, und die neue Seite ist so gebaut, dass auch jemand ohne Technikhintergrund sie pflegen kann. Wenn Sie Texte, Angebote oder Öffnungszeiten selbst ändern möchten, bauen wir die Seite mit einem eigenen Content-Management-System — zugeschnitten auf Ihre Inhalte, ohne Ballast, den Sie nie brauchen.',
       },
       includesLabel: 'Enthalten',
       includes: [
@@ -215,7 +215,7 @@ export const de: SiteContent = {
         },
         {
           q: 'Können wir die Seite danach selbst bearbeiten?',
-          a: 'Ja. Wir klären vorab, welche Bereiche Sie selbst ändern möchten, richten die Seite entsprechend ein und zeigen es Ihnen bei der Übergabe.',
+          a: 'Ja. Wir klären vorab, welche Bereiche Sie selbst ändern möchten. Für ein paar Textzeilen reicht eine einfache Lösung; wenn Sie Inhalte regelmäßig pflegen, bauen wir die Seite mit einem eigenen Content-Management-System: Seiten, Angebote, Öffnungszeiten oder Team als übersichtliche Formulare, sonst nichts zu lernen. Das Bettenfachgeschäft Betten Bauernfeind etwa bekommt eines für seine Angebote und Öffnungszeiten. Bei der Übergabe zeigen wir Ihnen alles. Eine Seite mit eigenem Redaktionssystem braucht ein Backend und wird deshalb individuell angeboten, nicht zu den Festpreisen.',
         },
         {
           q: 'Was kostet das?',
@@ -387,7 +387,7 @@ export const de: SiteContent = {
         key: 'bauernfeind',
         client: 'Betten Bauernfeind',
         sector: 'Bettenfachgeschäft · Fürth',
-        desc: 'Relaunch für ein Fürther Familiengeschäft mit über 70 Jahren Geschichte: Betten, Matratzen und Lattenroste, eigene Bettfedernreinigung und Nähatelier. Angebote und Öffnungszeiten pflegen die Inhaber selbst in einem einfachen Redaktionssystem. Keine Cookies für Besucher, kein Tracking.',
+        desc: 'Relaunch für ein Fürther Familiengeschäft mit über 70 Jahren Geschichte: Betten, Matratzen und Lattenroste, eigene Bettfedernreinigung und Nähatelier. Angebote und Öffnungszeiten können die Inhaber selbst ändern, in einem Content-Management-System, das für ihr Geschäft gebaut ist. Keine Cookies für Besucher, kein Tracking.',
         status: 'Startet in Kürze',
         imageAlt: 'Startseite der neuen Website von Betten Bauernfeind: das handgeschriebene Logo und schwebende Federn auf nachtblauem Grund',
       },
@@ -711,7 +711,7 @@ export const de: SiteContent = {
         name: 'Etwas Komplexeres',
         price: null,
         priceNote: '',
-        desc: 'Web-Apps mit echtem Backend, Kundenportale, Buchungssysteme, Onlineshops oder eine Website mit unserem eingebauten KI-Assistenten. Solche Projekte sind nicht vergleichbar — deshalb tun wir nicht so, als hätten sie einen Listenpreis.',
+        desc: 'Web-Apps mit echtem Backend, Kundenportale, Buchungssysteme, Onlineshops, Websites mit eigenem Content-Management-System oder eine Website mit unserem eingebauten KI-Assistenten. Solche Projekte sind nicht vergleichbar — deshalb tun wir nicht so, als hätten sie einen Listenpreis.',
         timeLabel: 'So läuft es',
         time: 'Kostenloses Erstgespräch, dann ein Festpreis',
         includesLabel: 'So kalkulieren wir',

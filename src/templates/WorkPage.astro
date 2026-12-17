@@ -27,7 +27,7 @@ const w = c.work;
 
   <section class="band band--curve" data-tone="light">
     <div class="wrap">
-      <SectionHead eyebrow={w.casesEyebrow} title={w.casesTitle} intro={w.casesIntro} />
+      <SectionHead title={w.casesTitle} intro={w.casesIntro} />
       <div class="cases" data-reveal-group>
         <CaseCard locale={locale} caseKey="kreisel" as="h3" />
         <CaseCard locale={locale} caseKey="physio" as="h3" />
@@ -38,7 +38,7 @@ const w = c.work;
 
   <section class="band" data-tone="light">
     <div class="wrap">
-      <SectionHead eyebrow={w.buildsEyebrow} title={w.buildsTitle} intro={w.buildsIntro} />
+      <SectionHead title={w.buildsTitle} intro={w.buildsIntro} />
       <div class="builds" data-reveal-group>
         {w.builds.map((build) => <BuildCard locale={locale} build={build} as="h3" />)}
       </div>

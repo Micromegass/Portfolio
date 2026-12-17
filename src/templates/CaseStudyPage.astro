@@ -240,7 +240,9 @@ const nextPage = casePage(nextKey);
   .outcomes__list li {
     position: relative;
     padding-left: 1.7em;
-    color: var(--fg-mute);
+    /* The box is always the contrast surface, whatever the page tone, so its
+       muted text must come from that surface too (--fg-mute measured 2.7:1). */
+    color: var(--on-contrast-mute);
   }
 
   .outcomes__list li::before {

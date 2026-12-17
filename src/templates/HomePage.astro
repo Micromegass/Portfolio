@@ -30,7 +30,6 @@ const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
     <div class="wrap">
       <div class="hero__grid">
         <div data-hero-seq>
-          <span class="eyebrow">{h.eyebrow}</span>
           <h1 class="hero__headline">
             {h.headline[0]}<br /><em>{h.headline[1]}</em>
           </h1>
@@ -60,7 +59,7 @@ const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
   <!-- Services -->
   <section class="band band--curve" data-tone="light">
     <div class="wrap">
-      <SectionHead eyebrow={h.services.eyebrow} title={h.services.title} intro={h.services.intro} />
+      <SectionHead title={h.services.title} intro={h.services.intro} />
       <div class="services" data-reveal-group>
         {
           servicePages.map((key, i) => (
@@ -84,7 +83,7 @@ const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
   <!-- Work -->
   <section class="band" data-tone="light">
     <div class="wrap">
-      <SectionHead eyebrow={h.work.eyebrow} title={h.work.title} intro={h.work.intro} />
+      <SectionHead title={h.work.title} intro={h.work.intro} />
       <div class="cases" data-reveal-group>
         <CaseCard locale={locale} caseKey="kreisel" />
         <CaseCard locale={locale} caseKey="ikuna" />
@@ -96,7 +95,6 @@ const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
   <section class="band" data-tone="light">
     <div class="wrap">
       <SectionHead
-        eyebrow={c.work.buildsEyebrow}
         title={c.work.buildsTitle}
         intro={c.work.buildsIntro}
       />
@@ -112,7 +110,7 @@ const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
   <!-- Process -->
   <section class="band" data-tone="light">
     <div class="wrap">
-      <SectionHead eyebrow={h.process.eyebrow} title={h.process.title} />
+      <SectionHead title={h.process.title} />
       <ol class="steps" data-reveal-group>
         {
           h.process.steps.map((s, i) => (
@@ -158,7 +156,7 @@ const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
     height: 58rem;
     top: -32rem;
     right: -18rem;
-    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 62%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 8%, transparent), transparent 62%);
     pointer-events: none;
   }
 
@@ -277,7 +275,7 @@ const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
   }
 
   .step {
-    border-top: 2px solid var(--accent);
+    border-top: 1px solid var(--line);
     padding-top: var(--space-3);
   }
 

@@ -70,7 +70,7 @@ const langLinks = alternates(page).map(({ locale: l, path }) => ({
 
       <ThemeToggle locale={locale} />
 
-      <a class="button button--primary header__cta" href={href('contact', locale)}>{c.nav.cta}</a>
+      <a class="button button--ghost header__cta" href={href('contact', locale)}>{c.nav.cta}</a>
 
       <button
         class="burger"

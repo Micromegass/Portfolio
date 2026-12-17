@@ -177,7 +177,7 @@ export const en: SiteContent = {
       navLabel: 'Relaunch',
       cardTitle: 'Website relaunch & modernisation',
       cardDesc:
-        'Your site looks like 2014 and loads like it too. We rebuild it — same business, current standards.',
+        'Your site looks like 2014 and loads like it too. We rebuild it — same business, current standards, and if you like an editing system you run yourself.',
       eyebrow: 'Service 01',
       title: 'A website that finally matches your business.',
       lead: 'Most business websites were built years ago, by someone who has since moved on. They load slowly, break on phones, and quietly send customers to competitors. We rebuild them from the ground up — for practices, trades, law firms and shops in Fürth, Nürnberg and the wider region, and remotely for clients anywhere.',
@@ -187,7 +187,7 @@ export const en: SiteContent = {
       },
       solution: {
         title: 'What we do about it',
-        body: 'We keep what works about your business and rebuild everything around it: a clear structure, honest copy, fast modern code, and a design that looks current for years rather than months. Your content comes across, your search rankings are protected, and the new site is built so a non-technical person can keep it running.',
+        body: 'We keep what works about your business and rebuild everything around it: a clear structure, honest copy, fast modern code, and a design that looks current for years rather than months. Your content comes across, your search rankings are protected, and the new site is built so a non-technical person can keep it running. If you want to change text, offers or opening hours yourself, we build the site with its own content management system — shaped around your content, with nothing in it you will never use.',
       },
       includesLabel: 'What is included',
       includes: [
@@ -218,7 +218,7 @@ export const en: SiteContent = {
         },
         {
           q: 'Can we edit the site ourselves afterwards?',
-          a: 'Yes. We agree upfront which parts you want to change yourself and set the site up accordingly, then walk you through it at handover.',
+          a: 'Yes. We agree upfront which parts you want to change yourself. For a few lines of text that can be a simple setup; if you update content regularly, we build the site with its own content management system: your pages, offers, opening hours or team as clear forms, nothing else to learn. The bed shop Betten Bauernfeind, for example, gets one for its offers and opening hours. We walk you through it at handover. A site with its own editing system needs a backend, so it is quoted individually rather than at the fixed prices.',
         },
         {
           q: 'What does it cost?',
@@ -390,7 +390,7 @@ export const en: SiteContent = {
         key: 'bauernfeind',
         client: 'Betten Bauernfeind',
         sector: 'Bed shop · Fürth',
-        desc: 'A relaunch for a family-run bed shop in Fürth with more than 70 years behind it: beds, mattresses and slatted frames, its own feather cleaning and sewing studio. The owners keep offers and opening hours current themselves in a simple editing backend. No cookies for visitors, no tracking.',
+        desc: 'A relaunch for a family-run bed shop in Fürth with more than 70 years behind it: beds, mattresses and slatted frames, its own feather cleaning and sewing studio. The owners can update offers and opening hours themselves in a content management system built for their shop. No cookies for visitors, no tracking.',
         status: 'Launching soon',
         imageAlt: 'Home page of the new Betten Bauernfeind website: the handwritten logo and drifting feathers on a night-blue background',
       },
@@ -714,7 +714,7 @@ export const en: SiteContent = {
         name: 'Something more complex',
         price: null,
         priceNote: '',
-        desc: 'Web apps with a real backend, customer portals, booking systems, online shops, or a website with our built-in AI assistant. These are not comparable projects, so we do not pretend they have a list price.',
+        desc: 'Web apps with a real backend, customer portals, booking systems, online shops, websites with their own content management system, or a website with our built-in AI assistant. These are not comparable projects, so we do not pretend they have a list price.',
         timeLabel: 'How it works',
         time: 'Free first conversation, then a fixed quote',
         includesLabel: 'How we quote it',

@@ -67,14 +67,16 @@
 
   --text-xs: 0.75rem;
   --text-sm: 0.9rem;
-  --text-base: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
-  --text-md: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
-  --text-lg: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
-  --text-xl: clamp(2.05rem, 1.6rem + 2.3vw, 3.5rem);
-  --text-2xl: clamp(2.8rem, 1.9rem + 4.6vw, 6rem);
+  /* Calmer scale (2026-12-17): the display end came down ~25-30% after Axel
+     found the site "too in your face"; body stays readable at 16-17px. */
+  --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-md: clamp(1.08rem, 1.02rem + 0.3vw, 1.2rem);
+  --text-lg: clamp(1.25rem, 1.12rem + 0.55vw, 1.55rem);
+  --text-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.6rem);
+  --text-2xl: clamp(2.4rem, 1.6rem + 3.2vw, 4.25rem);
 
-  --display-weight: 780;
-  --display-track: -0.038em;
+  --display-weight: 680;
+  --display-track: -0.032em;
 
   /* Space */
   --space-1: 0.25rem;
@@ -84,7 +86,7 @@
   --space-5: 2.5rem;
   --space-6: 4rem;
   --space-7: 6rem;
-  --space-8: clamp(4.5rem, 3.5rem + 5vw, 8rem);
+  --space-8: clamp(4rem, 3rem + 4vw, 6.5rem);
 
   /* Layout */
   --wrap-max: 75rem;

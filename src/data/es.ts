@@ -174,7 +174,7 @@ export const es: SiteContent = {
       navLabel: 'Rediseño',
       cardTitle: 'Rediseño y modernización web',
       cardDesc:
-        'Su sitio parece de 2014 y carga igual. Lo reconstruimos — el mismo negocio, con estándares actuales.',
+        'Su sitio parece de 2014 y carga igual. Lo reconstruimos — el mismo negocio, con estándares actuales y, si quiere, un sistema para editarlo usted mismo.',
       eyebrow: 'Servicio 01',
       title: 'Un sitio web que por fin está a la altura de su negocio.',
       lead: 'La mayoría de los sitios web de empresa se hicieron hace años, por alguien que ya no está. Cargan lento, se rompen en el móvil y mandan clientes a la competencia sin que usted se entere. Los reconstruimos desde cero — para clínicas, oficios, despachos y comercios en Fürth, Núremberg y su área metropolitana, y en remoto para clientes de cualquier lugar.',
@@ -184,7 +184,7 @@ export const es: SiteContent = {
       },
       solution: {
         title: 'Qué hacemos al respecto',
-        body: 'Conservamos lo que funciona de su negocio y reconstruimos todo lo demás: estructura clara, textos honestos, código moderno y rápido, y un diseño que se ve actual durante años, no meses. Su contenido se conserva, su posicionamiento queda protegido, y el nuevo sitio se construye para que alguien sin perfil técnico pueda mantenerlo.',
+        body: 'Conservamos lo que funciona de su negocio y reconstruimos todo lo demás: estructura clara, textos honestos, código moderno y rápido, y un diseño que se ve actual durante años, no meses. Su contenido se conserva, su posicionamiento queda protegido, y el nuevo sitio se construye para que alguien sin perfil técnico pueda mantenerlo. Si quiere cambiar textos, ofertas u horarios usted mismo, construimos el sitio con su propio sistema de gestión de contenidos — hecho a la medida de su contenido, sin nada que nunca vaya a usar.',
       },
       includesLabel: 'Qué incluye',
       includes: [
@@ -215,7 +215,7 @@ export const es: SiteContent = {
         },
         {
           q: '¿Podemos editar el sitio nosotros mismos?',
-          a: 'Sí. Acordamos desde el principio qué partes quiere cambiar usted, preparamos el sitio en consecuencia y se lo explicamos en la entrega.',
+          a: 'Sí. Acordamos desde el principio qué partes quiere cambiar usted. Para unas pocas líneas de texto basta una solución sencilla; si actualiza contenido con frecuencia, construimos el sitio con su propio sistema de gestión de contenidos: páginas, ofertas, horarios o equipo como formularios claros, nada más que aprender. La tienda de camas Betten Bauernfeind, por ejemplo, tiene uno para sus ofertas y horarios. Se lo explicamos todo en la entrega. Un sitio con su propio sistema de edición necesita un backend, así que se cotiza aparte y no a los precios fijos.',
         },
         {
           q: '¿Cuánto cuesta?',
@@ -387,7 +387,7 @@ export const es: SiteContent = {
         key: 'bauernfeind',
         client: 'Betten Bauernfeind',
         sector: 'Tienda de camas · Fürth',
-        desc: 'Rediseño para una tienda familiar de camas en Fürth con más de 70 años de historia: camas, colchones y somieres, limpieza propia de plumas y taller de costura. Los dueños actualizan ofertas y horarios ellos mismos en un panel de edición sencillo. Sin cookies para los visitantes, sin rastreo.',
+        desc: 'Rediseño para una tienda familiar de camas en Fürth con más de 70 años de historia: camas, colchones y somieres, limpieza propia de plumas y taller de costura. Los dueños pueden actualizar ofertas y horarios ellos mismos en un sistema de gestión de contenidos hecho para su tienda. Sin cookies para los visitantes, sin rastreo.',
         status: 'Próximo lanzamiento',
         imageAlt: 'Página de inicio del nuevo sitio de Betten Bauernfeind: el logo escrito a mano y plumas flotando sobre un fondo azul noche',
       },
@@ -711,7 +711,7 @@ export const es: SiteContent = {
         name: 'Algo más complejo',
         price: null,
         priceNote: '',
-        desc: 'Aplicaciones web con backend real, portales de clientes, sistemas de reservas, tiendas en línea o una web con nuestro asistente de IA integrado. Son proyectos que no se parecen entre sí, así que no fingimos que tienen precio de lista.',
+        desc: 'Aplicaciones web con backend real, portales de clientes, sistemas de reservas, tiendas en línea, sitios con su propio sistema de gestión de contenidos o una web con nuestro asistente de IA integrado. Son proyectos que no se parecen entre sí, así que no fingimos que tienen precio de lista.',
         timeLabel: 'Cómo funciona',
         time: 'Primera conversación gratis y luego un precio fijo',
         includesLabel: 'Cómo lo presupuestamos',
