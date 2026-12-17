@@ -176,6 +176,21 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
       always fires `pointerleave`, which means nothing. */
   const hovers = (type: string) => type === 'mouse' || type === 'pen';
 
+  // Before/After labels are buttons: each slides the seam fully to its side.
+  // Their presses must not start a drag on the frame underneath.
+  frame.querySelectorAll<HTMLButtonElement>('[data-reveal]').forEach((btn) => {
+    btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    btn.addEventListener('click', () => {
+      touched = true;
+      auto = false;
+      cancelResume();
+      // Seam right = the old site fills the frame; seam left = the new one.
+      target = btn.dataset.reveal === 'before' ? 0.97 : 0.03;
+      slider.value = String(Math.round(target * 100));
+      applyIfStatic();
+    });
+  });
+
   frame.addEventListener('pointerdown', (e: PointerEvent) => {
     pointerActive = true;
     touched = true;

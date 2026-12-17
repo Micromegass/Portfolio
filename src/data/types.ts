@@ -15,7 +15,7 @@ export type BuildKey =
 export type CaseKey = 'physio' | 'ikuna' | 'kreisel';
 
 /** Real relaunches the hero transformer can compare (screenshots in public/images/relaunch). */
-export type RelaunchKey = 'kreisel' | 'bauernfeind' | 'homemed' | 'davidleutert';
+export type RelaunchKey = 'kreisel' | 'physio' | 'bauernfeind' | 'homemed' | 'davidleutert';
 
 /** One typed shape for all three languages — translations cannot drift. */
 export interface SiteContent {
@@ -67,6 +67,9 @@ export interface SiteContent {
     transformer: {
       before: string;
       after: string;
+      /** Screen-reader completion of the Before/After buttons, e.g. "show the old website". */
+      showBefore: string;
+      showAfter: string;
       hint: string;
       /** Accessible name of the project switcher under the stage. */
       pickLabel: string;

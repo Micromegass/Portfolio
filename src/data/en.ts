@@ -125,10 +125,13 @@ export const en: SiteContent = {
     transformer: {
       before: 'Before',
       after: 'After',
+      showBefore: 'show the old website',
+      showAfter: 'show the new website',
       hint: 'Drag to compare — the old website on the left, the one we built on the right.',
       pickLabel: 'Choose a relaunch to compare',
       projects: [
         { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'Live', alt: 'The old and the new home page of Therapiezentrum am Kreisel, a therapy practice in Herzogenaurach', link: { label: 'therapie-am-kreisel.de', url: 'https://www.therapie-am-kreisel.de' } },
+        { key: 'physio', label: 'Physio & Ergo Fürth', status: 'Live', alt: 'The old and the new home page of Physio & Ergo am Fürther Hauptbahnhof, a therapy practice in Fürth', link: { label: 'physio-und-ergo-fuerth.de', url: 'https://www.physio-und-ergo-fuerth.de' } },
         { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Launching soon', alt: 'The old and the new home page of Betten Bauernfeind, a bed shop in Fürth' },
         { key: 'homemed', label: 'HomeMed', status: 'Launching soon', alt: 'The old and the new home page of HomeMed, a school for naturopathic practitioners' },
         { key: 'davidleutert', label: 'David Leutert', status: 'With the client for review', alt: 'The old and the new home page of David Leutert, an illustrator and lettering artist in Berlin' },

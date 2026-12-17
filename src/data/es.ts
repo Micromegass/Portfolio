@@ -125,10 +125,13 @@ export const es: SiteContent = {
     transformer: {
       before: 'Antes',
       after: 'Después',
+      showBefore: 'mostrar el sitio antiguo',
+      showAfter: 'mostrar el sitio nuevo',
       hint: 'Arrastre para comparar — a la izquierda el sitio antiguo, a la derecha el que construimos.',
       pickLabel: 'Elija un rediseño para comparar',
       projects: [
         { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'En vivo', alt: 'La página de inicio antigua y la nueva del Therapiezentrum am Kreisel, un centro de terapia en Herzogenaurach', link: { label: 'therapie-am-kreisel.de', url: 'https://www.therapie-am-kreisel.de' } },
+        { key: 'physio', label: 'Physio & Ergo Fürth', status: 'En vivo', alt: 'La página de inicio antigua y la nueva de Physio & Ergo am Fürther Hauptbahnhof, un centro de terapia en Fürth', link: { label: 'physio-und-ergo-fuerth.de', url: 'https://www.physio-und-ergo-fuerth.de' } },
         { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Próximo lanzamiento', alt: 'La página de inicio antigua y la nueva de Betten Bauernfeind, una tienda de camas en Fürth' },
         { key: 'homemed', label: 'HomeMed', status: 'Próximo lanzamiento', alt: 'La página de inicio antigua y la nueva de HomeMed, una escuela de naturopatía' },
         { key: 'davidleutert', label: 'David Leutert', status: 'En revisión del cliente', alt: 'La página de inicio antigua y la nueva de David Leutert, ilustrador y rotulista en Berlín' },
