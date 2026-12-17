@@ -8,7 +8,8 @@
  *      then upgrades to a shader morph with noise dissolve + chromatic seam.
  *   3. prefers-reduced-motion stops at stage 1 with a static 50/50 split.
  *
- * Interaction: drag or arrow keys set the split; otherwise it breathes slowly.
+ * Interaction: on load the seam slides from the middle to the left (new site
+ *   covers the old) and stops; after that only drag or arrow keys move it.
  */
 
 /* Backing resolution. Kept modest on purpose: the composite is redrawn every
@@ -17,12 +18,10 @@
 const W = 1600;
 const H = 900;
 
-/* How long the hero waits, after the visitor lets go and stays away, before it
-   resumes its own sweep. Releasing a drag fires pointerup → lostpointercapture
-   → pointerleave, and on touch that sequence runs on *every* release — so
-   resuming straight off `pointerleave` used to snatch the split back the
-   instant the visitor finished setting it. */
-const RESUME_DELAY_MS = 4000;
+/* A pointer resting on the stage pauses the opening sweep; once it has left
+   for this long, the sweep finishes. It never resumes after the visitor has
+   moved the seam themselves — from then on the split is theirs. */
+const RESUME_DELAY_MS = 1200;
 
 interface Options {
   /** WebGL target — must never receive a 2D context */
@@ -84,34 +83,24 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The ambient sweep tells the story in order: it opens on the old site
-  // (seam far right), wipes across to the new one, rests there, then eases
-  // into a slow back-and-forth comparison.
-  const OLD_SIDE = 0.98;
+  // One opening move: the stage starts half old, half new, then slowly
+  // slides the seam left until the new site covers the old one — and stops.
+  // After that it never moves on its own; the visitor plays with it.
+  const START = 0.5;
   const NEW_SIDE = 0.06;
-  const REVEAL_S = 2.6;
-  const HOLD_S = 1.4;
-  const BLEND_S = 1.8;
-  let split = reduced ? 0.5 : OLD_SIDE;
+  const REVEAL_S = 3.6;
+  let split = START;
   let target = split;
   let auto = !reduced;
   let pointerActive = false;
+  /** The visitor has moved the seam; the sweep stays off until the pair changes. */
+  let touched = false;
   /** Seconds of *visible* sweep: the clock stands still off-screen and while
-      scrolling, so the reveal plays when someone is actually looking. */
+      scrolling, so the move plays when someone is actually looking. */
   let clock = 0;
-  /** Where the breathing phase starts from: the new side after a reveal, or
-      wherever the visitor left the seam when the sweep resumes. */
-  let restAt = NEW_SIDE;
 
   const easeInOut = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
-  function sweepTarget(c: number) {
-    if (c < REVEAL_S) return OLD_SIDE + (NEW_SIDE - OLD_SIDE) * easeInOut(c / REVEAL_S);
-    const b = c - REVEAL_S - HOLD_S;
-    if (b < 0) return restAt;
-    const breath = 0.5 - 0.3 * Math.cos(b * 0.55);
-    const k = 1 - Math.pow(1 - Math.min(1, b / BLEND_S), 3);
-    return restAt + (breath - restAt) * k;
-  }
+  const sweepTarget = (c: number) => START + (NEW_SIDE - START) * easeInOut(Math.min(1, c / REVEAL_S));
   let webgl: {
     render: (s: number) => void;
     swap: (a: CanvasImageSource, b: CanvasImageSource) => void;
@@ -170,18 +159,15 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
     resumeTimer = undefined;
   }
 
-  /** Hand the sweep back only once the visitor has let go *and* stayed away. */
+  /** Let an interrupted opening sweep finish — unless the visitor took over. */
   function scheduleResume() {
-    if (reduced) return;
+    if (reduced || touched || clock >= REVEAL_S) return;
     cancelResume();
     resumeTimer = window.setTimeout(() => {
       resumeTimer = undefined;
       // Still here after all: leaving or blurring will schedule it again.
-      if (hovering || document.activeElement === slider) return;
+      if (hovering || touched || document.activeElement === slider) return;
       auto = true;
-      // Pick up from where the visitor left the seam; no replayed reveal.
-      restAt = split;
-      clock = REVEAL_S + HOLD_S;
     }, RESUME_DELAY_MS);
   }
 
@@ -192,6 +178,7 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
 
   frame.addEventListener('pointerdown', (e: PointerEvent) => {
     pointerActive = true;
+    touched = true;
     auto = false;
     cancelResume();
     setFromClientX(e.clientX);
@@ -238,6 +225,7 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
 
   // Keyboard + assistive tech drive the same value through a real range input
   slider.addEventListener('input', () => {
+    touched = true;
     auto = false;
     cancelResume();
     target = Number(slider.value) / 100;
@@ -290,6 +278,7 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
       if (auto) {
         clock += Math.min(now - last, 50) / 1000;
         target = sweepTarget(clock);
+        if (clock >= REVEAL_S) auto = false;
         slider.value = String(Math.round(Math.max(0.03, Math.min(0.97, target)) * 100));
       }
       last = now;
@@ -312,10 +301,11 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
       paint2d(split);
       return;
     }
-    // Replay the reveal from the old site so every pair is seen morphing.
+    // Replay the opening move so every pair is seen morphing.
     cancelResume();
-    split = target = OLD_SIDE;
-    restAt = NEW_SIDE;
+    split = target = START;
+    slider.value = String(START * 100);
+    touched = false;
     clock = 0;
     auto = true;
     if (!webgl) paint2d(split);

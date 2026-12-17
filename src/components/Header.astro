@@ -115,14 +115,15 @@ const langLinks = alternates(page).map(({ locale: l, path }) => ({
     top: 0;
     z-index: 60;
     background: color-mix(in srgb, var(--canvas) 72%, transparent);
-    border-bottom: 1px solid transparent;
-    transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    /* Thin accent hairline separating the bar from the page, in both themes.
+       Decorative, so it carries no contrast requirement. */
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 80%, transparent);
+    transition: background var(--dur) var(--ease);
   }
 
   .site-header--stuck {
     background: color-mix(in srgb, var(--canvas) 92%, transparent);
     backdrop-filter: blur(14px);
-    border-bottom-color: var(--line);
   }
 
   .header__row {
