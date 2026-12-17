@@ -1,6 +1,3 @@
-import gsap from 'gsap';
-import Lenis from 'lenis';
-
 /**
  * RENOVO motion — restrained and, above all, robust.
  *
@@ -9,7 +6,8 @@ import Lenis from 'lenis';
  *   data-reveal-group  children stagger in
  *
  * Reveals use IntersectionObserver + CSS classes rather than scroll-position
- * maths, so smooth scrolling can never desync them. The `motion` class is set
+ * maths, so they can never desync from the scroll. Scrolling itself is native
+ * (no smooth-scroll library — see global.css). The `motion` class is set
  * inline in <head> and dropped again if this module never runs, so content is
  * never trapped behind JavaScript.
  */
@@ -19,15 +17,6 @@ export function initMotion(): void {
 
   const root = document.documentElement;
   root.dataset.motionReady = '1';
-
-  // Smooth scroll purely for feel — nothing depends on its position.
-  // Duration + ease-out glide instead of raw lerp, and `anchors` routes
-  // in-page links through Lenis; global.css switches native
-  // `scroll-behavior: smooth` off while Lenis runs, because the two easings
-  // fighting is what made scrolling feel notchy. GSAP's default lag smoothing
-  // stays on so a heavy frame (WebGL init) can't turn into a scroll jump.
-  const lenis = new Lenis({ duration: 1.2, anchors: true });
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
 
   const io = new IntersectionObserver(
     (entries) => {

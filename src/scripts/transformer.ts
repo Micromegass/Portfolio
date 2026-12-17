@@ -218,9 +218,21 @@ function run({ canvas, fallback, frame, slider, labels }: Options): (pair: Pair)
   );
   visIo.observe(frame);
 
+  // Hold the stage still while the page is being scrolled: the frame is moving
+  // off-screen anyway, and rendering it competed with the scroll itself for
+  // every frame. It picks up again ~140ms after the last scroll event.
+  let scrollingUntil = 0;
+  window.addEventListener(
+    'scroll',
+    () => {
+      scrollingUntil = performance.now() + 140;
+    },
+    { passive: true }
+  );
+
   if (!reduced) {
     const tick = () => {
-      if (!onScreen) {
+      if (!onScreen || performance.now() < scrollingUntil) {
         requestAnimationFrame(tick);
         return;
       }
@@ -278,7 +290,10 @@ function run({ canvas, fallback, frame, slider, labels }: Options): (pair: Pair)
         alpha: false,
         powerPreference: 'low-power',
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      // 1×, not devicePixelRatio: the textures are 1600×900, so a 2× buffer
+      // (3200×1800) quadruples fragment work for no visible gain — and that
+      // work competed with page scrolling.
+      renderer.setPixelRatio(1);
       renderer.setSize(W, H, false);
 
       const scene = new THREE.Scene();

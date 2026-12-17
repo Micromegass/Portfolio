@@ -13,20 +13,12 @@
 }
 
 html {
-  /* No-JS fallback for in-page links only. While Lenis drives the scroll it
-     tags <html> with .lenis — native smoothing must switch off then, or the
-     two easings fight and the page moves in steps instead of gliding. */
+  /* Scrolling is the browser's own. A JS smooth-scroll layer (Lenis, until
+     2026-12-17) fought trackpad momentum and felt floaty; native scrolling is
+     already smooth and stays in the visitor's hands. This only eases in-page
+     anchor jumps. */
   scroll-behavior: smooth;
   background: var(--canvas);
-}
-
-html.lenis {
-  scroll-behavior: auto;
-}
-
-html.lenis,
-html.lenis body {
-  height: auto;
 }
 
 body {
