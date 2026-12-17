@@ -15,7 +15,7 @@ export const de: SiteContent = {
     ai: {
       title: 'Websites mit integriertem KI-Assistenten | RENOVO',
       description:
-        'Wir bauen Websites mit Chat-Assistent auf Basis Ihrer eigenen Inhalte: Er beantwortet Fragen zu Leistungen, Preisen und Öffnungszeiten rund um die Uhr.',
+        'Wir bauen Websites mit Chat-Assistenten auf Basis Ihrer eigenen Inhalte: Er beantwortet Fragen zu Leistungen, Preisen und Öffnungszeiten rund um die Uhr.',
     },
     apps: {
       title: 'Web-Apps mit echtem Backend | RENOVO',
@@ -38,7 +38,7 @@ export const de: SiteContent = {
         'Relaunch einer Physio- und Ergotherapiepraxis in Herzogenaurach mit Schwerpunkt Neurologie: von Wix zu einer schnellen deutsch-englischen Website ohne Cookies.',
     },
     'case-ikuna': {
-      title: 'Fallstudie: Ikuna Glamping — Marke & Website',
+      title: 'Fallstudie: Ikuna Glamping — Marke & Website | RENOVO',
       description:
         'Marke und bildstarke Website für ein Glamping-Refugium in Antioquia — schnell auf ländlichen Mobilverbindungen und atmosphärisch genug zum Buchen.',
     },
@@ -53,7 +53,7 @@ export const de: SiteContent = {
         'Schicken Sie uns Ihre Website und erhalten Sie eine ehrliche Einschätzung, was sie ausbremst. Wir antworten persönlich, auf Deutsch, Englisch oder Spanisch.',
     },
     check: {
-      title: 'Kostenloser Website-Check — Tempo & SEO',
+      title: 'Kostenloser Website-Check — Tempo & SEO | RENOVO',
       description:
         'Testen Sie Ihre Website kostenlos: Ladezeit, Barrierefreiheit, Technik und SEO, gemessen von Google PageSpeed Insights und verständlich erklärt.',
     },
@@ -84,6 +84,7 @@ export const de: SiteContent = {
     ],
     cta: 'Projekt starten',
     menuLabel: 'Hauptnavigation',
+    langsLabel: 'Sprache',
     homeAria: 'RENOVO — Startseite',
     openMenu: 'Menü öffnen',
     closeMenu: 'Menü schließen',
@@ -110,10 +111,12 @@ export const de: SiteContent = {
   home: {
     eyebrow: 'Website-Relaunch · KI-Assistenten · Web-Apps',
     headline: ['Moderne Websites.', 'Echte Web-Apps.'],
-    sub: 'Wir modernisieren veraltete Firmenwebsites, bauen Seiten mit einem KI-Assistenten, der Ihre Kunden rund um die Uhr beantwortet, und entwickeln Web-Apps mit echtem Backend — in Wochen statt Quartalen.',
+    sub: 'Wir modernisieren veraltete Firmenwebsites, bauen Seiten mit einem KI-Assistenten, der Ihren Kunden rund um die Uhr antwortet, und entwickeln Web-Apps mit echtem Backend — in Wochen statt Quartalen.',
     ctaPrimary: 'Kostenlosen Website-Check anfordern',
     ctaSecondary: 'Projekte ansehen',
     checkNote: 'Kostenlos, ohne Anmeldung. Googles eigene Messwerte in etwa 30 Sekunden.',
+    checkPrivacyNote:
+      'Übermittelt wird erst, wenn Sie den Check auf der nächsten Seite starten. Dann gehen die Adresse und Ihre IP-Adresse an Google PageSpeed Insights.',
     facts: [
       { value: '3–5 Wochen', label: 'von Kickoff bis Launch' },
       { value: '100/100', label: 'typischer Lighthouse-Score' },
@@ -177,10 +180,10 @@ export const de: SiteContent = {
         'Ihre Seite sieht aus wie 2014 und lädt auch so. Wir bauen sie neu — gleiches Unternehmen, aktueller Stand, auf Wunsch mit eigenem Redaktionssystem.',
       eyebrow: 'Leistung 01',
       title: 'Eine Website, die endlich zu Ihrem Unternehmen passt.',
-      lead: 'Die meisten Firmenwebsites wurden vor Jahren gebaut, von jemandem, der längst weitergezogen ist. Sie laden langsam, brechen auf dem Handy und schicken Kunden still und leise zur Konkurrenz. Wir bauen sie von Grund auf neu — für Praxen, Handwerksbetriebe, Kanzleien und Einzelhandel in Fürth, Nürnberg und der Metropolregion, und remote für Kunden überall.',
+      lead: 'Die meisten Firmenwebsites wurden vor Jahren gebaut, von jemandem, der längst weitergezogen ist. Sie laden langsam, funktionieren auf dem Handy nicht richtig und schicken Kunden still und leise zur Konkurrenz. Wir bauen sie von Grund auf neu — für Praxen, Handwerksbetriebe, Kanzleien und Einzelhandel in Fürth, Nürnberg und der Metropolregion, und remote für Kunden überall.',
       problem: {
         title: 'Was eine veraltete Website kostet',
-        body: 'Besucher entscheiden in Sekunden. Eine langsame, überladene oder auf dem Handy kaputte Seite signalisiert, dass Ihr Unternehmen hinterherhinkt — ob das stimmt oder nicht. Suchmaschinen bewerten sie schlechter, also finden Sie ohnehin weniger Leute. Und jede Anfrage, die nicht kommt, bleibt unsichtbar: Den Kunden, der wieder gegangen ist, sehen Sie nie.',
+        body: 'Besucher entscheiden in Sekunden. Eine langsame, überladene oder auf dem Handy kaputte Seite signalisiert, dass Ihr Unternehmen hinterherhinkt — ob das stimmt oder nicht. Suchmaschinen bewerten sie schlechter, also werden Sie überhaupt seltener gefunden. Und jede Anfrage, die nicht kommt, bleibt unsichtbar: Den Kunden, der wieder gegangen ist, sehen Sie nie.',
       },
       solution: {
         title: 'Was wir dagegen tun',
@@ -487,7 +490,7 @@ export const de: SiteContent = {
       sections: [
         {
           heading: 'Welches Problem sollte das Refugium lösen?',
-          body: 'Glamping verkauft ein Gefühl. Eine langsame, überladene Website zerstört dieses Gefühl, bevor ein Gast die Berge gesehen hat. Die Seite musste atmosphärisch sein, schnell auf den ländlichen Mobilverbindungen, die Gäste wirklich nutzen — und unverkennbar lokal statt generische Buchungsvorlage.',
+          body: 'Glamping verkauft ein Gefühl. Eine langsame, überladene Website zerstört dieses Gefühl, bevor ein Gast die Berge gesehen hat. Die Seite musste atmosphärisch sein, schnell auf den ländlichen Mobilverbindungen, die Gäste wirklich nutzen — und unverkennbar lokal sein, statt wie eine generische Buchungsvorlage zu wirken.',
         },
         {
           heading: 'Was hat RENOVO für Ikuna gebaut?',
@@ -495,7 +498,7 @@ export const de: SiteContent = {
         },
         {
           heading: 'Warum funktioniert es?',
-          body: 'Niemand bucht eine Auszeit wegen einer Feature-Liste. Gebucht wird, weil die Seite den Ort fühlbar gemacht hat — also investiert das Design in Atmosphäre und Geschwindigkeit und entfernt alles, was mit der Entscheidung zu kommen konkurriert.',
+          body: 'Niemand bucht eine Auszeit wegen einer Feature-Liste. Gebucht wird, weil die Seite den Ort fühlbar gemacht hat — also investiert das Design in Atmosphäre und Geschwindigkeit und entfernt alles, was von der Entscheidung für die Reise ablenkt.',
         },
       ],
       outcomeLabel: 'Was es dem Unternehmen bringt',
@@ -693,7 +696,7 @@ export const de: SiteContent = {
         name: 'Bis zu sechs Seiten',
         price: '1.900 €',
         priceNote: 'Festpreis, zzgl. USt.',
-        desc: 'Eine vollständige Website für Betriebe mit mehr zu erzählen: Leistungen, Team, Preise, Referenzen. Alles aus dem Ein-Seiten-Angebot, in der Größe, die die meisten wirklich brauchen.',
+        desc: 'Eine vollständige Website für Betriebe, die mehr zu erzählen haben: Leistungen, Team, Preise, Referenzen. Alles aus dem Ein-Seiten-Angebot, in der Größe, die die meisten wirklich brauchen.',
         timeLabel: 'Üblicher Zeitrahmen',
         time: '2–4 Wochen',
         includesLabel: 'Enthalten',
@@ -801,8 +804,9 @@ export const de: SiteContent = {
     running: 'Analysiere…',
     runningNote:
       'Google lädt Ihre Seite gerade auf einem simulierten Mobilgerät. Das dauert meist 20–40 Sekunden.',
+    doneNote: 'Der Check ist fertig. Ihre Ergebnisse finden Sie unten.',
     privacyNote:
-      'Die eingegebene Adresse wird zur Analyse an die Google-PageSpeed-Insights-API übermittelt. Wir speichern sie nicht.',
+      'Erst wenn Sie den Check starten, werden die eingegebene Adresse und Ihre IP-Adresse an die Google-PageSpeed-Insights-API übermittelt. Wir speichern beides nicht.',
     privacyLink: 'Wie wir mit Ihren Daten umgehen',
     scoresLabel: 'Bewertungen',
     categories: {
@@ -820,8 +824,9 @@ export const de: SiteContent = {
     },
     opportunitiesLabel: 'Größte Hebel',
     opportunitiesNone: 'Keine größeren technischen Probleme gefunden — eine gute Ausgangslage.',
+    opportunitiesNoStandout: 'Keine einzelne Maßnahme sticht heraus — die Werte oben zeigen, wo die Zeit verloren geht.',
     savingsLabel: 'mögliche Ersparnis',
-    scale: { good: 'Gut', ok: 'Ausbaufähig', poor: 'Schwach' },
+    scale: { good: 'Gut', ok: 'Ausbaufähig', poor: 'Schwach', na: 'Nicht messbar' },
     errorCta: 'Adresse stattdessen per E-Mail senden',
     errorSubject: 'Website-Check — bitte für mich durchführen',
     errors: {
@@ -829,7 +834,7 @@ export const de: SiteContent = {
       invalid: 'Das sieht nicht nach einer gültigen Adresse aus. Versuchen Sie es mit ihre-firma.de.',
       failed: 'Der Check konnte nicht abgeschlossen werden. Bitte versuchen Sie es gleich noch einmal.',
       quota:
-        'Das kostenlose Analyse-Kontingent ist gerade erschöpft. Versuchen Sie es später noch einmal — oder schreiben Sie uns, wir führen den Check für Sie durch.',
+        'Das kostenlose Analyse-Kontingent von Google ist gerade erschöpft — das ist eine Grenze auf Googles Seite, kein Problem mit Ihrer Website. Versuchen Sie es später noch einmal — oder schreiben Sie uns, wir führen den Check für Sie durch.',
       unreachable:
         'Google konnte diese Adresse nicht laden. Prüfen Sie die Schreibweise und ob die Seite öffentlich erreichbar ist.',
     },
@@ -863,7 +868,7 @@ export const de: SiteContent = {
 
   chat: {
     launch: 'Studio fragen',
-    launchAria: 'Studio-Assistenten öffnen',
+    launchAria: 'Studio fragen — Assistenten öffnen',
     title: 'Studio-Assistent',
     subtitle: 'Genau die Art Assistent, die wir in Kundenseiten einbauen.',
     intro:
@@ -890,7 +895,7 @@ export const de: SiteContent = {
       rateLimited:
         'Das sind viele Fragen in einer Stunde. Schreiben Sie uns bitte stattdessen eine E-Mail.',
       tooLong:
-        'Dieses Gespräch ist lang geworden. Bitte beginnen Sie ein neues oder schreiben Sie uns eine E-Mail.',
+        'Dieses Gespräch ist lang geworden. Laden Sie die Seite neu, um ein neues zu beginnen, oder schreiben Sie uns eine E-Mail.',
       offline: 'Der Assistent ist nicht erreichbar. Bitte schreiben Sie uns eine E-Mail.',
     },
   },
@@ -961,7 +966,7 @@ export const de: SiteContent = {
       title: 'Datenschutzerklärung',
       intro:
         'Diese Website ist so gebaut, dass so wenig Daten wie möglich anfallen. Sie setzt keine Cookies, nutzt keine Analyse- oder Tracking-Werkzeuge und lädt weder Schriften noch Skripte von fremden Servern. Es gibt zwei Ausnahmen, die unten ausführlich beschrieben werden: den Website-Check und den Chat-Assistenten. Beide übermitteln erst dann Daten, wenn Sie sie aktiv starten.',
-      updated: 'Stand: Juli 2026',
+      updated: 'Stand: Oktober 2026',
       sections: [
         {
           heading: '1. Verantwortlicher',
@@ -983,11 +988,11 @@ export const de: SiteContent = {
         {
           heading: '3. Website-Check (Google PageSpeed Insights)',
           body: [
-            'Auf unserer Seite „Website-Check" können Sie die Adresse einer Website eingeben und analysieren lassen. Die Analyse führen nicht wir durch: Mit dem Klick auf den Button sendet Ihr Browser die eingegebene Adresse unmittelbar an die Google-PageSpeed-Insights-API der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.',
+            'Auf unserer Seite „Website-Check“ können Sie die Adresse einer Website eingeben und analysieren lassen. Die Analyse führen nicht wir durch: Mit dem Klick auf den Button sendet Ihr Browser die eingegebene Adresse unmittelbar an die Google-PageSpeed-Insights-API der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.',
             'Dabei werden Ihre IP-Adresse sowie die technischen Angaben Ihrer Browseranfrage an Google übermittelt und können auf Server in den USA übertragen werden. Google verarbeitet diese Daten nach seiner eigenen Datenschutzerklärung: https://policies.google.com/privacy',
             'Zweck und Rechtsgrundlage: Die Analyse erfolgt ausschließlich auf Ihre ausdrückliche Veranlassung hin. Rechtsgrundlage ist daher Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die Sie durch das aktive Starten des Checks erteilen. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie das Werkzeug nicht nutzen. Ohne gestarteten Check werden keine Daten an Google übermittelt.',
             'Drittlandübermittlung: Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert, für das die Europäische Kommission mit Angemessenheitsbeschluss vom 10. Juli 2023 ein angemessenes Schutzniveau festgestellt hat. Ergänzend stützt sich Google auf die Standardvertragsklauseln der Europäischen Kommission.',
-            'Wir selbst speichern und werten die von Ihnen eingegebenen Adressen und die Analyseergebnisse nicht aus. Auf unserer Seite wird nichts gespeichert.',
+            'Wir selbst speichern die von Ihnen eingegebenen Adressen und die Analyseergebnisse nicht und werten sie auch nicht aus. Auf unserer Seite wird nichts gespeichert.',
           ],
         },
         {
@@ -1044,7 +1049,7 @@ export const de: SiteContent = {
         {
           heading: '10. Beschwerderecht',
           body: [
-            'Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere im Mitgliedstaat Ihres Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes (Art. 77 DSGVO).',
+            'Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere im Mitgliedstaat Ihres gewöhnlichen Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes (Art. 77 DSGVO).',
             'Die für uns zuständige Behörde ist das Bayerische Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.', // TODO-CONTENT: anpassen, falls der Sitz außerhalb Bayerns liegt
           ],
         },

@@ -84,6 +84,7 @@ export const en: SiteContent = {
     ],
     cta: 'Start a project',
     menuLabel: 'Main navigation',
+    langsLabel: 'Language',
     homeAria: 'RENOVO — home',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -114,6 +115,8 @@ export const en: SiteContent = {
     ctaPrimary: 'Get a free website review',
     ctaSecondary: 'See the work',
     checkNote: 'Free, no sign-up. Google’s own measurements in about 30 seconds.',
+    checkPrivacyNote:
+      'Nothing is sent until you start the check on the next page. Then the address and your IP address go to Google PageSpeed Insights.',
     facts: [
       { value: '3–5 weeks', label: 'from kickoff to launch' },
       { value: '100/100', label: 'typical Lighthouse score' },
@@ -803,8 +806,9 @@ export const en: SiteContent = {
     submit: 'Run the check',
     running: 'Analysing…',
     runningNote: 'Google is loading your site on a simulated mobile device. This usually takes 20–40 seconds.',
+    doneNote: 'The check is complete. Your results are below.',
     privacyNote:
-      'The address you enter is sent to the Google PageSpeed Insights API to run the analysis. We do not store it.',
+      'Only when you start the check are the address you enter and your IP address sent to the Google PageSpeed Insights API. We do not store either.',
     privacyLink: 'How we handle your data',
     scoresLabel: 'Scores',
     categories: {
@@ -822,8 +826,9 @@ export const en: SiteContent = {
     },
     opportunitiesLabel: 'Biggest opportunities',
     opportunitiesNone: 'No major technical issues found — a good starting point.',
+    opportunitiesNoStandout: 'No single fix stands out — the scores above show where the time goes.',
     savingsLabel: 'potential saving',
-    scale: { good: 'Good', ok: 'Needs work', poor: 'Poor' },
+    scale: { good: 'Good', ok: 'Needs work', poor: 'Poor', na: 'Could not be measured' },
     errorCta: 'Email us the address instead',
     errorSubject: 'Website check — please run this for me',
     errors: {
@@ -864,7 +869,7 @@ export const en: SiteContent = {
 
   chat: {
     launch: 'Ask the studio',
-    launchAria: 'Open the studio assistant',
+    launchAria: 'Ask the studio — open the assistant',
     title: 'Studio assistant',
     subtitle: 'The same kind of assistant we build into client sites.',
     intro:
@@ -888,7 +893,8 @@ export const en: SiteContent = {
       failed: 'Something went wrong on our side. Please try again, or write to us by email.',
       busy: 'The assistant is busy right now. Please try again in a moment.',
       rateLimited: 'That is a lot of questions for one hour. Please write to us by email instead.',
-      tooLong: 'This conversation has grown long. Please start a new one, or write to us by email.',
+      tooLong:
+        'This conversation has grown long. Please reload the page to start a new one, or write to us by email.',
       offline: 'The assistant is not reachable. Please write to us by email.',
     },
   },
@@ -959,7 +965,7 @@ export const en: SiteContent = {
       title: 'Privacy policy',
       intro:
         'This website is built to collect as little data as possible. It sets no cookies, runs no analytics or tracking, and loads no fonts or scripts from third-party servers. There are two exceptions, both described in detail below: the website check tool and the chat assistant. Neither sends anything anywhere until you actively start it.',
-      updated: 'Last updated: July 2026',
+      updated: 'Last updated: October 2026',
       sections: [
         {
           heading: '1. Controller',

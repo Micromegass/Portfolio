@@ -10,7 +10,7 @@ export const es: SiteContent = {
     relaunch: {
       title: 'Rediseño y modernización web | RENOVO',
       description:
-        'Su web se ve y carga como si fuera de hace años. La reconstruimos con estándares actuales: rápida, mobile-first y multilingüe, en tres a cinco semanas.',
+        'Su web se ve y carga como si fuera de hace años. La reconstruimos con estándares actuales: rápida, mobile-first y multilingüe, normalmente en tres a cinco semanas.',
     },
     ai: {
       title: 'Sitios web con asistente de IA integrado | RENOVO',
@@ -38,7 +38,7 @@ export const es: SiteContent = {
         'Rediseño de un centro de fisioterapia y terapia ocupacional en Herzogenaurach con enfoque en neurología: de Wix a una web rápida en alemán e inglés sin cookies.',
     },
     'case-ikuna': {
-      title: 'Caso: Ikuna Glamping — marca y web',
+      title: 'Caso: Ikuna Glamping — marca y web | RENOVO',
       description:
         'Marca y sitio web visual para un refugio de glamping en Antioquia — rápido en conexiones móviles rurales y con la atmósfera para vender la experiencia.',
     },
@@ -53,7 +53,7 @@ export const es: SiteContent = {
         'Envíenos su sitio web actual y reciba una valoración honesta de qué lo está frenando. Respondemos personalmente en español, inglés o alemán.',
     },
     check: {
-      title: 'Análisis web gratuito — velocidad y SEO',
+      title: 'Análisis web gratuito — velocidad y SEO | RENOVO',
       description:
         'Analice su web gratis: velocidad, accesibilidad, calidad técnica y preparación para buscadores, medido por Google PageSpeed Insights y explicado claro.',
     },
@@ -84,6 +84,7 @@ export const es: SiteContent = {
     ],
     cta: 'Iniciar un proyecto',
     menuLabel: 'Navegación principal',
+    langsLabel: 'Idioma',
     homeAria: 'RENOVO — inicio',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
@@ -114,6 +115,8 @@ export const es: SiteContent = {
     ctaPrimary: 'Pedir una revisión gratuita',
     ctaSecondary: 'Ver proyectos',
     checkNote: 'Gratis, sin registro. Las mediciones de Google en unos 30 segundos.',
+    checkPrivacyNote:
+      'No se envía nada hasta que inicie el análisis en la página siguiente. Entonces la dirección y su dirección IP se envían a Google PageSpeed Insights.',
     facts: [
       { value: '3–5 semanas', label: 'del inicio al lanzamiento' },
       { value: '100/100', label: 'puntuación Lighthouse habitual' },
@@ -198,7 +201,7 @@ export const es: SiteContent = {
       ],
       forWhomLabel: 'Encaja bien si',
       forWhom: [
-        'Su sitio se rediseñó hace más de cuatro años',
+        'Su sitio se rediseñó por última vez hace más de cuatro años',
         'Se ve mal o es difícil de usar en el móvil',
         'Le da reparo enviar el enlace a un cliente nuevo',
         'Nadie en la empresa sabe cómo cambiar los textos',
@@ -219,7 +222,7 @@ export const es: SiteContent = {
         },
         {
           q: '¿Cuánto cuesta?',
-          a: 'El rediseño de una web pequeña cuesta 1.200 € para una página y 1.900 € hasta seis — los precios están publicados, así que puede verlos antes de escribirnos. Los rediseños más grandes o complejos se presupuestan aparte, y también ahí el precio cerrado está antes de empezar.',
+          a: 'El rediseño de una web pequeña cuesta 1.200 € para una página y 1.900 € hasta seis — los precios están publicados, así que puede verlos antes de escribirnos. Los rediseños más grandes o complejos se presupuestan aparte, y también en ese caso recibe un precio cerrado antes de empezar.',
         },
       ],
     },
@@ -573,10 +576,10 @@ export const es: SiteContent = {
       },
       {
         title: 'Lenguaje claro, siempre',
-        body: 'Nunca debería necesitar un traductor para entender por qué está pagando. Cada propuesta, actualización y entrega se escribe para que un dueño sin perfil técnico la siga.',
+        body: 'Nunca debería necesitar un traductor para entender qué está pagando. Cada propuesta, actualización y entrega se escribe para que un dueño sin perfil técnico la siga.',
       },
       {
-        title: 'La velocidad es una función',
+        title: 'La velocidad es una ventaja',
         body: 'Cada sitio que entregamos apunta a las mejores puntuaciones de Lighthouse. La velocidad no es vanidad: decide su posicionamiento, cuánto se quedan los visitantes y cuántos se vuelven clientes.',
       },
     ],
@@ -603,7 +606,7 @@ export const es: SiteContent = {
         body: 'Desarrollo full-stack en heatbeat engineering GmbH: Python, Django, PostgreSQL, React, Docker. Responsabilidad sobre funcionalidades en todo el ciclo — arquitectura, APIs, visualización de datos, despliegue. Software de producción, responsabilidad de producción.',
       },
       {
-        period: 'Fundar',
+        period: 'Fundación',
         title: 'Dos empresas, dos sitios web',
         body: 'Fundó una clínica de fisioterapia y terapia ocupacional en Fürth y cofundó Ikuna Glamping en las montañas colombianas, construyendo la presencia digital de ambas. Dirigir negocios cambia cómo se construye software: se empieza a pensar en ingresos, operaciones y confianza del cliente, no en funcionalidades.',
       },
@@ -795,15 +798,16 @@ export const es: SiteContent = {
   check: {
     eyebrow: 'Análisis web gratuito',
     title: '¿Qué tan sana está su web, de verdad?',
-    lead: 'Escriba su dirección y reciba en medio minuto las mediciones de Google: velocidad de carga, accesibilidad, calidad técnica y preparación para buscadores — con los mayores problemas explicados en lenguaje claro.',
+    lead: 'Escriba su dirección y reciba en aproximadamente medio minuto las mediciones de Google: velocidad de carga, accesibilidad, calidad técnica y preparación para buscadores — con los mayores problemas explicados en lenguaje claro.',
     inputLabel: 'La dirección de su web',
     placeholder: 'su-empresa.com',
     submit: 'Analizar',
     running: 'Analizando…',
     runningNote:
       'Google está cargando su sitio en un móvil simulado. Suele tardar entre 20 y 40 segundos.',
+    doneNote: 'El análisis ha terminado. Encontrará sus resultados más abajo.',
     privacyNote:
-      'La dirección que escriba se envía a la API de Google PageSpeed Insights para realizar el análisis. Nosotros no la guardamos.',
+      'Solo al iniciar el análisis se envían la dirección que escriba y su dirección IP a la API de Google PageSpeed Insights. Nosotros no guardamos ninguna de las dos.',
     privacyLink: 'Cómo tratamos sus datos',
     scoresLabel: 'Puntuaciones',
     categories: {
@@ -821,8 +825,9 @@ export const es: SiteContent = {
     },
     opportunitiesLabel: 'Mayores oportunidades',
     opportunitiesNone: 'No se encontraron problemas técnicos importantes — buen punto de partida.',
+    opportunitiesNoStandout: 'Ninguna mejora concreta destaca por sí sola — las puntuaciones de arriba muestran dónde se pierde el tiempo.',
     savingsLabel: 'de ahorro potencial',
-    scale: { good: 'Bien', ok: 'Mejorable', poor: 'Deficiente' },
+    scale: { good: 'Bien', ok: 'Mejorable', poor: 'Deficiente', na: 'No se pudo medir' },
     errorCta: 'Envíenos la dirección por correo',
     errorSubject: 'Análisis web — háganlo por mí, por favor',
     errors: {
@@ -830,7 +835,7 @@ export const es: SiteContent = {
       invalid: 'Eso no parece una dirección válida. Pruebe con algo como su-empresa.com.',
       failed: 'No se pudo completar el análisis. Inténtelo de nuevo en un momento.',
       quota:
-        'La cuota gratuita de análisis está agotada en este momento. Inténtelo más tarde o escríbanos y lo hacemos por usted.',
+        'La cuota gratuita de análisis de Google está agotada en este momento: es un límite de Google, no un problema de su sitio web. Inténtelo más tarde o escríbanos y lo hacemos por usted.',
       unreachable:
         'Google no pudo cargar esa dirección. Revise la ortografía y compruebe que el sitio sea accesible públicamente.',
     },
@@ -864,7 +869,7 @@ export const es: SiteContent = {
 
   chat: {
     launch: 'Pregunte al estudio',
-    launchAria: 'Abrir el asistente del estudio',
+    launchAria: 'Pregunte al estudio — abrir el asistente',
     title: 'Asistente del estudio',
     subtitle: 'El mismo tipo de asistente que integramos en los sitios de clientes.',
     intro:
@@ -888,7 +893,8 @@ export const es: SiteContent = {
       failed: 'Algo ha fallado de nuestro lado. Inténtelo de nuevo o escríbanos un correo.',
       busy: 'El asistente está ocupado ahora mismo. Inténtelo de nuevo en un momento.',
       rateLimited: 'Son muchas preguntas en una hora. Escríbanos un correo, por favor.',
-      tooLong: 'Esta conversación se ha alargado. Empiece una nueva o escríbanos un correo.',
+      tooLong:
+        'Esta conversación se ha alargado. Recargue la página para empezar una nueva o escríbanos un correo.',
       offline: 'No se puede contactar con el asistente. Escríbanos un correo, por favor.',
     },
   },
@@ -917,7 +923,7 @@ export const es: SiteContent = {
         {
           heading: 'IVA',
           body: [
-            'Número de identificación fiscal según § 27a UStG: [NIF-IVA]', // TODO-CONTENT
+            'Número de identificación a efectos del IVA según § 27a UStG: [NIF-IVA]', // TODO-CONTENT
             'Si aplica el régimen de pequeño empresario del § 19 UStG, no se repercute IVA y aquí debería figurar esa indicación.',
           ],
         },
@@ -959,7 +965,7 @@ export const es: SiteContent = {
       title: 'Política de privacidad',
       intro:
         'Este sitio está construido para recoger la menor cantidad de datos posible. No usa cookies, no ejecuta analítica ni rastreo, y no carga fuentes ni scripts desde servidores de terceros. Hay dos excepciones, ambas descritas en detalle más abajo: la herramienta de análisis web y el asistente de chat. Ninguna transmite nada hasta que usted la inicia activamente.',
-      updated: 'Última actualización: julio de 2026',
+      updated: 'Última actualización: octubre de 2026',
       sections: [
         {
           heading: '1. Responsable del tratamiento',
@@ -994,7 +1000,7 @@ export const es: SiteContent = {
             'Nuestro sitio web ofrece un asistente de chat que responde preguntas sobre el estudio. Solo se inicia cuando usted lo abre activamente; no se envía nada hasta que usted manda un mensaje.',
             'Al enviar un mensaje, ese mensaje y el desarrollo previo de la conversación se transmiten a nuestra propia función de servidor y, desde allí, a Anthropic PBC, 548 Market St, PMB 90375, San Francisco, CA 94104, EE. UU., que genera la respuesta con el modelo de lenguaje Claude. Su dirección IP la procesa nuestra función de servidor para prevenir abusos y no se comunica a Anthropic.',
             'Finalidad y base jurídica: el asistente solo funciona a petición expresa suya, por lo que la base jurídica es su consentimiento conforme al art. 6.1.a RGPD, otorgado al enviar activamente un mensaje. Puede retirar su consentimiento en cualquier momento con efectos para el futuro simplemente dejando de usar el asistente. Además, existe nuestro interés legítimo en la prevención de abusos descrita, art. 6.1.f RGPD.',
-            'Transferencia a terceros países: Anthropic PBC está certificada en el marco EU-US Data Privacy Framework, respecto del cual la Comisión Europea ha reconocido un nivel de protección adecuado (decisión de adecuación de 10 de julio de 2023). Con Anthropic existe además un contrato de encargo de tratamiento conforme al art. 28 RGPD.',
+            'Transferencia a terceros países: Anthropic PBC está certificada en el Marco de Privacidad de Datos UE-EE. UU., respecto del cual la Comisión Europea ha reconocido un nivel de protección adecuado (decisión de adecuación de 10 de julio de 2023). Con Anthropic existe además un contrato de encargo de tratamiento conforme al art. 28 RGPD.',
             'Conservación: nosotros no almacenamos la conversación. Existe en su navegador mientras la ventana de chat está abierta y desaparece al cerrar o recargar la página. Anthropic conserva entradas y salidas durante un tiempo limitado para detectar abusos y no las utiliza para entrenar sus modelos. Nuestra función de servidor guarda un contador por dirección IP durante un máximo de 65 minutos, únicamente para aplicar un límite de uso.',
             'Le rogamos que no introduzca en el chat categorías especiales de datos personales (por ejemplo, datos de salud) ni información confidencial. Para asuntos sensibles, escríbanos por correo electrónico.',
             'El asistente genera sus respuestas de forma automatizada y puede equivocarse. Sus respuestas no son jurídicamente vinculantes y no se adopta ninguna decisión con efectos jurídicos para usted sobre la base de la conversación.',
@@ -1015,7 +1021,7 @@ export const es: SiteContent = {
             'Este sitio enlaza a WhatsApp para que pueda escribirnos directamente. El enlace solo abre WhatsApp — la mera carga de nuestras páginas no establece ninguna conexión con WhatsApp ni con Meta, y no incrustamos ningún widget ni píxel de seguimiento.',
             'Si decide escribirnos allí, la conversación es tratada por WhatsApp Ireland Limited y, según la configuración del servicio, por Meta Platforms, Inc. en Estados Unidos. No tenemos influencia sobre ese tratamiento; WhatsApp recibe su número de teléfono, el contenido de sus mensajes y metadatos sobre la comunicación. La información de privacidad de Meta se aplica de forma complementaria.',
             'Base jurídica: su consentimiento, otorgado al abrir deliberadamente el chat y escribirnos, art. 6.1.a RGPD; si su mensaje se refiere a la preparación o ejecución de un contrato, además art. 6.1.b RGPD.',
-            'Transferencia a un tercer país: Meta Platforms, Inc. está certificada en el EU-US Data Privacy Framework, que la Comisión Europea ha reconocido como nivel de protección adecuado (decisión de adecuación de 10 de julio de 2023).',
+            'Transferencia a un tercer país: Meta Platforms, Inc. está certificada en el Marco de Privacidad de Datos UE-EE. UU., que la Comisión Europea ha reconocido como nivel de protección adecuado (decisión de adecuación de 10 de julio de 2023).',
             'Conservación: los mensajes se eliminan una vez resuelta definitivamente su consulta, salvo obligaciones legales de conservación. Si prefiere no usar WhatsApp, el correo electrónico funciona igual de bien.',
           ],
         },

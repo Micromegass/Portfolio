@@ -25,6 +25,7 @@ export interface SiteContent {
     items: { page: PageKey; label: string }[];
     cta: string;
     menuLabel: string;
+    langsLabel: string;
     homeAria: string;
     openMenu: string;
     closeMenu: string;
@@ -60,6 +61,8 @@ export interface SiteContent {
     ctaSecondary: string;
     /** Reassurance under the hero's check field */
     checkNote: string;
+    /** Google-transfer disclosure under the hero's check field; links to the privacy policy */
+    checkPrivacyNote: string;
     facts: { value: string; label: string }[];
     transformer: {
       before: string;
@@ -265,6 +268,8 @@ export interface SiteContent {
     submit: string;
     running: string;
     runningNote: string;
+    /** Announced to screen readers when results arrive. */
+    doneNote: string;
     privacyNote: string;
     privacyLink: string;
     scoresLabel: string;
@@ -272,9 +277,13 @@ export interface SiteContent {
     vitalsLabel: string;
     vitals: { lcp: string; cls: string; tbt: string; si: string };
     opportunitiesLabel: string;
+    /** Only shown when performance scores 90+ — otherwise it would contradict the rings. */
     opportunitiesNone: string;
+    /** Empty list under a sub-90 performance score: no single fix, not "no problem". */
+    opportunitiesNoStandout: string;
     savingsLabel: string;
-    scale: { good: string; ok: string; poor: string };
+    /** `na` labels a score PageSpeed could not compute — never shown as 0. */
+    scale: { good: string; ok: string; poor: string; na: string };
     /** Recovery action shown with a failed check — a real button, not prose. */
     errorCta: string;
     errorSubject: string;
