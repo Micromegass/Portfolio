@@ -84,11 +84,34 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let split = reduced ? 0.5 : 0.12;
-  let target = 0.5;
+  // The ambient sweep tells the story in order: it opens on the old site
+  // (seam far right), wipes across to the new one, rests there, then eases
+  // into a slow back-and-forth comparison.
+  const OLD_SIDE = 0.98;
+  const NEW_SIDE = 0.06;
+  const REVEAL_S = 2.6;
+  const HOLD_S = 1.4;
+  const BLEND_S = 1.8;
+  let split = reduced ? 0.5 : OLD_SIDE;
+  let target = split;
   let auto = !reduced;
   let pointerActive = false;
-  let t0 = performance.now();
+  /** Seconds of *visible* sweep: the clock stands still off-screen and while
+      scrolling, so the reveal plays when someone is actually looking. */
+  let clock = 0;
+  /** Where the breathing phase starts from: the new side after a reveal, or
+      wherever the visitor left the seam when the sweep resumes. */
+  let restAt = NEW_SIDE;
+
+  const easeInOut = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  function sweepTarget(c: number) {
+    if (c < REVEAL_S) return OLD_SIDE + (NEW_SIDE - OLD_SIDE) * easeInOut(c / REVEAL_S);
+    const b = c - REVEAL_S - HOLD_S;
+    if (b < 0) return restAt;
+    const breath = 0.5 - 0.3 * Math.cos(b * 0.55);
+    const k = 1 - Math.pow(1 - Math.min(1, b / BLEND_S), 3);
+    return restAt + (breath - restAt) * k;
+  }
   let webgl: {
     render: (s: number) => void;
     swap: (a: CanvasImageSource, b: CanvasImageSource) => void;
@@ -156,7 +179,9 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
       // Still here after all: leaving or blurring will schedule it again.
       if (hovering || document.activeElement === slider) return;
       auto = true;
-      t0 = performance.now();
+      // Pick up from where the visitor left the seam; no replayed reveal.
+      restAt = split;
+      clock = REVEAL_S + HOLD_S;
     }, RESUME_DELAY_MS);
   }
 
@@ -254,20 +279,20 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
   );
 
   if (!reduced) {
+    let last = performance.now();
     const tick = () => {
-      if (!onScreen || performance.now() < scrollingUntil) {
+      const now = performance.now();
+      if (!onScreen || now < scrollingUntil) {
+        last = now;
         requestAnimationFrame(tick);
         return;
       }
       if (auto) {
-        const t = (performance.now() - t0) / 1000;
-        // settle from the "before" state into a slow breathing comparison
-        const intro = Math.min(1, t / 1.8);
-        const eased = 1 - Math.pow(1 - intro, 3);
-        target = 0.12 + eased * (0.5 - 0.12) + Math.sin(t * 0.55) * 0.3 * eased;
-        target = Math.max(0.05, Math.min(0.95, target));
-        slider.value = String(Math.round(target * 100));
+        clock += Math.min(now - last, 50) / 1000;
+        target = sweepTarget(clock);
+        slider.value = String(Math.round(Math.max(0.03, Math.min(0.97, target)) * 100));
       }
+      last = now;
       split += (target - split) * 0.1;
 
       if (webgl) webgl.render(split);
@@ -287,11 +312,12 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
       paint2d(split);
       return;
     }
-    // Replay the reveal from the "before" side so every pair is seen morphing.
+    // Replay the reveal from the old site so every pair is seen morphing.
     cancelResume();
-    split = 0.12;
+    split = target = OLD_SIDE;
+    restAt = NEW_SIDE;
+    clock = 0;
     auto = true;
-    t0 = performance.now();
     if (!webgl) paint2d(split);
   }
 
