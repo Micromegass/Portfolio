@@ -5,7 +5,8 @@ Trilingual (EN/DE/ES) static marketing site for **RENOVO**, a one-person AI-firs
 ## Positioning & voice
 
 - Studio brand, not a personal portfolio. Wordmark `RENOVO` + `AI Web Studio`; Axel appears only on the Studio page (`/studio/`) and in legal pages.
-- Positioning: "Your website, rebuilt for the AI era." Modernise outdated business websites, add an AI assistant, build real web apps — in weeks, not quarters.
+- Headline (since 2026-12-17): **"Modern websites. Real web apps."** (DE "Moderne Websites. Echte Web-Apps.", ES "Sitios web modernos. Aplicaciones web reales.") — chosen by Axel; it replaced "Your website, rebuilt for the AI era".
+- Positioning: Modernise outdated business websites, add an AI assistant, build real web apps — in weeks, not quarters.
 - Lead offers in priority order: **1) relaunch/modernisation, 2) websites with a built-in AI assistant, 3) web apps with backends.**
 - Voice: studio voice, client's problem first. Plain language, no jargon, no hype, no hard sell. Speaks as "we" about the studio; avoids "I did X" biography on service pages.
 - Primary CTA everywhere: *Get a free website review* (send us your site, get an honest verdict).
@@ -17,10 +18,10 @@ Trilingual (EN/DE/ES) static marketing site for **RENOVO**, a one-person AI-firs
 
 ## Design system — dark studio
 
-- **Signature (the "wow"):** the hero **transformer** — an outdated 2011-style business website dissolving into its modern relaunch, draggable and auto-sweeping. `Transformer.astro` + `scripts/transformer.ts` + `scripts/siteRender.ts`. Both mock sites are drawn procedurally on canvas (no image assets) and localized via `data/renderLabels.ts`. The spectacle *is* the sales pitch — keep it on-message.
+- **Signature (the "wow"):** the hero **transformer** — an outdated 2011-style business website dissolving into its modern relaunch, draggable and auto-sweeping. `Transformer.astro` + `scripts/transformer.ts` + `scripts/siteRender.ts`. Both mock sites are drawn procedurally on canvas (no image assets) and localized via `data/renderLabels.ts`. The spectacle *is* the sales pitch — keep it on-message. Since 2026-12-17 a **project switcher** under the stage (Example · Therapiezentrum am Kreisel · Betten Bauernfeind · HomeMed) swaps in real before/after screenshots from `public/images/relaunch/<key>-{before,after}.webp` (1600×900, fetched only on click/hover; `setPair()` in `transformer.ts`). The stage renders WebGL at 1× pixel ratio and holds still while the page scrolls — rendering at devicePixelRatio during scroll was the cause of the scroll jank.
 - **Progressive enhancement, in this order:** canvas 2D composite paints first → Three.js shader morph (noise dissolve, chromatic seam, magenta glow) upgrades it after `load` + idle + in-viewport → `prefers-reduced-motion` stays on a static split. A canvas can hold only one context type, hence two stacked canvases (`#tx-canvas` WebGL, `#tx-fallback` 2D).
 - **Color & themes:** two themes, one vivid magenta accent `#FF3D77`. Sections declare `data-tone="dark" | "light" | "contrast"` and style **only** through the resolved `--bg/--fg/--fg-mute/--line/--surface/--accent-text` tokens. In dark theme `tone=dark` is near-black and `tone=light` is off-white; in light theme both are light (white vs. soft grey) and `tone=contrast` stays near-black in both (CTA band, footer). `:root` carries the canvas tone as a default — without it, text outside a toned section falls back to black and vanishes on the dark canvas. Buttons are magenta with **near-black text** (`--on-accent`, 5.8:1 — white on magenta fails). Light-theme status colours are darkened to clear 4.5:1. Theme choice persists in `localStorage` and is applied by an inline `<head>` script; no stored choice follows the OS. Re-validate contrast before changing any colour.
-- **Type:** one family, Hanken Grotesk Variable. Hierarchy from weight (780 display) and tight tracking (-0.038em). Self-hosted only (GDPR — never load Google Fonts CDN).
+- **Type:** one family, Hanken Grotesk Variable. Hierarchy from weight (680 display) and tight tracking (-0.032em). Scale calmed on 2026-12-17 (h1 max 4.25rem, h2 2.6rem) after Axel found the site too loud. No eyebrow/kicker labels above section headings; card metadata labels are muted, not pink. Self-hosted only (GDPR — never load Google Fonts CDN).
 - **Motion:** hero entrance is **pure CSS** (`[data-hero-seq]`, see global.css) so above-the-fold text never waits on JS. Scroll reveals use IntersectionObserver + `.is-in` classes, armed by an inline `<head>` script that removes itself after 3.5s if the bundle never initialises. Never gate content behind scroll-position maths — it desynced with smooth scroll and left sections invisible.
 
 ## Free website check (lead magnet)
@@ -48,7 +49,7 @@ Written to current German law: Impressum cites **§ 5 DDG** and **§ 18(2) MStV*
 
 ## Stack & conventions
 
-- Astro 7 (static, built-in i18n) + TypeScript, Three.js, GSAP ticker + Lenis, hand-written CSS tokens. No Tailwind, no UI kits.
+- Astro 7 (static, built-in i18n) + TypeScript, Three.js, hand-written CSS tokens. Native browser scrolling — Lenis and GSAP were removed on 2026-12-17; do not reintroduce a smooth-scroll library. No Tailwind, no UI kits.
 - Content lives in `src/data/{en,de,es}.ts` against one `SiteContent` type — translations cannot drift. Components never hardcode copy.
 - Routes are generated from the single map in `src/lib/i18n.ts` (`routes`), including localized slugs (`/de/ki-assistent/`, `/es/rediseno-web/`). Add a page there once and all three languages follow.
 - Studio identity (name, domain, email) is centralised in `studio` in `src/lib/i18n.ts`. `astro.config.mjs` `site` must match `studio.domain`.
@@ -56,7 +57,7 @@ Written to current German law: Impressum cites **§ 5 DDG** and **§ 18(2) MStV*
 
 ## Verification (Lighthouse is currently unreliable here)
 
-The local Lighthouse CLI returns `NO_FCP` for every URL including `example.com` — the tool is broken in this environment, not the site. Verify with Playwright instead: CPU-throttle 4x via CDP, read `first-contentful-paint` / `layout-shift` / `longtask` from the performance timeline, and run `axe-core` for WCAG A/AA. Last run: FCP 48–172ms, CLS 0, zero long tasks, **0 axe violations** across 10 pages in 3 languages, no JS errors.
+The local Lighthouse CLI returns `NO_FCP` for every URL including `example.com` — the tool is broken in this environment, not the site. Verify with Playwright instead: CPU-throttle 4x via CDP, read `first-contentful-paint` / `layout-shift` / `longtask` from the performance timeline, and run `axe-core` for WCAG A/AA. Last run (2026-12-17): **0 axe violations** on 14 pages × 2 themes in 3 languages, CLS ≤ 0.007, no JS errors; switcher passes in chromium/webkit/firefox incl. reduced motion; scroll at 4× throttle: 2 frames over 33ms (was ~27). Playwright is **not** a project dependency — install it in the scratchpad (`npm i playwright @axe-core/playwright`); `npm uninstall` prunes stray copies from the project.
 
 ## Running it (cold-start quickstart)
 
@@ -64,7 +65,7 @@ The local Lighthouse CLI returns `NO_FCP` for every URL including `example.com` 
 - **Env:** copy `.env.example` → `.env`. `PUBLIC_PSI_KEY` (optional) makes the website check reliable; `PUBLIC_CHAT_ENDPOINT` (the worker URL) is what switches the chat widget on. Both are public by design. Leaving `PUBLIC_CHAT_ENDPOINT` empty is the correct default until the worker is deployed — an unset endpoint omits the widget entirely.
 - **Assistant backend:** in `backend/`, `npm install` then `npm run dev` (regenerates the knowledge base and runs `wrangler dev`). Deploy steps and cost notes are in `backend/README.md`. Regenerate grounding after any copy change: `npm run knowledge` (in `backend/`, or `node scripts/build-knowledge.mjs` from the root).
 - **Verify** with Playwright + axe-core, not local Lighthouse (see below). Playwright is installed; `@axe-core/playwright` installs into the scratchpad and is imported by absolute path in throwaway test scripts — it is not a project dependency.
-- **State on handoff:** working tree clean and pushed; live site (GitHub Pages, noindex) serves everything except the chat widget, which stays dormant until Axel deploys the worker. Nothing is half-finished in the tree.
+- **State on handoff (2026-12-17):** three commits on `main` (real relaunches, native scroll, quieter design + CMS offer) — **committed, not pushed**; pushing deploys to GitHub Pages. Before that: live site (GitHub Pages, noindex) serves everything except the chat widget, which stays dormant until Axel deploys the worker. Nothing is half-finished in the tree.
 
 ## Decisions log
 
@@ -90,9 +91,14 @@ The local Lighthouse CLI returns `NO_FCP` for every URL including `example.com` 
 - 2026-08-30: **Pricing published — this reverses the 2026-07-10 "no pricing" decision.** New page at `/pricing/` · `/de/preise/` · `/es/precios/` (`PricingPage.astro`, `pricing` section in the three data files). Numbers came from market research over ~30 sources: German freelancer/micro-studio price pages cluster at €1,450–2,490 for this work and the published freelancer floor is "ab €1.000", so **Axel chose €1,200 / €1,900 deliberately below market** to win simple-website clients; the research floor of €1,450 is on record if he later wants to move up. Care plan €39/month is inside the German €39–99 band and **cancellable monthly** where the market locks 6–12 months. Prices are **EUR in all three languages** — the ES page adds one line inviting Colombian visitors to talk, because €1,200 ≈ 4.3M COP is upper-agency money in Medellín and a second price list would create two public realities. **Consequences that must stay in step:** `prompt.ts` rule 2 (assistant may now quote the listed figures, nothing more), the `## Pricing` block in `build-knowledge.mjs` (it cherry-picks — a new `SiteContent` section does *not* flow in on its own), `llms.txt.ts` (the "No pricing is published" claim is gone), the relaunch FAQ in all three languages, and `Seo.astro` (FAQPage + Service/Offer schema; offers are derived from the price strings, and a `null` price contributes no offer). Header burger moved 920px → 1024px with a tightening step at 1240px: seven nav items wrapped the row onto two lines, and the DE/ES CTA label wrapped inside its own pill.
 - 2026-08-30: Fixed a silent bug in `scripts/build-knowledge.mjs` — the builds loop read `p.url`, but the data shape is `preview: { url, label }`, so **no preview link had ever reached the assistant**.
 
+- 2026-12-17: **Real relaunches on the site.** Hero switcher with three real before/after pairs. Kreisel's old Wix site exists only in the Wayback Machine, which renders it blank; the "before" was made by replaying the archived HTML (`id_` snapshot 2026-08-09) against Wix's still-live CDN in Playwright. HomeMed's old homemed.info was captured on 2026-12-17 before its cutover; Betten's old site from bettenbauernfeind.de the same day. "After" shots of Betten Bauernfeind and HomeMed are their password-protected previews as of 2026-12-17 (Axel: show them as they are now) — **re-capture both at their go-live**. **Kreisel** is now the third live case (`/work/therapiezentrum-am-kreisel/`, `caseOrder` in `i18n.ts` drives the "next case" link); **Betten Bauernfeind** and **HomeMed** are "launching soon" builds without links (clients agreed to be shown); **Kanbot** (`~/code/asana-ai`) is an in-house build with a demo-data board screenshot and no link until it has a public URL. Home shows client builds only (`inHouse` set filters Trazo and Kanbot).
+- 2026-12-17: **Content management offer.** Relaunch service (card, solution, FAQ) offers websites with their own content management system, with Betten Bauernfeind (Wagtail) as the example; it needs a backend, so on `/pricing/` it sits under "talk to us", never at the fixed prices. Betten copy says the owners *can* update offers — nobody has signed in there yet.
+- 2026-12-17: Case-study outcomes list fixed to `--on-contrast-mute` (was 2.7:1 on the contrast box in every case page).
+
 ## Roadmap
 
 1. ✅ Strategy, concept, full trilingual build, deploy
-2. Fill `TODO-CONTENT`: testimonial, lab project links, Impressum data, final domain + email
-3. Deploy the assistant worker (`backend/README.md`), set `PUBLIC_CHAT_ENDPOINT`, bind KV for rate limiting
-4. Then: real domain + hosting (Cloudflare Pages/Vercel), flip noindex, OG images, first real AI-assistant reference project
+2. At go-live of Betten Bauernfeind and HomeMed: re-capture their "after" screenshots, flip status to live, add links, consider case studies. Give Kanbot its link once public.
+3. Fill `TODO-CONTENT`: testimonial, lab project links, Impressum data, final domain + email
+4. Deploy the assistant worker (`backend/README.md`), set `PUBLIC_CHAT_ENDPOINT`, bind KV for rate limiting
+5. Then: real domain + hosting (Cloudflare Pages/Vercel), flip noindex, OG images, first real AI-assistant reference project
