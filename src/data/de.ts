@@ -122,13 +122,13 @@ export const de: SiteContent = {
     transformer: {
       before: 'Vorher',
       after: 'Nachher',
-      hint: 'Ziehen zum Vergleichen. Das Beispiel ist eine Illustration — die anderen drei sind echte Relaunches.',
+      hint: 'Ziehen zum Vergleichen — links die alte Website, rechts die, die wir gebaut haben.',
       pickLabel: 'Relaunch zum Vergleichen wählen',
       projects: [
-        { key: 'example', label: 'Beispiel', alt: 'Illustration: eine veraltete Firmenwebsite verwandelt sich in ihren modernen Relaunch' },
-        { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'Live', alt: 'Die alte und die neue Startseite des Therapiezentrums am Kreisel, einer Therapiepraxis in Herzogenaurach' },
-        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von Betten Bauernfeind, einem Bettenfachgeschäft in Fürth' },
-        { key: 'homemed', label: 'HomeMed', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von HomeMed, einer Heilpraktikerschule' },
+        { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'Live', alt: 'Die alte und die neue Startseite des Therapiezentrums am Kreisel, einer Therapiepraxis in Herzogenaurach', link: { label: 'Zur Fallstudie', page: 'case-kreisel' } },
+        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von Betten Bauernfeind, einem Bettenfachgeschäft in Fürth', link: { label: 'Mehr zum Projekt', page: 'work', hash: 'build-bauernfeind' } },
+        { key: 'homemed', label: 'HomeMed', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von HomeMed, einer Heilpraktikerschule', link: { label: 'Mehr zum Projekt', page: 'work', hash: 'build-homemed' } },
+        { key: 'davidleutert', label: 'David Leutert', status: 'Beim Kunden in Review', alt: 'Die alte und die neue Startseite von David Leutert, Illustrator und Letterer in Berlin', link: { label: 'Mehr zum Projekt', page: 'work', hash: 'build-davidleutert' } },
       ],
     },
     services: {

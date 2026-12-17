@@ -17,7 +17,7 @@ const w = t(locale).work;
 const shot = buildImages[build.key];
 ---
 
-<article class="build card">
+<article class="build card" id={`build-${build.key}`}>
   <div class="build__shot">
     <!-- Two-up above 700px, full width below. `widths` (not `densities`): with
          x-descriptors `sizes` is inert, so a 2x phone would still pull the
@@ -54,6 +54,11 @@ const shot = buildImages[build.key];
 </article>
 
 <style>
+  /* Linked from the hero switcher (#build-<key>): clear the sticky header. */
+  .build {
+    scroll-margin-top: 6rem;
+  }
+
   .build {
     overflow: hidden;
     display: flex;

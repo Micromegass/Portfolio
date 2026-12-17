@@ -14,8 +14,8 @@ export type BuildKey =
 /** Finished, live client projects with their own case-study page. */
 export type CaseKey = 'physio' | 'ikuna' | 'kreisel';
 
-/** Pairs the hero transformer can show. `example` is the procedural demo. */
-export type RelaunchKey = 'example' | 'kreisel' | 'bauernfeind' | 'homemed';
+/** Real relaunches the hero transformer can compare (screenshots in public/images/relaunch). */
+export type RelaunchKey = 'kreisel' | 'bauernfeind' | 'homemed' | 'davidleutert';
 
 /** One typed shape for all three languages — translations cannot drift. */
 export interface SiteContent {
@@ -68,10 +68,19 @@ export interface SiteContent {
       /** Accessible name of the project switcher under the stage. */
       pickLabel: string;
       /**
-       * One entry per switcher button. Real projects show screenshots of the
-       * old and the new home page; `status` must stay true (live vs. launching).
+       * One entry per switcher button, first = shown on load. Each compares
+       * screenshots of the old and the new home page. `status` must stay true
+       * (live vs. launching vs. in review); `link` points at our own page about
+       * the project — a case study, or its card in Current builds — never at a
+       * client preview.
        */
-      projects: { key: RelaunchKey; label: string; status?: string; alt: string }[];
+      projects: {
+        key: RelaunchKey;
+        label: string;
+        status: string;
+        alt: string;
+        link: { label: string; page: PageKey; hash?: string };
+      }[];
     };
     services: { eyebrow: string; title: string; intro: string; more: string };
     work: { eyebrow: string; title: string; intro: string; more: string };

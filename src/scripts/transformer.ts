@@ -1,7 +1,6 @@
-import { drawAfter, drawBefore, makeSiteCanvas, type RenderLabels } from './siteRender';
-
 /**
- * The hero centrepiece: an outdated website dissolving into its relaunch.
+ * The hero centrepiece: a real client's old website dissolving into the
+ * relaunch we built. Pairs are screenshots chosen with the switcher below it.
  *
  * Progressive enhancement in three stages so the wow never costs the page:
  *   1. Canvas 2D composite paints immediately (works everywhere, no deps).
@@ -32,11 +31,10 @@ interface Options {
   fallback: HTMLCanvasElement;
   frame: HTMLElement;
   slider: HTMLInputElement;
-  labels: RenderLabels;
 }
 
-/** A real before/after pair; `null` returns to the procedural example. */
-export type Pair = { before: CanvasImageSource; after: CanvasImageSource } | null;
+/** A real before/after pair: screenshots of the old and the new home page. */
+export type Pair = { before: CanvasImageSource; after: CanvasImageSource };
 
 export interface TransformerHandle {
   /** Swap what the stage compares. Safe to call before the stage has started. */
@@ -70,11 +68,19 @@ export function initTransformer(options: Options): TransformerHandle {
   };
 }
 
-function run({ canvas, fallback, frame, slider, labels }: Options): (pair: Pair) => void {
-  const exampleBefore = makeSiteCanvas(W, H, drawBefore, labels);
-  const exampleAfter = makeSiteCanvas(W, H, drawAfter, labels);
-  let before: CanvasImageSource = exampleBefore;
-  let after: CanvasImageSource = exampleAfter;
+function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void {
+  // Until the first pair has decoded, both sides are the frame's own dark
+  // surface, so the stage never flashes white or shows a broken image.
+  const blank = document.createElement('canvas');
+  blank.width = W;
+  blank.height = H;
+  const bctx = blank.getContext('2d');
+  if (bctx) {
+    bctx.fillStyle = '#0b0a0c';
+    bctx.fillRect(0, 0, W, H);
+  }
+  let before: CanvasImageSource = blank;
+  let after: CanvasImageSource = blank;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -257,8 +263,8 @@ function run({ canvas, fallback, frame, slider, labels }: Options): (pair: Pair)
 
   // ---- switching pairs ----------------------------------------------
   function setPair(pair: Pair) {
-    before = pair?.before ?? exampleBefore;
-    after = pair?.after ?? exampleAfter;
+    before = pair.before;
+    after = pair.after;
     webgl?.swap(before, after);
     if (reduced) {
       paint2d(split);

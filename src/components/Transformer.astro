@@ -1,5 +1,5 @@
 ---
-import type { Locale } from '@/lib/i18n';
+import { href, type Locale } from '@/lib/i18n';
 import { t } from '@/data';
 
 interface Props {
@@ -9,14 +9,15 @@ interface Props {
 const { locale } = Astro.props;
 const tr = t(locale).home.transformer;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const example = tr.projects[0];
+const first = tr.projects[0];
+const linkFor = (l: (typeof first)['link']) => href(l.page, locale) + (l.hash ? `#${l.hash}` : '');
 ---
 
 <figure class="transformer" data-reveal data-base={base}>
   <div class="transformer__frame" id="tx-frame">
     <!-- Two canvases: 2D paints immediately, WebGL takes over on upgrade.
          A canvas can only ever hold one context type, so they cannot share. -->
-    <canvas id="tx-canvas" width="1600" height="900" role="img" aria-label={example.alt}
+    <canvas id="tx-canvas" width="1600" height="900" role="img" aria-label={first.alt}
     ></canvas>
     <canvas id="tx-fallback" width="1600" height="900" aria-hidden="true"></canvas>
     <div class="transformer__tags" aria-hidden="true">
@@ -33,7 +34,6 @@ const example = tr.projects[0];
           class="transformer__btn"
           data-key={p.key}
           data-alt={p.alt}
-          data-status={p.status ?? ''}
           aria-pressed={i === 0 ? 'true' : 'false'}
         >
           {p.label}
@@ -41,7 +41,21 @@ const example = tr.projects[0];
       ))
     }
   </div>
-  <p class="transformer__now" id="tx-now" aria-live="polite"></p>
+
+  <!-- One line per project, rendered here so every link exists without JS;
+       the script only shows the one that belongs to the pressed button. -->
+  <div class="transformer__now" aria-live="polite">
+    {
+      tr.projects.map((p, i) => (
+        <p data-for={p.key} hidden={i !== 0}>
+          <span class="transformer__status">{p.status}</span>
+          <a class="arrow-link" href={linkFor(p.link)}>
+            {p.link.label} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      ))
+    }
+  </div>
 
   <label class="transformer__control">
     <span class="sr-only">{`${tr.before} / ${tr.after}`}</span>
@@ -53,30 +67,22 @@ const example = tr.projects[0];
 
 <script>
   import { initTransformer } from '@/scripts/transformer';
-  import { renderLabels } from '@/data/renderLabels';
 
   const canvas = document.getElementById('tx-canvas') as HTMLCanvasElement | null;
   const fallback = document.getElementById('tx-fallback') as HTMLCanvasElement | null;
   const frame = document.getElementById('tx-frame');
   const slider = document.getElementById('tx-slider') as HTMLInputElement | null;
-  const locale = (document.documentElement.lang || 'en') as keyof typeof renderLabels;
 
   if (canvas && fallback && frame && slider) {
-    const stage = initTransformer({
-      canvas,
-      fallback,
-      frame,
-      slider,
-      labels: renderLabels[locale] ?? renderLabels.en,
-    });
+    const stage = initTransformer({ canvas, fallback, frame, slider });
 
     const root = frame.closest('figure') as HTMLElement;
     const base = root.dataset.base ?? '';
-    const now = document.getElementById('tx-now');
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('.transformer__btn')];
+    const lines = [...root.querySelectorAll<HTMLElement>('.transformer__now [data-for]')];
 
-    // Real pairs are fetched only when asked for (or hovered), never on load,
-    // so the hero costs exactly what it did before the switcher existed.
+    // Screenshot pairs are fetched on demand. The first one starts after the
+    // page's own `load`, so it never competes with the hero text for bandwidth.
     const cache = new Map<string, Promise<[HTMLImageElement, HTMLImageElement]>>();
     const loadImg = async (src: string) => {
       const img = new Image();
@@ -99,32 +105,30 @@ const example = tr.projects[0];
       return p;
     };
 
-    let wanted = 'example';
-    let shown = 'example';
+    const firstKey = buttons[0]?.dataset.key ?? '';
+    let wanted = '';
+    let shown = '';
     const press = (key: string) => {
       for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.key === key));
+      for (const l of lines) l.hidden = l.dataset.for !== key;
     };
     const select = async (btn: HTMLButtonElement) => {
-      const key = btn.dataset.key ?? 'example';
-      if (key === wanted) return;
+      const key = btn.dataset.key ?? '';
+      if (!key || key === wanted) return;
       wanted = key;
       press(key);
-      root.classList.toggle('is-loading', key !== 'example');
+      root.classList.add('is-loading');
       try {
-        const pair = key === 'example' ? null : await load(key);
+        const [before, after] = await load(key);
         if (wanted !== key) return; // a later click won
-        stage.setPair(pair ? { before: pair[0], after: pair[1] } : null);
+        stage.setPair({ before, after });
         shown = key;
         canvas.setAttribute('aria-label', btn.dataset.alt ?? '');
-        if (now) {
-          const status = btn.dataset.status;
-          now.textContent = status ? `${btn.textContent?.trim()} · ${status}` : '';
-        }
       } catch {
         // Keep showing whatever was there; let the visitor try again.
         if (wanted === key) {
           wanted = shown;
-          press(shown);
+          press(shown || key);
         }
       } finally {
         if (wanted === key || wanted === shown) root.classList.remove('is-loading');
@@ -135,11 +139,18 @@ const example = tr.projects[0];
       btn.addEventListener('click', () => void select(btn));
       const warm = () => {
         const k = btn.dataset.key;
-        if (k && k !== 'example') load(k).catch(() => {});
+        if (k) load(k).catch(() => {});
       };
       btn.addEventListener('pointerenter', warm, { once: true });
       btn.addEventListener('focus', warm, { once: true });
     }
+
+    const start = () => {
+      const b = buttons.find((x) => x.dataset.key === firstKey);
+      if (b && !wanted) void select(b);
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
   }
 </script>
 
@@ -315,14 +326,35 @@ const example = tr.projects[0];
   }
 
   .transformer__now {
+    min-height: 1.6em;
+    margin-top: var(--space-2);
+  }
+
+  .transformer__now p {
     max-width: none;
-    min-height: 1.4em;
-    text-align: center;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    font-size: var(--text-sm);
+  }
+
+  .transformer__now p[hidden] {
+    display: none;
+  }
+
+  .transformer__status {
     color: var(--fg-mute);
     font-size: var(--text-xs);
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    margin-top: var(--space-2);
+  }
+
+  .transformer__now .arrow-link {
+    font-size: var(--text-sm);
   }
 
   .transformer__hint {
