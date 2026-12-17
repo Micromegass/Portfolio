@@ -92,6 +92,36 @@ const p = c.pricing;
     </div>
   </section>
 
+  <!-- Running costs: a generic website builder vs. a site we build -->
+  <section class="band" data-tone="light">
+    <div class="wrap">
+      <SectionHead title={p.compare.title} intro={p.compare.intro} />
+      <div class="compare card" data-reveal>
+        <table class="compare__table">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">{p.compare.rows[0].label}</span></th>
+              <th scope="col">{p.compare.head[1]}</th>
+              <th scope="col" class="compare__ours">{p.compare.head[2]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              p.compare.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.label}</th>
+                  <td data-label={p.compare.head[1]}>{r.builder}</td>
+                  <td class="compare__ours" data-label={p.compare.head[2]}>{r.ours}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="compare__note" data-reveal>{p.compare.note}</p>
+    </div>
+  </section>
+
   <!-- The small print, said plainly -->
   <section class="band" data-tone="light">
     <div class="wrap">
@@ -445,6 +475,99 @@ const p = c.pricing;
 
     .care {
       grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---- running-cost comparison ---- */
+  .compare {
+    padding: 0;
+    overflow-x: auto;
+  }
+  .compare__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+  .compare__table th,
+  .compare__table td {
+    text-align: left;
+    vertical-align: top;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .compare__table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .compare__table thead th {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+  }
+  .compare__table tbody th {
+    font-weight: 650;
+    width: 26%;
+  }
+  .compare__table td {
+    color: var(--fg-mute);
+  }
+  .compare__table td.compare__ours {
+    color: var(--fg);
+    font-weight: 600;
+  }
+  .compare__table thead .compare__ours {
+    color: var(--accent-text);
+  }
+  .compare__note {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--fg-mute);
+    max-width: 70ch;
+  }
+  /* Phones: each row becomes a small block — label on top, the two
+     answers side by side, each carrying its column name. */
+  @media (max-width: 640px) {
+    .compare__table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .compare__table tbody tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-3);
+      padding: var(--space-3);
+      border-bottom: 1px solid var(--line);
+    }
+    .compare__table tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .compare__table tbody th,
+    .compare__table td {
+      padding: 0;
+      border: 0;
+      width: auto;
+    }
+    .compare__table tbody th {
+      grid-column: 1 / -1;
+      margin-bottom: var(--space-2);
+    }
+    .compare__table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fg-mute);
+      margin-bottom: 0.2em;
+    }
+    .compare__table td.compare__ours::before {
+      color: var(--accent-text);
     }
   }
 </style>

@@ -139,7 +139,7 @@ export const es: SiteContent = {
     },
     services: {
       eyebrow: 'Qué hacemos',
-      title: 'Tres formas de modernizar su presencia web.',
+      title: 'Cómo creamos, optimizamos y modernizamos su presencia web.',
       intro:
         'Cada proyecto empieza con la misma pregunta: ¿qué necesita realmente su negocio para ganar más clientes en línea?',
       more: 'Saber más',
@@ -173,6 +173,21 @@ export const es: SiteContent = {
       ],
     },
     testimonial: { quote: '', attribution: '' }, // TODO-CONTENT
+  },
+
+  cms: {
+    cardTitle: "Sitios web que usted mismo edita",
+    cardDesc: "Cambie textos, ofertas, horarios o su equipo cuando quiera, en un gestor de contenidos hecho a la medida de su sitio, no en uno genérico y sobrecargado.",
+    title: "Un sitio web que usted mismo puede editar.",
+    body: "Si su contenido cambia a menudo, construimos su sitio con su propio sistema de gestión de contenidos. Usted inicia sesión, cambia lo que necesita y publica, sin programador y sin esperas. Lo configuramos según sus páginas reales: ve los campos que usa y nada más.",
+    points: [
+      "Textos, imágenes, ofertas y horarios, editados por usted",
+      "Configurado según sus páginas: solo los campos que realmente usa",
+      "Necesita un backend, por eso se cotiza de forma individual y no a nuestros precios fijos",
+    ],
+    exampleTitle: "Ejemplo: Betten Bauernfeind",
+    exampleText: "Una tienda familiar de camas en Fürth, hecha con Wagtail: los dueños pueden actualizar ofertas y horarios ellos mismos.",
+    exampleLink: "Ver el proyecto",
   },
 
   services: {
@@ -341,16 +356,32 @@ export const es: SiteContent = {
     eyebrow: 'Proyectos',
     title: 'Sitios web con los que las empresas trabajan cada día.',
     intro:
-      'Tres negocios en marcha cuya presencia digital diseñamos y construimos — y lo que el estudio está construyendo ahora.',
+      'Negocios en marcha cuya presencia digital diseñamos y construimos — y lo que el estudio está construyendo ahora.',
     visitLabel: 'Ver sitio en vivo',
     readLabel: 'Leer el caso',
     casesEyebrow: 'Trabajo en vivo',
-    casesTitle: 'Tres negocios trabajan hoy con estos sitios',
+    casesTitle: 'Varios negocios trabajan hoy con estos sitios',
     casesIntro:
-      'Los tres sitios están en línea y en uso diario por negocios reales. Lea cómo se construyeron — o visítelos directamente.',
+      'Estos sitios están en línea y en uso diario por negocios reales. Lea cómo se construyeron — o visítelos directamente.',
     liveBadge: 'En vivo',
     buildsEyebrow: 'Proyectos actuales',
     buildsTitle: 'Lo que estamos construyendo ahora',
+    capabilities: {
+      title: "Lo que pueden hacer estos proyectos.",
+      intro: "Más allá del diseño: funciones que hemos construido y probado en los proyectos de arriba, y que también podemos construir para usted.",
+      proofLabel: "En",
+      items: [
+        { title: "Reservas en línea", desc: "Calendario de disponibilidad, proceso de reserva y un calendario que se sincroniza con Airbnb.", proof: "Ikuna Glamping" },
+        { title: "Áreas de miembros y cursos en línea", desc: "Inicio de sesión, acceso a cursos según la reserva, lecciones en video, seminarios en vivo con invitación de calendario y un foro.", proof: "HomeMed" },
+        { title: "Salir de un creador de sitios web", desc: "Cada dirección antigua se redirige, para que los enlaces y resultados de búsqueda sigan funcionando.", proof: "Therapiezentrum am Kreisel · Physio & Ergo Fürth · Fritz Lösel" },
+        { title: "Sin cookies ni rastreo", desc: "Sin solicitudes a terceros: mapas y recorridos 360° se cargan solo cuando el visitante hace clic.", proof: "Therapiezentrum am Kreisel · Fritz Lösel" },
+        { title: "Accesibilidad comprobada", desc: "Pruebas WCAG automáticas en cada página, en modo claro y oscuro, y una declaración de accesibilidad.", proof: "Therapiezentrum am Kreisel" },
+        { title: "Blog y ofertas de empleo", desc: "Artículos en dos idiomas con feed RSS y una página de empleo.", proof: "Physio & Ergo Fürth" },
+        { title: "Multilingüe", desc: "Alemán, inglés, español, con direcciones de página traducidas para los buscadores.", proof: "Physio & Ergo Fürth · Ikuna Glamping · Yo Soy Tattoo" },
+        { title: "Inicios de sesión seguros y copias de seguridad", desc: "Acceso con dos factores, bloqueo tras intentos fallidos, copias nocturnas cifradas con prueba de restauración.", proof: "Betten Bauernfeind · HomeMed" },
+        { title: "IA más allá del chat", desc: "Agentes de IA en un tablero de proyectos que se conecta con Claude, y análisis de imágenes con IA que ayuda a cotizar tatuajes.", proof: "Kanbot · Trazo" },
+      ],
+    },
     buildsIntro:
       'Proyectos de clientes en curso y los productos que desarrollamos internamente. Pregúntenos por cualquiera de ellos.',
     newTab: 'se abre en una pestaña nueva',
@@ -763,6 +794,19 @@ export const es: SiteContent = {
         ],
       },
     ],
+    compare: {
+      title: "Lo que paga cada mes después del lanzamiento.",
+      intro: "Los creadores de sitios web parecen baratos porque se paga en pequeñas cuotas mensuales, mientras exista el sitio. Con nosotros paga la construcción una sola vez y después solo el hosting. Costes habituales, IVA incluido:",
+      head: ["", "Creador de sitios web", "Hecho por nosotros"],
+      rows: [
+        { label: "Cuota mensual", builder: "12–17 € en el plan básico, 25–40 € para vender en línea o quitar límites", ours: "Ninguna" },
+        { label: "Hosting", builder: "Incluido en la cuota", ours: "Unos 5–10 € al mes, pagados directamente al proveedor" },
+        { label: "Contrato", builder: "Normalmente un año, pagado por adelantado", ours: "Sin permanencia mínima con nosotros" },
+        { label: "Su sitio web", builder: "Se queda en la plataforma: mudarse significa rehacerlo", ours: "Es suyo: el código funciona con cualquier proveedor" },
+        { label: "Costes de mantenimiento en tres años", builder: "Unos 430–1.440 € en cuotas", ours: "Unos 180–360 € de hosting" },
+      ],
+      note: "La construcción es un precio único (ver arriba) y nuestro plan de mantenimiento es opcional. Las cifras de los creadores son tarifas publicadas habituales en Alemania, a diciembre de 2026. Un dominio (unos 1–2 € al mes) se suma en ambos casos; algunos creadores lo incluyen el primer año.",
+    },
     notesLabel: 'Bueno saberlo',
     notes: [
       '¿Está en Colombia? Hablemos — ajustamos la propuesta al mercado local.',

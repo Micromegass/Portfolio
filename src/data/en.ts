@@ -139,7 +139,7 @@ export const en: SiteContent = {
     },
     services: {
       eyebrow: 'What we do',
-      title: 'Three ways we modernise your web presence.',
+      title: 'How we create, optimise and modernise your web presence.',
       intro:
         'Every project starts with the same question: what does your business actually need to win more customers online?',
       more: 'Learn more',
@@ -176,6 +176,21 @@ export const en: SiteContent = {
       quote: '', // TODO-CONTENT: LinkedIn testimonial pending
       attribution: '',
     },
+  },
+
+  cms: {
+    cardTitle: "Websites you edit yourself",
+    cardDesc: "Change texts, offers, opening hours or your team whenever you like — in a content management system built around your site, not a bloated all-purpose one.",
+    title: "A website you can edit yourself.",
+    body: "If your content changes often, we build your site with its own content management system. You sign in, change what you need and publish — no developer, no waiting. We set it up around your actual pages, so you see the fields you use and nothing else.",
+    points: [
+      "Texts, images, offers and opening hours — edited by you",
+      "Set up around your pages: only the fields you actually use",
+      "Needs a backend, so it is quoted individually rather than at our fixed prices",
+    ],
+    exampleTitle: "Example: Betten Bauernfeind",
+    exampleText: "A family-run bed shop in Fürth, built with Wagtail: the owners can update offers and opening hours themselves.",
+    exampleLink: "See the project",
   },
 
   services: {
@@ -344,16 +359,32 @@ export const en: SiteContent = {
     eyebrow: 'Work',
     title: 'Websites businesses run on every day.',
     intro:
-      'Three live businesses whose digital presence we designed and built — plus what the studio is working on right now.',
+      'Live businesses whose digital presence we designed and built — plus what the studio is working on right now.',
     visitLabel: 'Visit live site',
     readLabel: 'Read case study',
     casesEyebrow: 'Live client work',
-    casesTitle: 'Three businesses run on these sites today',
+    casesTitle: 'Multiple businesses run on these sites today',
     casesIntro:
-      'All three sites are online and in daily use by real businesses. Read how they were built, or visit them directly.',
+      'These sites are online and in daily use by real businesses. Read how they were built, or visit them directly.',
     liveBadge: 'Live',
     buildsEyebrow: 'Current builds',
     buildsTitle: 'What the studio is building right now',
+    capabilities: {
+      title: "What these projects can do.",
+      intro: "Beyond the look: features we have built and tested in the projects above — and can build for you.",
+      proofLabel: "In",
+      items: [
+        { title: "Online booking", desc: "Availability calendar, booking flow and a calendar that stays in sync with Airbnb.", proof: "Ikuna Glamping" },
+        { title: "Member areas & online courses", desc: "Logins, course access per booking, video lessons, live seminars with calendar invites and a forum.", proof: "HomeMed" },
+        { title: "Moving off a website builder", desc: "Every old address is redirected, so existing links and search results keep working.", proof: "Therapiezentrum am Kreisel · Physio & Ergo Fürth · Fritz Lösel" },
+        { title: "No cookies, no tracking", desc: "No requests to third parties: maps and 360° tours load only when the visitor clicks.", proof: "Therapiezentrum am Kreisel · Fritz Lösel" },
+        { title: "Accessibility, tested", desc: "Automated WCAG checks on every page in light and dark mode, plus an accessibility statement.", proof: "Therapiezentrum am Kreisel" },
+        { title: "Blog & job listings", desc: "Articles in two languages with an RSS feed, and a careers page.", proof: "Physio & Ergo Fürth" },
+        { title: "Multilingual", desc: "German, English, Spanish — with translated page addresses for search engines.", proof: "Physio & Ergo Fürth · Ikuna Glamping · Yo Soy Tattoo" },
+        { title: "Secure logins & backups", desc: "Two-factor sign-in, lockout after failed attempts, nightly encrypted backups with restore tests.", proof: "Betten Bauernfeind · HomeMed" },
+        { title: "AI beyond chat", desc: "AI agents on a project board that connects to Claude, and AI image analysis that helps prepare tattoo quotes.", proof: "Kanbot · Trazo" },
+      ],
+    },
     buildsIntro:
       'Client projects in flight and the products we develop in-house. Ask us about any of them.',
     newTab: 'opens in a new tab',
@@ -766,6 +797,19 @@ export const en: SiteContent = {
         ],
       },
     ],
+    compare: {
+      title: "What you pay every month after launch.",
+      intro: "Website builders look cheap because you pay in small monthly amounts — for as long as the site exists. With us you pay for the build once, then only for hosting. Typical running costs, VAT included:",
+      head: ["", "Website builder", "Built by us"],
+      rows: [
+        { label: "Monthly fee", builder: "€12–17 for an entry plan, €25–40 to sell online or lift limits", ours: "None" },
+        { label: "Hosting", builder: "Included in the fee", ours: "About €5–10 a month, paid directly to the host" },
+        { label: "Contract", builder: "Usually a year, paid in advance", ours: "No minimum term with us" },
+        { label: "Your website", builder: "Stays on the platform — moving means rebuilding", ours: "Yours: the code runs with any host" },
+        { label: "Running costs over three years", builder: "About €430–1,440 in fees", ours: "About €180–360 for hosting" },
+      ],
+      note: "The build itself is a one-off price (see above), and our care plan is optional. Builder figures are typical published rates in Germany as of December 2026. A domain (about €1–2 a month) comes on top in both cases; some builders include it for the first year.",
+    },
     notesLabel: 'Good to know',
     notes: [
       'All prices are net and exclude VAT.',

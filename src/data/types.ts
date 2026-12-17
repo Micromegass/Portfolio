@@ -98,6 +98,20 @@ export interface SiteContent {
     testimonial: { quote: string; attribution: string };
   };
 
+  /** Websites with their own content management system: a homepage card and
+   *  a highlighted block on the relaunch page (`#cms`). Needs a backend, so it
+   *  is never offered at the fixed prices. */
+  cms: {
+    cardTitle: string;
+    cardDesc: string;
+    title: string;
+    body: string;
+    points: string[];
+    exampleTitle: string;
+    exampleText: string;
+    exampleLink: string;
+  };
+
   /** The three service offerings — used on the homepage and as full pages. */
   services: Record<
     ServiceKey,
@@ -139,6 +153,15 @@ export interface SiteContent {
     buildsEyebrow: string;
     buildsTitle: string;
     buildsIntro: string;
+    /** What the projects above can do, each backed by the projects that have
+     *  it built (verified in their repos on 2026-12-17). Only list features
+     *  that actually exist in a named project. */
+    capabilities: {
+      title: string;
+      intro: string;
+      proofLabel: string;
+      items: { title: string; desc: string; proof: string }[];
+    };
     /** Appended to external links for screen readers. */
     newTab: string;
     /**
@@ -253,6 +276,17 @@ export interface SiteContent {
       includesLabel: string;
       includes: string[];
     }[];
+    /** Running costs after launch: a generic website builder vs. a site we
+     *  build. Never names a vendor; figures are typical published German rates
+     *  and must be re-checked when `updated` changes. */
+    compare: {
+      title: string;
+      intro: string;
+      /** Column headings: row label, builder, ours. */
+      head: [string, string, string];
+      rows: { label: string; builder: string; ours: string }[];
+      note: string;
+    };
     notesLabel: string;
     notes: string[];
     faqLabel: string;

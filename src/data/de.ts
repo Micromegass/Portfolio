@@ -139,7 +139,7 @@ export const de: SiteContent = {
     },
     services: {
       eyebrow: 'Was wir machen',
-      title: 'Drei Wege, Ihren Webauftritt zu modernisieren.',
+      title: 'Wie wir Ihren Webauftritt erstellen, optimieren und modernisieren.',
       intro:
         'Jedes Projekt beginnt mit derselben Frage: Was braucht Ihr Unternehmen wirklich, um online mehr Kunden zu gewinnen?',
       more: 'Mehr erfahren',
@@ -173,6 +173,21 @@ export const de: SiteContent = {
       ],
     },
     testimonial: { quote: '', attribution: '' }, // TODO-CONTENT
+  },
+
+  cms: {
+    cardTitle: "Websites, die Sie selbst pflegen",
+    cardDesc: "Texte, Angebote, Öffnungszeiten oder Ihr Team ändern, wann Sie wollen — in einem Content-Management-System, das zu Ihrer Website passt, statt in einem überladenen Baukasten.",
+    title: "Eine Website, die Sie selbst bearbeiten.",
+    body: "Wenn sich Ihre Inhalte oft ändern, bauen wir Ihre Website mit einem eigenen Content-Management-System. Sie melden sich an, ändern, was nötig ist, und veröffentlichen — ohne Entwickler, ohne Warten. Wir richten es nach Ihren tatsächlichen Seiten ein: Sie sehen die Felder, die Sie brauchen, und sonst nichts.",
+    points: [
+      "Texte, Bilder, Angebote und Öffnungszeiten — von Ihnen selbst gepflegt",
+      "Eingerichtet nach Ihren Seiten: nur die Felder, die Sie wirklich nutzen",
+      "Braucht ein Backend und wird deshalb individuell angeboten, nicht zu unseren Festpreisen",
+    ],
+    exampleTitle: "Beispiel: Betten Bauernfeind",
+    exampleText: "Ein Familienbetrieb für Betten in Fürth, gebaut mit Wagtail: Die Inhaber können Angebote und Öffnungszeiten selbst aktualisieren.",
+    exampleLink: "Zum Projekt",
   },
 
   services: {
@@ -341,16 +356,32 @@ export const de: SiteContent = {
     eyebrow: 'Projekte',
     title: 'Websites, auf denen Unternehmen täglich arbeiten.',
     intro:
-      'Drei laufende Unternehmen, deren digitalen Auftritt wir gestaltet und gebaut haben — dazu das, was im Studio gerade entsteht.',
+      'Laufende Unternehmen, deren digitalen Auftritt wir gestaltet und gebaut haben — dazu das, was im Studio gerade entsteht.',
     visitLabel: 'Website ansehen',
     readLabel: 'Fallstudie lesen',
     casesEyebrow: 'Live im Einsatz',
-    casesTitle: 'Mit diesen Websites arbeiten drei Unternehmen heute',
+    casesTitle: 'Mit diesen Websites arbeiten heute mehrere Unternehmen',
     casesIntro:
-      'Alle drei Websites sind online und bei echten Unternehmen täglich im Einsatz. Lesen Sie, wie sie entstanden sind — oder besuchen Sie sie direkt.',
+      'Diese Websites sind online und bei echten Unternehmen täglich im Einsatz. Lesen Sie, wie sie entstanden sind — oder besuchen Sie sie direkt.',
     liveBadge: 'Live',
     buildsEyebrow: 'Aktuelle Projekte',
     buildsTitle: 'Woran wir gerade bauen',
+    capabilities: {
+      title: "Was diese Projekte können.",
+      intro: "Mehr als Optik: Funktionen, die wir in den Projekten oben gebaut und getestet haben — und auch für Sie bauen können.",
+      proofLabel: "Bei",
+      items: [
+        { title: "Online-Buchung", desc: "Verfügbarkeitskalender, Buchungsablauf und ein Kalender, der sich mit Airbnb abgleicht.", proof: "Ikuna Glamping" },
+        { title: "Mitgliederbereiche & Online-Kurse", desc: "Logins, Kurszugang je nach Buchung, Videolektionen, Live-Seminare mit Kalendereinladung und ein Forum.", proof: "HomeMed" },
+        { title: "Umzug vom Website-Baukasten", desc: "Jede alte Adresse wird weitergeleitet, damit bestehende Links und Suchergebnisse weiter funktionieren.", proof: "Therapiezentrum am Kreisel · Physio & Ergo Fürth · Fritz Lösel" },
+        { title: "Keine Cookies, kein Tracking", desc: "Keine Anfragen an Dritte: Karten und 360°-Rundgänge laden erst, wenn Besucher klicken.", proof: "Therapiezentrum am Kreisel · Fritz Lösel" },
+        { title: "Barrierefreiheit, geprüft", desc: "Automatische WCAG-Prüfung jeder Seite im hellen und dunklen Modus, dazu eine Erklärung zur Barrierefreiheit.", proof: "Therapiezentrum am Kreisel" },
+        { title: "Blog & Stellenangebote", desc: "Beiträge in zwei Sprachen mit RSS-Feed und eine Karriereseite.", proof: "Physio & Ergo Fürth" },
+        { title: "Mehrsprachig", desc: "Deutsch, Englisch, Spanisch — mit übersetzten Seitenadressen für Suchmaschinen.", proof: "Physio & Ergo Fürth · Ikuna Glamping · Yo Soy Tattoo" },
+        { title: "Sichere Logins & Backups", desc: "Anmeldung mit zwei Faktoren, Sperre nach Fehlversuchen, nächtliche verschlüsselte Backups mit Wiederherstellungstest.", proof: "Betten Bauernfeind · HomeMed" },
+        { title: "KI über den Chat hinaus", desc: "KI-Agenten auf einem Projektboard, das sich mit Claude verbindet, und KI-Bildanalyse, die bei Tattoo-Angeboten hilft.", proof: "Kanbot · Trazo" },
+      ],
+    },
     buildsIntro:
       'Kundenprojekte in Arbeit und die Produkte, die wir intern entwickeln. Fragen Sie uns gern nach jedem davon.',
     newTab: 'öffnet in einem neuen Tab',
@@ -763,6 +794,19 @@ export const de: SiteContent = {
         ],
       },
     ],
+    compare: {
+      title: "Was Sie nach dem Start jeden Monat zahlen.",
+      intro: "Website-Baukästen wirken günstig, weil Sie in kleinen Monatsbeträgen zahlen — so lange es die Website gibt. Bei uns zahlen Sie die Erstellung einmal, danach nur noch das Hosting. Typische laufende Kosten, inkl. MwSt.:",
+      head: ["", "Website-Baukasten", "Von uns gebaut"],
+      rows: [
+        { label: "Monatliche Gebühr", builder: "12–17 € im Einstiegstarif, 25–40 €, um online zu verkaufen oder Grenzen aufzuheben", ours: "Keine" },
+        { label: "Hosting", builder: "In der Gebühr enthalten", ours: "Etwa 5–10 € im Monat, direkt an den Hoster" },
+        { label: "Vertrag", builder: "Meist ein Jahr, im Voraus bezahlt", ours: "Keine Mindestlaufzeit bei uns" },
+        { label: "Ihre Website", builder: "Bleibt auf der Plattform — ein Umzug heißt Neubau", ours: "Gehört Ihnen: Der Code läuft bei jedem Hoster" },
+        { label: "Laufende Kosten über drei Jahre", builder: "Etwa 430–1.440 € Gebühren", ours: "Etwa 180–360 € Hosting" },
+      ],
+      note: "Die Erstellung zahlen Sie bei uns einmalig (siehe oben), unser Wartungspaket ist freiwillig. Baukasten-Werte: typische veröffentlichte Tarife in Deutschland, Stand Dezember 2026. Eine Domain (etwa 1–2 € im Monat) kommt in beiden Fällen hinzu; manche Baukästen schließen sie im ersten Jahr ein.",
+    },
     notesLabel: 'Gut zu wissen',
     notes: [
       'Alle Preise sind Nettopreise und verstehen sich zzgl. gesetzlicher Umsatzsteuer.',

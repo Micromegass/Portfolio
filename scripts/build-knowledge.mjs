@@ -47,6 +47,12 @@ function knowledgeFor(c, locale) {
     L.push(`${s.faqLabel}:`);
     for (const f of s.faq) L.push(`- Q: ${f.q}\n  A: ${f.a}`);
   }
+  // Content management: a homepage card + a block on the relaunch page.
+  L.push('');
+  L.push(`### ${c.cms.cardTitle} — ${url('relaunch')}#cms`);
+  L.push(c.cms.body);
+  L.push(c.cms.points.join('; '));
+  L.push(`${c.cms.exampleTitle}: ${c.cms.exampleText}`);
 
   L.push('');
   L.push('## How working with the studio works');
@@ -69,6 +75,9 @@ function knowledgeFor(c, locale) {
     L.push(`${cs.outcomeLabel}: ${cs.outcomes.join('; ')}`);
   }
 
+  L.push('');
+  L.push(`## ${c.work.capabilities.title}`);
+  for (const cap of c.work.capabilities.items) L.push(`- ${cap.title}: ${cap.desc} (${c.work.capabilities.proofLabel}: ${cap.proof})`);
   L.push('');
   L.push(`## ${c.work.buildsTitle}`);
   L.push(c.work.buildsIntro);

@@ -22,6 +22,16 @@ const h = c.home;
 // In-house products stay on the Work page; home shows client work in flight.
 const inHouse = new Set(['trazo', 'kanbot']);
 const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
+// The three service pages plus the content-management offer, which lives as
+// a highlighted block on the relaunch page rather than a page of its own.
+const serviceCards = [
+  ...servicePages.map((key) => ({
+    title: c.services[key].cardTitle,
+    desc: c.services[key].cardDesc,
+    href: href(key, locale),
+  })),
+  { title: c.cms.cardTitle, desc: c.cms.cardDesc, href: `${href('relaunch', locale)}#cms` },
+];
 ---
 
 <Base locale={locale} page="home">
@@ -62,16 +72,16 @@ const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
       <SectionHead title={h.services.title} intro={h.services.intro} />
       <div class="services" data-reveal-group>
         {
-          servicePages.map((key, i) => (
+          serviceCards.map((card, i) => (
             <article class="svc card card--hover">
               <span class="svc__num">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="svc__title">{c.services[key].cardTitle}</h3>
-              <p class="svc__desc">{c.services[key].cardDesc}</p>
+              <h3 class="svc__title">{card.title}</h3>
+              <p class="svc__desc">{card.desc}</p>
               {/* Anchor text names the service for search engines and screen
                   readers; the visible label stays short. */}
-              <a class="arrow-link svc__link" href={href(key, locale)}>
+              <a class="arrow-link svc__link" href={card.href}>
                 {h.services.more}
-                <span class="sr-only">: {c.services[key].cardTitle}</span> <span>→</span>
+                <span class="sr-only">: {card.title}</span> <span>→</span>
               </a>
             </article>
           ))
@@ -217,10 +227,16 @@ const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
   }
 
   /* ---- light sections ---- */
+  /* Four offers: two by two, a single row once each card gets ~17rem. */
   .services {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-3);
+  }
+  @media (min-width: 1240px) {
+    .services {
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 
   .svc {

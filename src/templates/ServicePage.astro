@@ -62,6 +62,31 @@ const others = servicePages.filter((k) => k !== service);
     </div>
   </section>
 
+  {
+    service === 'relaunch' && (
+      <section class="band cms" id="cms" data-tone="contrast">
+        <div class="wrap cms__grid">
+          <div data-reveal>
+            <h2 class="cms__title">{c.cms.title}</h2>
+            <p class="cms__body">{c.cms.body}</p>
+          </div>
+          <div class="cms__side" data-reveal>
+            <ul class="cms__points">
+              {c.cms.points.map((p) => <li>{p}</li>)}
+            </ul>
+            <div class="cms__example">
+              <h3 class="cms__example-title">{c.cms.exampleTitle}</h3>
+              <p>{c.cms.exampleText}</p>
+              <a class="arrow-link" href={`${href('work', locale)}#build-bauernfeind`}>
+                {c.cms.exampleLink} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <!-- FAQ -->
   <section class="band" data-tone="light">
     <div class="wrap">
@@ -314,7 +339,72 @@ const others = servicePages.filter((k) => k !== service);
     letter-spacing: -0.02em;
   }
 
+  /* ---- content management highlight (relaunch page only) ---- */
+  .cms {
+    scroll-margin-top: 5rem;
+  }
+  .cms__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .cms__title {
+    font-size: var(--text-xl);
+    margin: 0 0 var(--space-3);
+    max-width: 18ch;
+  }
+  .cms__body {
+    color: var(--fg-mute);
+    font-size: var(--text-md);
+    line-height: 1.65;
+    margin: 0;
+    max-width: 52ch;
+  }
+  .cms__points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .cms__points li {
+    position: relative;
+    padding-left: 1.6em;
+    line-height: 1.6;
+  }
+  .cms__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .cms__example {
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-3);
+  }
+  .cms__example-title {
+    font-size: var(--text-md);
+    margin: 0 0 var(--space-1);
+  }
+  .cms__example p {
+    color: var(--fg-mute);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    margin: 0 0 var(--space-2);
+  }
+
   @media (max-width: 900px) {
+    .cms__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
     .argument,
     .lists,
     .cases,
