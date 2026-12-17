@@ -19,7 +19,9 @@ const h = c.home;
 
 // The homepage shows client projects in flight; in-house products stay on the
 // Work page. This also keeps the two-up grid even.
-const homeBuilds = c.work.builds.filter((b) => b.key !== 'trazo');
+// In-house products stay on the Work page; home shows client work in flight.
+const inHouse = new Set(['trazo', 'kanbot']);
+const homeBuilds = c.work.builds.filter((b) => !inHouse.has(b.key));
 ---
 
 <Base locale={locale} page="home">
@@ -30,7 +32,7 @@ const homeBuilds = c.work.builds.filter((b) => b.key !== 'trazo');
         <div data-hero-seq>
           <span class="eyebrow">{h.eyebrow}</span>
           <h1 class="hero__headline">
-            {h.headline[0]}<br />{h.headline[1]}<br /><em>{h.headline[2]}</em>
+            {h.headline[0]}<br /><em>{h.headline[1]}</em>
           </h1>
           <p class="lead hero__sub">{h.sub}</p>
           <HeroCheck locale={locale} />
@@ -84,7 +86,7 @@ const homeBuilds = c.work.builds.filter((b) => b.key !== 'trazo');
     <div class="wrap">
       <SectionHead eyebrow={h.work.eyebrow} title={h.work.title} intro={h.work.intro} />
       <div class="cases" data-reveal-group>
-        <CaseCard locale={locale} caseKey="physio" />
+        <CaseCard locale={locale} caseKey="kreisel" />
         <CaseCard locale={locale} caseKey="ikuna" />
       </div>
     </div>

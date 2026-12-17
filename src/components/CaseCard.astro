@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import { href, type Locale, type PageKey } from '@/lib/i18n';
+import { casePage, href, type Locale } from '@/lib/i18n';
+import type { CaseKey } from '@/data/types';
 import { t } from '@/data';
 import { caseImages } from '@/data/caseImages';
 
 interface Props {
   locale: Locale;
-  caseKey: 'physio' | 'ikuna';
+  caseKey: CaseKey;
   /** Heading level, so the card slots into each page's outline without a jump */
   as?: 'h2' | 'h3';
 }
@@ -14,7 +15,7 @@ interface Props {
 const { locale, caseKey, as: Heading = 'h3' } = Astro.props as Props;
 const c = t(locale).cases[caseKey];
 const w = t(locale).work;
-const page: PageKey = caseKey === 'physio' ? 'case-physio' : 'case-ikuna';
+const page = casePage(caseKey);
 const shot = caseImages[caseKey];
 ---
 

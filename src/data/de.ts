@@ -32,6 +32,11 @@ export const de: SiteContent = {
       description:
         'Website-Design und -Entwicklung für eine Physiotherapiepraxis in Fürth — jede Behandlung verständlich erklärt, konsequent mobile-first gebaut.',
     },
+    'case-kreisel': {
+      title: 'Fallstudie: Therapiezentrum am Kreisel — Relaunch einer Praxis',
+      description:
+        'Relaunch einer Physio- und Ergotherapiepraxis in Herzogenaurach mit Schwerpunkt Neurologie: von Wix zu einer schnellen deutsch-englischen Website ohne Cookies.',
+    },
     'case-ikuna': {
       title: 'Fallstudie: Ikuna Glamping — Marke & Website',
       description:
@@ -104,7 +109,7 @@ export const de: SiteContent = {
 
   home: {
     eyebrow: 'Website-Relaunch · KI-Assistenten · Web-Apps',
-    headline: ['Ihre Website,', 'neu gebaut für', 'die KI-Zeit.'],
+    headline: ['Moderne Websites.', 'Echte Web-Apps.'],
     sub: 'Wir modernisieren veraltete Firmenwebsites, bauen Seiten mit einem KI-Assistenten, der Ihre Kunden rund um die Uhr beantwortet, und entwickeln Web-Apps mit echtem Backend — in Wochen statt Quartalen.',
     ctaPrimary: 'Kostenlosen Website-Check anfordern',
     ctaSecondary: 'Projekte ansehen',
@@ -117,7 +122,14 @@ export const de: SiteContent = {
     transformer: {
       before: 'Vorher',
       after: 'Nachher',
-      hint: 'Ziehen zum Vergleichen — so sieht ein Relaunch aus.',
+      hint: 'Ziehen zum Vergleichen. Das Beispiel ist eine Illustration — die anderen drei sind echte Relaunches.',
+      pickLabel: 'Relaunch zum Vergleichen wählen',
+      projects: [
+        { key: 'example', label: 'Beispiel', alt: 'Illustration: eine veraltete Firmenwebsite verwandelt sich in ihren modernen Relaunch' },
+        { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'Live', alt: 'Die alte und die neue Startseite des Therapiezentrums am Kreisel, einer Therapiepraxis in Herzogenaurach' },
+        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von Betten Bauernfeind, einem Bettenfachgeschäft in Fürth' },
+        { key: 'homemed', label: 'HomeMed', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von HomeMed, einer Heilpraktikerschule' },
+      ],
     },
     services: {
       eyebrow: 'Was wir machen',
@@ -323,13 +335,13 @@ export const de: SiteContent = {
     eyebrow: 'Projekte',
     title: 'Websites, auf denen Unternehmen täglich arbeiten.',
     intro:
-      'Zwei laufende Unternehmen, deren digitalen Auftritt wir gestaltet und gebaut haben — dazu das, was im Studio gerade entsteht.',
+      'Drei laufende Unternehmen, deren digitalen Auftritt wir gestaltet und gebaut haben — dazu das, was im Studio gerade entsteht.',
     visitLabel: 'Website ansehen',
     readLabel: 'Fallstudie lesen',
     casesEyebrow: 'Live im Einsatz',
-    casesTitle: 'Mit diesen Websites arbeiten zwei Unternehmen heute',
+    casesTitle: 'Mit diesen Websites arbeiten drei Unternehmen heute',
     casesIntro:
-      'Beide Websites sind online und bei echten Unternehmen täglich im Einsatz. Lesen Sie, wie sie entstanden sind — oder besuchen Sie sie direkt.',
+      'Alle drei Websites sind online und bei echten Unternehmen täglich im Einsatz. Lesen Sie, wie sie entstanden sind — oder besuchen Sie sie direkt.',
     liveBadge: 'Live',
     buildsEyebrow: 'Aktuelle Projekte',
     buildsTitle: 'Woran wir gerade bauen',
@@ -372,12 +384,36 @@ export const de: SiteContent = {
         imageAlt: 'Startseite der Website der Tanzakademie Harmonia Baila mit einem tanzenden Paar neben der Überschrift',
       },
       {
+        key: 'bauernfeind',
+        client: 'Betten Bauernfeind',
+        sector: 'Bettenfachgeschäft · Fürth',
+        desc: 'Relaunch für ein Fürther Familiengeschäft mit über 70 Jahren Geschichte: Betten, Matratzen und Lattenroste, eigene Bettfedernreinigung und Nähatelier. Angebote und Öffnungszeiten pflegen die Inhaber selbst in einem einfachen Redaktionssystem. Keine Cookies für Besucher, kein Tracking.',
+        status: 'Startet in Kürze',
+        imageAlt: 'Startseite der neuen Website von Betten Bauernfeind: das handgeschriebene Logo und schwebende Federn auf nachtblauem Grund',
+      },
+      {
+        key: 'homemed',
+        client: 'HomeMed Heilpraktikerschule',
+        sector: 'Heilpraktikerschule · Fürth',
+        desc: 'Website und Mitgliederbereich für eine Schule, die auf die Heilpraktikerprüfung vorbereitet. Kurse, Termine und Preise pflegt das Team selbst; Mitglieder finden Lehrvideos, Kursunterlagen und Übungsprüfungen hinter einem geschützten Login, und das Team meldet sich mit Zwei-Faktor-Anmeldung an.',
+        status: 'Startet in Kürze',
+        imageAlt: 'Startseite der neuen HomeMed-Website: ein Dozent unterrichtet eine Klasse, daneben die Überschrift zur Prüfungsvorbereitung',
+      },
+      {
         key: 'trazo',
         client: 'Trazo',
         sector: 'Studio-Produkt · intern',
         desc: 'Preis-Software für professionelle Tätowierer. Sie übersetzt Zeit, Material und Komplexität in eine belastbare Preisspanne, zeigt jeden Schritt der Rechnung und exportiert ein Angebot im eigenen Branding. Drei Sprachen, drei Währungen.',
         status: 'In Entwicklung',
         imageAlt: 'Ein Trazo-Angebot, das zeigt, wie ein Tattoo bewertet und kalkuliert wurde',
+      },
+      {
+        key: 'kanbot',
+        client: 'Kanbot',
+        sector: 'Eigenes Produkt des Studios',
+        desc: 'Kanban-Boards, in denen KI-Agenten Teammitglieder sind. Eine Agenten-Spalte übernimmt Tickets — Recherche, Entwürfe, Pläne —, schreibt ihr Ergebnis als Kommentar und fragt nach, wenn sie nicht weiterkommt. Nichts verlässt das Board, bevor ein Mensch es freigibt.',
+        status: 'Im Einsatz · in Entwicklung',
+        imageAlt: 'Ein Kanbot-Board: Spalten To Do, In Progress und Done neben einer KI-Agenten-Spalte, die ihre Tickets abarbeitet',
       },
     ],
   },
@@ -467,6 +503,49 @@ export const de: SiteContent = {
         'Gäste kommen bereits überzeugt beim Buchungsschritt an',
         'Läuft schnell auf den Mobilverbindungen, die Gäste wirklich haben',
         'Die Marke, vom Namen bis zur Typografie, entstand mit der Website',
+      ],
+    },
+    kreisel: {
+      client: 'Therapiezentrum am Kreisel',
+      sector: 'Gesundheit · Deutschland',
+      url: 'https://www.therapie-am-kreisel.de',
+      urlLabel: 'therapie-am-kreisel.de',
+      imageAlt: 'Startseite der neuen Website des Therapiezentrums am Kreisel mit einem Foto vom Gangtraining im runden Rahmen',
+      cardTitle: 'Der Relaunch einer Therapiepraxis in Herzogenaurach',
+      cardDesc:
+        'Von einer alten Wix-Seite zu einer schnellen, zweisprachigen Website, die zeigt, worauf die Praxis spezialisiert ist: Physio- und Ergotherapie mit Schwerpunkt Neurologie.',
+      metrics: [
+        { value: 'Relaunch', label: 'statt Wix' },
+        { value: 'DE · EN', label: 'zwei Sprachen' },
+      ],
+      title: 'Der Relaunch einer Therapiepraxis in Herzogenaurach',
+      summary:
+        'Das Therapiezentrum am Kreisel bietet Physio- und Ergotherapie mit zusätzlichem Schwerpunkt Neurologie. Die alte Wix-Seite versteckte diese Spezialisierung in langen Texten. Wir haben die Website neu gebaut, auf Deutsch und Englisch; seit November 2026 ist sie online.',
+      specs: [
+        { label: 'Branche', value: 'Gesundheit · Deutschland' },
+        { label: 'Umfang', value: 'Relaunch · Design & Entwicklung · Hosting' },
+        { label: 'Sprachen', value: 'Deutsch, Englisch' },
+        { label: 'Status', value: 'Live' },
+      ],
+      sections: [
+        {
+          heading: 'Welches Problem wollte die Praxis lösen?',
+          body: 'Die Praxis behandelt Schlaganfall, Parkinson und andere neurologische Erkrankungen, unter anderem mit einem Laufband mit Gewichtsentlastung. Die alte Website zeigte das nicht: Seitentitel „My Site“, keine Öffnungszeiten, lange Theorietexte. Patientinnen und Patienten — oft älter, oft am Handy mit Hilfe von Angehörigen — brauchen schnell drei Antworten: Können Sie meine Erkrankung behandeln, wie komme ich hin, wie bekomme ich einen Termin.',
+        },
+        {
+          heading: 'Was hat RENOVO für die Praxis gebaut?',
+          body: 'Eine ruhige, schnelle Website auf Deutsch und Englisch. Jede Leistung ist verständlich erklärt; Öffnungszeiten, Adresse und Abrechnung stehen auf dem ersten Bildschirm; der 360°-Rundgang und die Karte laden erst nach einem Klick; und es gibt weder Cookies noch Tracking. Sie läuft auf dem eigenen Server der Praxis, und Änderungen gehen automatisch online, sobald ihre Prüfungen bestanden sind.',
+        },
+        {
+          heading: 'Warum funktioniert sie?',
+          body: 'Sie ist für die Menschen gebaut, die sie nutzen: ein Tipp zum Anrufen, klare Struktur und starker Kontrast, ein heller und ein dunkler Modus und eine englische Version für die internationalen Familien in der Region. Und sie sagt nur, wofür die Praxis einstehen kann — das Heilmittelwerbegesetz verbietet Heilversprechen, also macht die Website keine.',
+        },
+      ],
+      outcomeLabel: 'Was die Website leistet',
+      outcomes: [
+        'Zeigt den neurologischen Schwerpunkt auf den ersten Blick',
+        'Öffnungszeiten, Adresse und Anruf mit einem Tipp auf dem ersten Bildschirm',
+        'Bedient deutsche und englische Besucher ohne Cookies und Tracking',
       ],
     },
   },

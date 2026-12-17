@@ -35,21 +35,46 @@ interface Options {
   labels: RenderLabels;
 }
 
-export function initTransformer(options: Options): void {
+/** A real before/after pair; `null` returns to the procedural example. */
+export type Pair = { before: CanvasImageSource; after: CanvasImageSource } | null;
+
+export interface TransformerHandle {
+  /** Swap what the stage compares. Safe to call before the stage has started. */
+  setPair(pair: Pair): void;
+}
+
+export function initTransformer(options: Options): TransformerHandle {
+  // Calls that arrive before run() has built the stage are kept and replayed.
+  let apply: ((pair: Pair) => void) | null = null;
+  let pending: Pair | undefined;
+
   // Draw as soon as the page has loaded — never gated on scrolling into view.
   // The frame is often below the fold at common viewport heights, and an
   // uninitialised frame is just a black rectangle where the centrepiece
   // should be. First paint is still protected by waiting for `load`; the
   // animation loop and the WebGL upgrade are what get deferred, inside run().
-  const start = () => requestAnimationFrame(() => run(options));
+  const start = () =>
+    requestAnimationFrame(() => {
+      apply = run(options);
+      if (pending !== undefined) apply(pending);
+    });
 
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', start, { once: true });
+
+  return {
+    setPair(pair) {
+      if (apply) apply(pair);
+      else pending = pair;
+    },
+  };
 }
 
-function run({ canvas, fallback, frame, slider, labels }: Options): void {
-  const before = makeSiteCanvas(W, H, drawBefore, labels);
-  const after = makeSiteCanvas(W, H, drawAfter, labels);
+function run({ canvas, fallback, frame, slider, labels }: Options): (pair: Pair) => void {
+  const exampleBefore = makeSiteCanvas(W, H, drawBefore, labels);
+  const exampleAfter = makeSiteCanvas(W, H, drawAfter, labels);
+  let before: CanvasImageSource = exampleBefore;
+  let after: CanvasImageSource = exampleAfter;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -58,7 +83,11 @@ function run({ canvas, fallback, frame, slider, labels }: Options): void {
   let auto = !reduced;
   let pointerActive = false;
   let t0 = performance.now();
-  let webgl: { render: (s: number) => void; dispose: () => void } | null = null;
+  let webgl: {
+    render: (s: number) => void;
+    swap: (a: CanvasImageSource, b: CanvasImageSource) => void;
+    dispose: () => void;
+  } | null = null;
 
   const ctx2d = fallback.getContext('2d');
 
@@ -66,12 +95,12 @@ function run({ canvas, fallback, frame, slider, labels }: Options): void {
     if (!ctx2d) return;
     const x = Math.round(W * s);
     ctx2d.clearRect(0, 0, W, H);
-    ctx2d.drawImage(before, 0, 0);
+    ctx2d.drawImage(before, 0, 0, W, H);
     ctx2d.save();
     ctx2d.beginPath();
     ctx2d.rect(x, 0, W - x, H);
     ctx2d.clip();
-    ctx2d.drawImage(after, 0, 0);
+    ctx2d.drawImage(after, 0, 0, W, H);
     ctx2d.restore();
 
     const sg = ctx2d.createLinearGradient(x - 90, 0, x + 90, 0);
@@ -214,8 +243,25 @@ function run({ canvas, fallback, frame, slider, labels }: Options): void {
     requestAnimationFrame(tick);
   }
 
+  // ---- switching pairs ----------------------------------------------
+  function setPair(pair: Pair) {
+    before = pair?.before ?? exampleBefore;
+    after = pair?.after ?? exampleAfter;
+    webgl?.swap(before, after);
+    if (reduced) {
+      paint2d(split);
+      return;
+    }
+    // Replay the reveal from the "before" side so every pair is seen morphing.
+    cancelResume();
+    split = 0.12;
+    auto = true;
+    t0 = performance.now();
+    if (!webgl) paint2d(split);
+  }
+
   // ---- stage 2: upgrade to WebGL -----------------------------------
-  if (reduced) return;
+  if (reduced) return setPair;
 
   const upgrade = async () => {
     try {
@@ -238,13 +284,18 @@ function run({ canvas, fallback, frame, slider, labels }: Options): void {
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-0.5, 0.5, 0.5, -0.5, 0, 1);
 
-      const texA = new THREE.CanvasTexture(before);
-      const texB = new THREE.CanvasTexture(after);
-      for (const t of [texA, texB]) {
+      const makeTex = (src: CanvasImageSource) => {
+        const t = new THREE.Texture(src as TexImageSource);
         t.colorSpace = THREE.SRGBColorSpace;
         t.minFilter = THREE.LinearFilter;
         t.generateMipmaps = false;
-      }
+        t.needsUpdate = true;
+        return t;
+      };
+      // Read `before`/`after` now, not at import time: a pair chosen while
+      // Three.js was still loading must be the one the shader starts with.
+      let texA = makeTex(before);
+      let texB = makeTex(after);
 
       const material = new THREE.ShaderMaterial({
         uniforms: {
@@ -325,6 +376,14 @@ function run({ canvas, fallback, frame, slider, labels }: Options): void {
           material.uniforms.uTime.value = performance.now() / 1000;
           renderer.render(scene, camera);
         },
+        swap(a: CanvasImageSource, b: CanvasImageSource) {
+          texA.dispose();
+          texB.dispose();
+          texA = makeTex(a);
+          texB = makeTex(b);
+          material.uniforms.uA.value = texA;
+          material.uniforms.uB.value = texB;
+        },
         dispose() {
           material.dispose();
           quad.geometry.dispose();
@@ -366,4 +425,6 @@ function run({ canvas, fallback, frame, slider, labels }: Options): void {
     { rootMargin: '200px' }
   );
   upgradeIo.observe(frame);
+
+  return setPair;
 }

@@ -2,13 +2,14 @@
 import Base from '@/layouts/Base.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import { Image } from 'astro:assets';
-import { href, type Locale, type PageKey } from '@/lib/i18n';
+import { casePage, caseOrder, href, type Locale } from '@/lib/i18n';
+import type { CaseKey } from '@/data/types';
 import { t } from '@/data';
 import { caseImages } from '@/data/caseImages';
 
 interface Props {
   locale: Locale;
-  caseKey: 'physio' | 'ikuna';
+  caseKey: CaseKey;
 }
 
 const { locale, caseKey } = Astro.props;
@@ -16,9 +17,9 @@ const c = t(locale).cases[caseKey];
 const m = t(locale).caseMeta;
 const w = t(locale).work;
 
-const page: PageKey = caseKey === 'physio' ? 'case-physio' : 'case-ikuna';
-const nextKey = caseKey === 'physio' ? 'ikuna' : 'physio';
-const nextPage: PageKey = nextKey === 'physio' ? 'case-physio' : 'case-ikuna';
+const page = casePage(caseKey);
+const nextKey = caseOrder[(caseOrder.indexOf(caseKey) + 1) % caseOrder.length];
+const nextPage = casePage(nextKey);
 ---
 
 <Base locale={locale} page={page}>

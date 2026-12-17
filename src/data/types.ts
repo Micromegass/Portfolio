@@ -1,7 +1,21 @@
 import type { PageKey, ServiceKey } from '@/lib/i18n';
 
 /** Projects shown in the "current builds" band; each maps to one image. */
-export type BuildKey = 'davidleutert' | 'fritzloesel' | 'yosoytattoo' | 'harmonia' | 'trazo';
+export type BuildKey =
+  | 'davidleutert'
+  | 'fritzloesel'
+  | 'yosoytattoo'
+  | 'harmonia'
+  | 'bauernfeind'
+  | 'homemed'
+  | 'trazo'
+  | 'kanbot';
+
+/** Finished, live client projects with their own case-study page. */
+export type CaseKey = 'physio' | 'ikuna' | 'kreisel';
+
+/** Pairs the hero transformer can show. `example` is the procedural demo. */
+export type RelaunchKey = 'example' | 'kreisel' | 'bauernfeind' | 'homemed';
 
 /** One typed shape for all three languages — translations cannot drift. */
 export interface SiteContent {
@@ -40,14 +54,25 @@ export interface SiteContent {
 
   home: {
     eyebrow: string;
-    headline: [string, string, string];
+    headline: [string, string];
     sub: string;
     ctaPrimary: string;
     ctaSecondary: string;
     /** Reassurance under the hero's check field */
     checkNote: string;
     facts: { value: string; label: string }[];
-    transformer: { before: string; after: string; hint: string };
+    transformer: {
+      before: string;
+      after: string;
+      hint: string;
+      /** Accessible name of the project switcher under the stage. */
+      pickLabel: string;
+      /**
+       * One entry per switcher button. Real projects show screenshots of the
+       * old and the new home page; `status` must stay true (live vs. launching).
+       */
+      projects: { key: RelaunchKey; label: string; status?: string; alt: string }[];
+    };
     services: { eyebrow: string; title: string; intro: string; more: string };
     work: { eyebrow: string; title: string; intro: string; more: string };
     process: {
@@ -118,7 +143,7 @@ export interface SiteContent {
   };
 
   cases: Record<
-    'physio' | 'ikuna',
+    CaseKey,
     {
       client: string;
       sector: string;

@@ -32,6 +32,11 @@ export const en: SiteContent = {
       description:
         'Website design and development for a physiotherapy practice in Fürth, Germany — every treatment and therapist explained in plain language, mobile-first.',
     },
+    'case-kreisel': {
+      title: 'Case study: Therapiezentrum am Kreisel — practice relaunch | RENOVO',
+      description:
+        'Relaunch of a physiotherapy and occupational therapy practice in Herzogenaurach with a focus on neurology: from Wix to a fast German–English website without cookies.',
+    },
     'case-ikuna': {
       title: 'Case study: Ikuna Glamping — brand and booking site | RENOVO',
       description:
@@ -104,7 +109,7 @@ export const en: SiteContent = {
 
   home: {
     eyebrow: 'Website relaunch · AI assistants · Web apps',
-    headline: ['Your website,', 'rebuilt for the', 'AI era.'],
+    headline: ['Modern websites.', 'Real web apps.'],
     sub: 'We modernise outdated business websites, build sites with an AI assistant that answers your customers around the clock, and develop web apps with real backends — in weeks, not quarters.',
     ctaPrimary: 'Get a free website review',
     ctaSecondary: 'See the work',
@@ -117,7 +122,14 @@ export const en: SiteContent = {
     transformer: {
       before: 'Before',
       after: 'After',
-      hint: 'Drag to compare — this is what a relaunch looks like.',
+      hint: 'Drag to compare. The example is an illustration — the other three are real relaunches.',
+      pickLabel: 'Choose a relaunch to compare',
+      projects: [
+        { key: 'example', label: 'Example', alt: 'Illustration: an outdated business website turning into its modern relaunch' },
+        { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'Live', alt: 'The old and the new home page of Therapiezentrum am Kreisel, a therapy practice in Herzogenaurach' },
+        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Launching soon', alt: 'The old and the new home page of Betten Bauernfeind, a bed shop in Fürth' },
+        { key: 'homemed', label: 'HomeMed', status: 'Launching soon', alt: 'The old and the new home page of HomeMed, a school for naturopathic practitioners' },
+      ],
     },
     services: {
       eyebrow: 'What we do',
@@ -326,13 +338,13 @@ export const en: SiteContent = {
     eyebrow: 'Work',
     title: 'Websites businesses run on every day.',
     intro:
-      'Two live businesses whose digital presence we designed and built — plus what the studio is working on right now.',
+      'Three live businesses whose digital presence we designed and built — plus what the studio is working on right now.',
     visitLabel: 'Visit live site',
     readLabel: 'Read case study',
     casesEyebrow: 'Live client work',
-    casesTitle: 'Two businesses run on these sites today',
+    casesTitle: 'Three businesses run on these sites today',
     casesIntro:
-      'Both sites are online and in daily use by real businesses. Read how they were built, or visit them directly.',
+      'All three sites are online and in daily use by real businesses. Read how they were built, or visit them directly.',
     liveBadge: 'Live',
     buildsEyebrow: 'Current builds',
     buildsTitle: 'What the studio is building right now',
@@ -375,12 +387,36 @@ export const en: SiteContent = {
         imageAlt: 'Home page of the Harmonia Baila dance academy website, with a dancing couple beside the headline',
       },
       {
+        key: 'bauernfeind',
+        client: 'Betten Bauernfeind',
+        sector: 'Bed shop · Fürth',
+        desc: 'A relaunch for a family-run bed shop in Fürth with more than 70 years behind it: beds, mattresses and slatted frames, its own feather cleaning and sewing studio. The owners keep offers and opening hours current themselves in a simple editing backend. No cookies for visitors, no tracking.',
+        status: 'Launching soon',
+        imageAlt: 'Home page of the new Betten Bauernfeind website: the handwritten logo and drifting feathers on a night-blue background',
+      },
+      {
+        key: 'homemed',
+        client: 'HomeMed Heilpraktikerschule',
+        sector: 'Naturopath school · Fürth',
+        desc: 'Website and member area for a school that prepares students for the German naturopathic practitioner exam. Staff manage courses, dates and prices themselves; members get teaching videos, course material and practice exams behind a protected login, and staff sign in with two-factor authentication.',
+        status: 'Launching soon',
+        imageAlt: 'Home page of the new HomeMed website: a lecturer teaching a class, beside the headline about exam preparation',
+      },
+      {
         key: 'trazo',
         client: 'Trazo',
         sector: 'Studio product · in-house',
         desc: 'Pricing software for professional tattoo artists. It turns hours, materials and complexity into a defensible price range, shows exactly how it got there, and exports a branded quote. Three languages, three currencies.',
         status: 'In development',
         imageAlt: 'A Trazo price quote showing how a tattoo was assessed and priced',
+      },
+      {
+        key: 'kanbot',
+        client: 'Kanbot',
+        sector: 'Studio product · in-house',
+        desc: 'Kanban boards where AI agents are teammates. An agent column picks up tickets — research, drafts, plans — posts its result as a comment and asks when it is stuck. Nothing leaves the board until a person approves it.',
+        status: 'In use · in development',
+        imageAlt: 'A Kanbot board: To Do, In Progress and Done columns next to an AI agent column working through its tickets',
       },
     ],
   },
@@ -470,6 +506,49 @@ export const en: SiteContent = {
         'Guests reach the booking step already sold on the experience',
         'Runs fast on the mobile connections guests actually have',
         'The brand, from name to typography, was built alongside the site',
+      ],
+    },
+    kreisel: {
+      client: 'Therapiezentrum am Kreisel',
+      sector: 'Healthcare · Germany',
+      url: 'https://www.therapie-am-kreisel.de',
+      urlLabel: 'therapie-am-kreisel.de',
+      imageAlt: 'Home page of the new Therapiezentrum am Kreisel website, with a gait-training photo in a round frame',
+      cardTitle: 'The relaunch of a therapy practice in Herzogenaurach',
+      cardDesc:
+        'From an old Wix site to a fast, bilingual website that shows what the practice actually specialises in: physiotherapy and occupational therapy with a focus on neurology.',
+      metrics: [
+        { value: 'Relaunch', label: 'replacing Wix' },
+        { value: 'DE · EN', label: 'two languages' },
+      ],
+      title: 'The relaunch of a therapy practice in Herzogenaurach',
+      summary:
+        'Therapiezentrum am Kreisel offers physiotherapy and occupational therapy with an additional focus on neurology. Its old Wix site buried that specialisation in long texts. We rebuilt the website from scratch, in German and English; it has been live since November 2026.',
+      specs: [
+        { label: 'Sector', value: 'Healthcare · Germany' },
+        { label: 'Scope', value: 'Relaunch · design & development · hosting' },
+        { label: 'Languages', value: 'German, English' },
+        { label: 'Status', value: 'Live' },
+      ],
+      sections: [
+        {
+          heading: 'What problem was the practice trying to solve?',
+          body: 'The practice treats stroke, Parkinson’s and other neurological conditions, with equipment such as a treadmill with body-weight support. The old website did not show it: pages titled “My Site”, no opening hours, long theory texts. Patients — often older, often on a phone with a relative helping — need three answers fast: can you treat my condition, how do I get there, how do I get an appointment.',
+        },
+        {
+          heading: 'What did RENOVO build for the practice?',
+          body: 'A calm, fast website in German and English. Every service is explained in plain language; hours, address and billing sit on the first screen; the 360° tour of the practice and the map load only after a click; and there are no cookies or tracking at all. It runs on the practice’s own server, and changes go live automatically once their checks pass.',
+        },
+        {
+          heading: 'Why does it work?',
+          body: 'It is built for the people who use it: one tap to call, clear structure and strong contrast, a light and a dark mode, and an English version for the international families in the area. And it only says what the practice can stand behind — German law on medical advertising rules out healing promises, so the site makes none.',
+        },
+      ],
+      outcomeLabel: 'What the website does',
+      outcomes: [
+        'Shows the neurological specialisation at first glance',
+        'Puts hours, address and a one-tap call on the first screen',
+        'Serves German and English visitors without cookies or tracking',
       ],
     },
   },

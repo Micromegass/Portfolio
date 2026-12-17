@@ -8,13 +8,15 @@ interface Props {
 
 const { locale } = Astro.props;
 const tr = t(locale).home.transformer;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const example = tr.projects[0];
 ---
 
-<figure class="transformer" data-reveal>
+<figure class="transformer" data-reveal data-base={base}>
   <div class="transformer__frame" id="tx-frame">
     <!-- Two canvases: 2D paints immediately, WebGL takes over on upgrade.
          A canvas can only ever hold one context type, so they cannot share. -->
-    <canvas id="tx-canvas" width="1600" height="900" role="img" aria-label={`${tr.before} / ${tr.after}`}
+    <canvas id="tx-canvas" width="1600" height="900" role="img" aria-label={example.alt}
     ></canvas>
     <canvas id="tx-fallback" width="1600" height="900" aria-hidden="true"></canvas>
     <div class="transformer__tags" aria-hidden="true">
@@ -22,6 +24,24 @@ const tr = t(locale).home.transformer;
       <span class="tag tag--after">{tr.after}</span>
     </div>
   </div>
+
+  <div class="transformer__pick" role="group" aria-label={tr.pickLabel}>
+    {
+      tr.projects.map((p, i) => (
+        <button
+          type="button"
+          class="transformer__btn"
+          data-key={p.key}
+          data-alt={p.alt}
+          data-status={p.status ?? ''}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          {p.label}
+        </button>
+      ))
+    }
+  </div>
+  <p class="transformer__now" id="tx-now" aria-live="polite"></p>
 
   <label class="transformer__control">
     <span class="sr-only">{`${tr.before} / ${tr.after}`}</span>
@@ -42,13 +62,84 @@ const tr = t(locale).home.transformer;
   const locale = (document.documentElement.lang || 'en') as keyof typeof renderLabels;
 
   if (canvas && fallback && frame && slider) {
-    initTransformer({
+    const stage = initTransformer({
       canvas,
       fallback,
       frame,
       slider,
       labels: renderLabels[locale] ?? renderLabels.en,
     });
+
+    const root = frame.closest('figure') as HTMLElement;
+    const base = root.dataset.base ?? '';
+    const now = document.getElementById('tx-now');
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.transformer__btn')];
+
+    // Real pairs are fetched only when asked for (or hovered), never on load,
+    // so the hero costs exactly what it did before the switcher existed.
+    const cache = new Map<string, Promise<[HTMLImageElement, HTMLImageElement]>>();
+    const loadImg = async (src: string) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      await img.decode();
+      return img;
+    };
+    const load = (key: string) => {
+      let p = cache.get(key);
+      if (!p) {
+        p = Promise.all([
+          loadImg(`${base}/images/relaunch/${key}-before.webp`),
+          loadImg(`${base}/images/relaunch/${key}-after.webp`),
+        ]);
+        // A failed load must be retryable, not cached forever.
+        p.catch(() => cache.delete(key));
+        cache.set(key, p);
+      }
+      return p;
+    };
+
+    let wanted = 'example';
+    let shown = 'example';
+    const press = (key: string) => {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.key === key));
+    };
+    const select = async (btn: HTMLButtonElement) => {
+      const key = btn.dataset.key ?? 'example';
+      if (key === wanted) return;
+      wanted = key;
+      press(key);
+      root.classList.toggle('is-loading', key !== 'example');
+      try {
+        const pair = key === 'example' ? null : await load(key);
+        if (wanted !== key) return; // a later click won
+        stage.setPair(pair ? { before: pair[0], after: pair[1] } : null);
+        shown = key;
+        canvas.setAttribute('aria-label', btn.dataset.alt ?? '');
+        if (now) {
+          const status = btn.dataset.status;
+          now.textContent = status ? `${btn.textContent?.trim()} · ${status}` : '';
+        }
+      } catch {
+        // Keep showing whatever was there; let the visitor try again.
+        if (wanted === key) {
+          wanted = shown;
+          press(shown);
+        }
+      } finally {
+        if (wanted === key || wanted === shown) root.classList.remove('is-loading');
+      }
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => void select(btn));
+      const warm = () => {
+        const k = btn.dataset.key;
+        if (k && k !== 'example') load(k).catch(() => {});
+      };
+      btn.addEventListener('pointerenter', warm, { once: true });
+      btn.addEventListener('focus', warm, { once: true });
+    }
   }
 </script>
 
@@ -170,6 +261,70 @@ const tr = t(locale).home.transformer;
     border-radius: 50%;
     background: var(--accent);
     border: 3px solid var(--canvas);
+  }
+
+  /* Project switcher: quiet pills, the pressed one takes the accent. */
+  .transformer__pick {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: var(--space-3);
+  }
+
+  .transformer__btn {
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    min-height: 2.25rem;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg-mute);
+    cursor: pointer;
+    transition:
+      color 160ms var(--ease),
+      border-color 160ms var(--ease),
+      background-color 160ms var(--ease);
+  }
+
+  .transformer__btn:hover {
+    color: var(--fg);
+    border-color: color-mix(in srgb, var(--fg) 40%, transparent);
+  }
+
+  .transformer__btn[aria-pressed='true'] {
+    color: var(--fg);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .transformer__btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* While a pair downloads, say so without blanking the stage. */
+  .is-loading .transformer__frame {
+    cursor: progress;
+  }
+  .transformer__frame {
+    transition: opacity 200ms var(--ease);
+  }
+  .is-loading .transformer__frame {
+    opacity: 0.6;
+  }
+
+  .transformer__now {
+    max-width: none;
+    min-height: 1.4em;
+    text-align: center;
+    color: var(--fg-mute);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: var(--space-2);
   }
 
   .transformer__hint {

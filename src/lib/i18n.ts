@@ -36,6 +36,7 @@ export type PageKey =
   | 'work'
   | 'case-physio'
   | 'case-ikuna'
+  | 'case-kreisel'
   | 'about'
   | 'contact'
   | 'imprint'
@@ -76,6 +77,11 @@ export const routes: Record<PageKey, Record<Locale, string>> = {
     de: '/de/projekte/ikuna-glamping/',
     es: '/es/proyectos/ikuna-glamping/',
   },
+  'case-kreisel': {
+    en: '/work/therapiezentrum-am-kreisel/',
+    de: '/de/projekte/therapiezentrum-am-kreisel/',
+    es: '/es/proyectos/therapiezentrum-am-kreisel/',
+  },
   about: { en: '/studio/', de: '/de/studio/', es: '/es/estudio/' },
   contact: { en: '/contact/', de: '/de/kontakt/', es: '/es/contacto/' },
   imprint: { en: '/imprint/', de: '/de/impressum/', es: '/es/aviso-legal/' },
@@ -108,3 +114,10 @@ export const ogLocale: Record<Locale, string> = {
 /** Service pages, in the order they appear in nav and on the homepage. */
 export const servicePages = ['relaunch', 'ai', 'apps'] as const;
 export type ServiceKey = (typeof servicePages)[number];
+
+/** Case studies in reading order; the case page's "next" link follows it. */
+export const caseOrder = ['kreisel', 'physio', 'ikuna'] as const;
+export type CaseKeyOrdered = (typeof caseOrder)[number];
+
+/** The page that holds a case study. */
+export const casePage = (key: CaseKeyOrdered): PageKey => `case-${key}`;

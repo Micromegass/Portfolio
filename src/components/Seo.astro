@@ -1,6 +1,7 @@
 ---
 import { alternates, ogLocale, routes, studio, type Locale, type PageKey } from '@/lib/i18n';
 import { t } from '@/data';
+import type { CaseKey } from '@/data/types';
 
 interface Props {
   locale: Locale;
@@ -134,7 +135,7 @@ const websiteJsonLd = {
 
 // Breadcrumbs help Google render the path in results and give LLMs hierarchy
 const trail: { name: string; page: PageKey }[] = [{ name: studio.name, page: 'home' }];
-if (page === 'case-physio' || page === 'case-ikuna') trail.push({ name: c.work.eyebrow, page: 'work' });
+if (page.startsWith('case-')) trail.push({ name: c.work.eyebrow, page: 'work' });
 if (page !== 'home') trail.push({ name: c.meta[page].title.split(/[—|]/)[0].trim(), page });
 
 const breadcrumbJsonLd = page !== 'home' && {
@@ -150,7 +151,7 @@ const breadcrumbJsonLd = page !== 'home' && {
 
 // Case studies: describe the project as a work the studio created, so search
 // engines and answer engines can attribute it correctly.
-const caseKey = page === 'case-physio' ? 'physio' : page === 'case-ikuna' ? 'ikuna' : null;
+const caseKey = page.startsWith('case-') ? (page.slice(5) as CaseKey) : null;
 const caseJsonLd = caseKey && {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',

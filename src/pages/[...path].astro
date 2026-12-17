@@ -43,6 +43,7 @@ const { page, locale } = Astro.props;
 {page === 'work' && <WorkPage locale={locale} />}
 {page === 'case-physio' && <CaseStudyPage locale={locale} caseKey="physio" />}
 {page === 'case-ikuna' && <CaseStudyPage locale={locale} caseKey="ikuna" />}
+{page === 'case-kreisel' && <CaseStudyPage locale={locale} caseKey="kreisel" />}
 {page === 'about' && <AboutPage locale={locale} />}
 {page === 'contact' && <ContactPage locale={locale} />}
 {page === 'imprint' && <LegalPage locale={locale} kind="imprint" />}

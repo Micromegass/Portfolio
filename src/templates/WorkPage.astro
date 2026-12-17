@@ -29,6 +29,7 @@ const w = c.work;
     <div class="wrap">
       <SectionHead eyebrow={w.casesEyebrow} title={w.casesTitle} intro={w.casesIntro} />
       <div class="cases" data-reveal-group>
+        <CaseCard locale={locale} caseKey="kreisel" as="h3" />
         <CaseCard locale={locale} caseKey="physio" as="h3" />
         <CaseCard locale={locale} caseKey="ikuna" as="h3" />
       </div>
@@ -75,10 +76,23 @@ const w = c.work;
     margin: 0 0 var(--space-4);
   }
 
+  /* Three live cases: one row of three on wide screens; in between, the
+     newest leads full-width so the grid never leaves an orphan. */
   .cases {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-3);
+  }
+  .cases > :first-child {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 1100px) {
+    .cases {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .cases > :first-child {
+      grid-column: auto;
+    }
   }
 
   .builds {

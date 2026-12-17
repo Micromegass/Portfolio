@@ -58,11 +58,11 @@ function knowledgeFor(c, locale) {
 
   L.push('');
   L.push('## Case studies');
-  for (const key of ['physio', 'ikuna']) {
+  for (const key of ['kreisel', 'physio', 'ikuna']) {
     const cs = c.cases[key];
     L.push('');
     L.push(`### ${cs.title} — ${cs.client} (${cs.sector})`);
-    L.push(`Live site: ${cs.url}. Case study page: ${url(key === 'physio' ? 'case-physio' : 'case-ikuna')}`);
+    L.push(`Live site: ${cs.url}. Case study page: ${url(`case-${key}`)}`);
     L.push(cs.summary);
     L.push(cs.specs.map((s) => `${s.label}: ${s.value}`).join('; '));
     for (const sec of cs.sections) L.push(`${sec.heading} ${sec.body}`);

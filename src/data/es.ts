@@ -32,6 +32,11 @@ export const es: SiteContent = {
       description:
         'Diseño y desarrollo web para una clínica de fisioterapia en Fürth, Alemania — cada tratamiento explicado con claridad y construido mobile-first.',
     },
+    'case-kreisel': {
+      title: 'Caso: Therapiezentrum am Kreisel — rediseño de un centro de terapia',
+      description:
+        'Rediseño de un centro de fisioterapia y terapia ocupacional en Herzogenaurach con enfoque en neurología: de Wix a una web rápida en alemán e inglés sin cookies.',
+    },
     'case-ikuna': {
       title: 'Caso: Ikuna Glamping — marca y web',
       description:
@@ -104,7 +109,7 @@ export const es: SiteContent = {
 
   home: {
     eyebrow: 'Rediseño web · Asistentes de IA · Aplicaciones web',
-    headline: ['Su sitio web,', 'reconstruido para', 'la era de la IA.'],
+    headline: ['Sitios web modernos.', 'Aplicaciones web reales.'],
     sub: 'Modernizamos sitios web desactualizados, creamos webs con un asistente de IA que responde a sus clientes a toda hora, y desarrollamos aplicaciones con backend real — en semanas, no en trimestres.',
     ctaPrimary: 'Pedir una revisión gratuita',
     ctaSecondary: 'Ver proyectos',
@@ -117,7 +122,14 @@ export const es: SiteContent = {
     transformer: {
       before: 'Antes',
       after: 'Después',
-      hint: 'Arrastre para comparar — así se ve un rediseño.',
+      hint: 'Arrastre para comparar. El ejemplo es una ilustración — los otros tres son rediseños reales.',
+      pickLabel: 'Elija un rediseño para comparar',
+      projects: [
+        { key: 'example', label: 'Ejemplo', alt: 'Ilustración: un sitio web empresarial anticuado se convierte en su rediseño moderno' },
+        { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'En vivo', alt: 'La página de inicio antigua y la nueva del Therapiezentrum am Kreisel, un centro de terapia en Herzogenaurach' },
+        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Próximo lanzamiento', alt: 'La página de inicio antigua y la nueva de Betten Bauernfeind, una tienda de camas en Fürth' },
+        { key: 'homemed', label: 'HomeMed', status: 'Próximo lanzamiento', alt: 'La página de inicio antigua y la nueva de HomeMed, una escuela de naturopatía' },
+      ],
     },
     services: {
       eyebrow: 'Qué hacemos',
@@ -323,13 +335,13 @@ export const es: SiteContent = {
     eyebrow: 'Proyectos',
     title: 'Sitios web con los que las empresas trabajan cada día.',
     intro:
-      'Dos negocios en marcha cuya presencia digital diseñamos y construimos — y lo que el estudio está construyendo ahora.',
+      'Tres negocios en marcha cuya presencia digital diseñamos y construimos — y lo que el estudio está construyendo ahora.',
     visitLabel: 'Ver sitio en vivo',
     readLabel: 'Leer el caso',
     casesEyebrow: 'Trabajo en vivo',
-    casesTitle: 'Dos negocios trabajan hoy con estos sitios',
+    casesTitle: 'Tres negocios trabajan hoy con estos sitios',
     casesIntro:
-      'Ambos sitios están en línea y en uso diario por negocios reales. Lea cómo se construyeron — o visítelos directamente.',
+      'Los tres sitios están en línea y en uso diario por negocios reales. Lea cómo se construyeron — o visítelos directamente.',
     liveBadge: 'En vivo',
     buildsEyebrow: 'Proyectos actuales',
     buildsTitle: 'Lo que estamos construyendo ahora',
@@ -372,12 +384,36 @@ export const es: SiteContent = {
         imageAlt: 'Página de inicio del sitio de la academia de baile Harmonia Baila, con una pareja bailando junto al titular',
       },
       {
+        key: 'bauernfeind',
+        client: 'Betten Bauernfeind',
+        sector: 'Tienda de camas · Fürth',
+        desc: 'Rediseño para una tienda familiar de camas en Fürth con más de 70 años de historia: camas, colchones y somieres, limpieza propia de plumas y taller de costura. Los dueños actualizan ofertas y horarios ellos mismos en un panel de edición sencillo. Sin cookies para los visitantes, sin rastreo.',
+        status: 'Próximo lanzamiento',
+        imageAlt: 'Página de inicio del nuevo sitio de Betten Bauernfeind: el logo escrito a mano y plumas flotando sobre un fondo azul noche',
+      },
+      {
+        key: 'homemed',
+        client: 'HomeMed Heilpraktikerschule',
+        sector: 'Escuela de naturopatía · Fürth',
+        desc: 'Sitio web y área de miembros para una escuela que prepara el examen alemán de naturópata (Heilpraktiker). El equipo gestiona cursos, fechas y precios por su cuenta; los miembros acceden a videos, material del curso y exámenes de práctica tras un acceso protegido, y el equipo inicia sesión con doble factor.',
+        status: 'Próximo lanzamiento',
+        imageAlt: 'Página de inicio del nuevo sitio de HomeMed: un profesor dando clase junto al titular sobre la preparación del examen',
+      },
+      {
         key: 'trazo',
         client: 'Trazo',
         sector: 'Producto del estudio · interno',
         desc: 'Software de precios para tatuadores profesionales. Convierte horas, materiales y complejidad en un rango de precio defendible, muestra exactamente cómo llegó ahí y exporta una cotización con marca propia. Tres idiomas, tres monedas.',
         status: 'En desarrollo',
         imageAlt: 'Una cotización de Trazo que muestra cómo se evaluó y calculó el precio de un tatuaje',
+      },
+      {
+        key: 'kanbot',
+        client: 'Kanbot',
+        sector: 'Producto propio del estudio',
+        desc: 'Tableros Kanban donde los agentes de IA son parte del equipo. Una columna de agente toma tickets — investigación, borradores, planes —, publica su resultado como comentario y pregunta cuando se atasca. Nada sale del tablero sin que una persona lo apruebe.',
+        status: 'En uso · en desarrollo',
+        imageAlt: 'Un tablero de Kanbot: columnas To Do, In Progress y Done junto a una columna de agente de IA que trabaja sus tickets',
       },
     ],
   },
@@ -467,6 +503,49 @@ export const es: SiteContent = {
         'Los huéspedes llegan al paso de reserva ya convencidos',
         'Corre rápido en las conexiones móviles que los huéspedes realmente tienen',
         'La marca, del nombre a la tipografía, nació junto con el sitio',
+      ],
+    },
+    kreisel: {
+      client: 'Therapiezentrum am Kreisel',
+      sector: 'Salud · Alemania',
+      url: 'https://www.therapie-am-kreisel.de',
+      urlLabel: 'therapie-am-kreisel.de',
+      imageAlt: 'Página de inicio del nuevo sitio del Therapiezentrum am Kreisel, con una foto de entrenamiento de marcha en un marco redondo',
+      cardTitle: 'El rediseño de un centro de terapia en Herzogenaurach',
+      cardDesc:
+        'De un viejo sitio en Wix a una web rápida y bilingüe que muestra en qué se especializa el centro: fisioterapia y terapia ocupacional con enfoque en neurología.',
+      metrics: [
+        { value: 'Rediseño', label: 'en lugar de Wix' },
+        { value: 'DE · EN', label: 'dos idiomas' },
+      ],
+      title: 'El rediseño de un centro de terapia en Herzogenaurach',
+      summary:
+        'El Therapiezentrum am Kreisel ofrece fisioterapia y terapia ocupacional con un enfoque adicional en neurología. Su viejo sitio en Wix escondía esa especialización entre textos largos. Reconstruimos el sitio desde cero, en alemán e inglés; está en línea desde noviembre de 2026.',
+      specs: [
+        { label: 'Sector', value: 'Salud · Alemania' },
+        { label: 'Alcance', value: 'Rediseño · diseño y desarrollo · hosting' },
+        { label: 'Idiomas', value: 'Alemán, inglés' },
+        { label: 'Estado', value: 'En vivo' },
+      ],
+      sections: [
+        {
+          heading: '¿Qué problema quería resolver el centro?',
+          body: 'El centro trata accidentes cerebrovasculares, Parkinson y otras enfermedades neurológicas, con equipos como una cinta de marcha con descarga de peso. El sitio anterior no lo mostraba: páginas tituladas “My Site”, sin horarios, textos teóricos largos. Los pacientes — a menudo mayores, a menudo en el celular con ayuda de un familiar — necesitan tres respuestas rápidas: ¿pueden tratar mi enfermedad?, ¿cómo llego?, ¿cómo pido una cita?',
+        },
+        {
+          heading: '¿Qué construyó RENOVO para el centro?',
+          body: 'Un sitio tranquilo y rápido en alemán e inglés. Cada servicio se explica con palabras sencillas; horarios, dirección y facturación están en la primera pantalla; el recorrido 360° y el mapa solo cargan tras un clic; y no hay cookies ni rastreo. Funciona en el servidor propio del centro, y los cambios se publican solos en cuanto pasan sus comprobaciones.',
+        },
+        {
+          heading: '¿Por qué funciona?',
+          body: 'Está hecho para quienes lo usan: llamar con un toque, estructura clara y buen contraste, modo claro y oscuro, y una versión en inglés para las familias internacionales de la zona. Y solo dice lo que el centro puede respaldar — la ley alemana de publicidad sanitaria prohíbe prometer curaciones, así que el sitio no promete ninguna.',
+        },
+      ],
+      outcomeLabel: 'Lo que hace el sitio',
+      outcomes: [
+        'Muestra la especialización neurológica a primera vista',
+        'Horarios, dirección y llamada con un toque en la primera pantalla',
+        'Atiende a visitantes en alemán e inglés sin cookies ni rastreo',
       ],
     },
   },
