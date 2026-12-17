@@ -98,10 +98,11 @@ const faqJsonLd = faqSource && {
  * offer at all, which is exactly the claim we want to make. Every published
  * price is net ("plus VAT"), and care plans are billed per month.
  */
-type PricedItem = { name: string; desc: string; price: string | null };
+type PricedItem = { name: string; desc: string; price: string | null; estimate?: string };
 const toOffers = (items: PricedItem[], monthly: boolean) =>
   items
-    .filter((o) => o.price !== null)
+    // A rough range ("about €10–15") is not an offer we can state as a price.
+    .filter((o) => o.price !== null && !o.estimate)
     .map((o) => {
       const price = Number(o.price!.replace(/\D/g, ''));
       return {

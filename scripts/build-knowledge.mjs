@@ -110,12 +110,19 @@ function knowledgeFor(c, locale) {
     L.push('');
     L.push(
       plan.price
-        ? `### ${plan.name}: ${plan.price} (${plan.priceNote})`
+        ? `### ${plan.name}: ${plan.estimate ? `${plan.estimate} ` : ''}${plan.price} (${plan.priceNote})${plan.estimate ? ' — an estimate, never a quote; the exact figure is set in the proposal.' : ''}`
         : `### ${plan.name}: no published price — agreed individually.`
     );
     L.push(plan.desc);
     L.push(`${plan.includesLabel}: ${plan.includes.join('; ')}`);
   }
+  // Builder comparison: generic on purpose — the assistant must not name vendors either.
+  L.push('');
+  L.push(`### ${c.pricing.compare.title}`);
+  L.push(c.pricing.compare.intro);
+  for (const r of c.pricing.compare.rows)
+    L.push(`- ${r.label}: ${c.pricing.compare.head[1]}: ${r.builder} | ${c.pricing.compare.head[2]}: ${r.ours}`);
+  L.push(c.pricing.compare.note);
   L.push('');
   L.push(`${c.pricing.notesLabel}: ${c.pricing.notes.join(' ')}`);
   L.push(c.pricing.updated);

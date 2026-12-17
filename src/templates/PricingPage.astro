@@ -75,7 +75,10 @@ const p = c.pricing;
             <article class="plan card">
               <div class="plan__head">
                 <h3 class="plan__name">{plan.name}</h3>
-                <p class="plan__price">{plan.price ?? p.talkLabel}</p>
+                <p class="plan__price">
+                  {plan.estimate && <span class="plan__about">{plan.estimate} </span>}
+                  {plan.price ?? p.talkLabel}
+                </p>
                 {plan.priceNote && <p class="plan__price-note">{plan.priceNote}</p>}
               </div>
               <p class="plan__desc">{plan.desc}</p>
@@ -338,8 +341,23 @@ const p = c.pricing;
 
   .care {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-3);
+  }
+  @media (max-width: 1000px) {
+    .care {
+      grid-template-columns: 1fr 1fr;
+    }
+    .care > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .plan__about {
+    font-size: 0.5em;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--fg-mute);
   }
 
   .plan {

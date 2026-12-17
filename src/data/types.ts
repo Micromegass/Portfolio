@@ -270,15 +270,20 @@ export interface SiteContent {
     careIntro: string;
     care: {
       name: string;
+      /** Set on a plan whose price is a rough range, not a commitment: the
+       *  word shown before it ("about"). Such a plan is left out of the
+       *  machine-readable offers. */
+      estimate?: string;
       price: string | null;
       priceNote: string;
       desc: string;
       includesLabel: string;
       includes: string[];
     }[];
-    /** Running costs after launch: a generic website builder vs. a site we
-     *  build. Never names a vendor; figures are typical published German rates
-     *  and must be re-checked when `updated` changes. */
+    /** Renting a builder site vs. owning one we build. Never names a vendor;
+     *  builder figures are typical published German net rates and must be
+     *  re-checked when `updated` changes. The "ours" cells repeat the tier,
+     *  hosting and care prices — keep them in step. */
     compare: {
       title: string;
       intro: string;

@@ -42,7 +42,7 @@ ${en.pricing.tiers
   .join('\n')}
 ${en.pricing.care
   .filter((plan) => plan.price)
-  .map((plan) => `  - ${plan.name} plan: ${plan.price} per month, optional, cancellable monthly`)
+  .map((plan) => `  - ${plan.name} plan: ${plan.estimate ? `${plan.estimate} ` : ''}${plan.price} per month${plan.estimate ? ' (rough estimate, fixed in the proposal)' : ''}, optional, cancellable monthly`)
   .join('\n')}
 - Anything more complex — web apps, backends, customer portals, online shops, or a site with the built-in AI assistant — has no list price and is quoted after a conversation. Do not estimate one.
 - Contact: ${studio.email}
