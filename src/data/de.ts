@@ -128,10 +128,10 @@ export const de: SiteContent = {
       hint: 'Ziehen zum Vergleichen — links die alte Website, rechts die, die wir gebaut haben.',
       pickLabel: 'Relaunch zum Vergleichen wählen',
       projects: [
-        { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'Live', alt: 'Die alte und die neue Startseite des Therapiezentrums am Kreisel, einer Therapiepraxis in Herzogenaurach', link: { label: 'Zur Fallstudie', page: 'case-kreisel' } },
-        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von Betten Bauernfeind, einem Bettenfachgeschäft in Fürth', link: { label: 'Mehr zum Projekt', page: 'work', hash: 'build-bauernfeind' } },
-        { key: 'homemed', label: 'HomeMed', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von HomeMed, einer Heilpraktikerschule', link: { label: 'Mehr zum Projekt', page: 'work', hash: 'build-homemed' } },
-        { key: 'davidleutert', label: 'David Leutert', status: 'Beim Kunden in Review', alt: 'Die alte und die neue Startseite von David Leutert, Illustrator und Letterer in Berlin', link: { label: 'Mehr zum Projekt', page: 'work', hash: 'build-davidleutert' } },
+        { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'Live', alt: 'Die alte und die neue Startseite des Therapiezentrums am Kreisel, einer Therapiepraxis in Herzogenaurach', link: { label: 'therapie-am-kreisel.de', url: 'https://www.therapie-am-kreisel.de' } },
+        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von Betten Bauernfeind, einem Bettenfachgeschäft in Fürth' },
+        { key: 'homemed', label: 'HomeMed', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von HomeMed, einer Heilpraktikerschule' },
+        { key: 'davidleutert', label: 'David Leutert', status: 'Beim Kunden in Review', alt: 'Die alte und die neue Startseite von David Leutert, Illustrator und Letterer in Berlin' },
       ],
     },
     services: {

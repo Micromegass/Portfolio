@@ -1,5 +1,5 @@
 ---
-import { href, type Locale } from '@/lib/i18n';
+import type { Locale } from '@/lib/i18n';
 import { t } from '@/data';
 
 interface Props {
@@ -10,7 +10,7 @@ const { locale } = Astro.props;
 const tr = t(locale).home.transformer;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const first = tr.projects[0];
-const linkFor = (l: (typeof first)['link']) => href(l.page, locale) + (l.hash ? `#${l.hash}` : '');
+const newTab = t(locale).work.newTab;
 ---
 
 <figure class="transformer" data-base={base}>
@@ -43,15 +43,19 @@ const linkFor = (l: (typeof first)['link']) => href(l.page, locale) + (l.hash ? 
   </div>
 
   <!-- One line per project, rendered here so every link exists without JS;
-       the script only shows the one that belongs to the pressed button. -->
+       the script only shows the one that belongs to the pressed button.
+       Live sites link out in a new tab; unpublished ones show status only. -->
   <div class="transformer__now" aria-live="polite">
     {
       tr.projects.map((p, i) => (
         <p data-for={p.key} hidden={i !== 0}>
           <span class="transformer__status">{p.status}</span>
-          <a class="arrow-link" href={linkFor(p.link)}>
-            {p.link.label} <span aria-hidden="true">→</span>
-          </a>
+          {p.link && (
+            <a class="arrow-link" href={p.link.url} target="_blank" rel="noopener">
+              {p.link.label} <span aria-hidden="true">↗</span>
+              <span class="sr-only">({newTab})</span>
+            </a>
+          )}
         </p>
       ))
     }

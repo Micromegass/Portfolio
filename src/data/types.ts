@@ -73,16 +73,16 @@ export interface SiteContent {
       /**
        * One entry per switcher button, first = shown on load. Each compares
        * screenshots of the old and the new home page. `status` must stay true
-       * (live vs. launching vs. in review); `link` points at our own page about
-       * the project — a case study, or its card in Current builds — never at a
-       * client preview.
+       * (live vs. launching vs. in review). `link` is the published website,
+       * opened in a new tab — only for sites that are actually live; never a
+       * password-protected or review preview.
        */
       projects: {
         key: RelaunchKey;
         label: string;
         status: string;
         alt: string;
-        link: { label: string; page: PageKey; hash?: string };
+        link?: { label: string; url: string };
       }[];
     };
     services: { eyebrow: string; title: string; intro: string; more: string };
