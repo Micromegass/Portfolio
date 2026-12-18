@@ -96,6 +96,7 @@ const serviceCards = [
       <SectionHead title={h.work.title} intro={h.work.intro} />
       <div class="cases" data-reveal-group>
         <CaseCard locale={locale} caseKey="kreisel" />
+        <CaseCard locale={locale} caseKey="brickwater" />
         <CaseCard locale={locale} caseKey="physio" />
         <CaseCard locale={locale} caseKey="ikuna" />
       </div>
@@ -276,19 +277,7 @@ const serviceCards = [
     gap: var(--space-3);
   }
 
-  /* Three live cases: a row of three when there is room; in between, the
-     newest leads full-width so no card is left on its own. */
-  .cases > :first-child {
-    grid-column: 1 / -1;
-  }
-  @media (min-width: 1100px) {
-    .cases {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .cases > :first-child {
-      grid-column: auto;
-    }
-  }
+  /* Four live cases sit two by two. */
 
   .more {
     text-align: center;

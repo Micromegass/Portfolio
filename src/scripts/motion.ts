@@ -4,6 +4,7 @@
  *   data-hero-seq      hero entrance (pure CSS — see global.css, no JS needed)
  *   data-reveal        rises in when scrolled into view
  *   data-reveal-group  children stagger in
+ *   section + section  the hairline between sections draws itself (.is-seen)
  *
  * Reveals use IntersectionObserver + CSS classes rather than scroll-position
  * maths, so they can never desync from the scroll. Scrolling itself is native
@@ -39,6 +40,18 @@ export function initMotion(): void {
       el.classList.add('is-settled');
     });
   };
+
+  // Section separators draw themselves the first time their section appears.
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-seen');
+      seen.unobserve(entry.target);
+    }
+  });
+  document
+    .querySelectorAll<HTMLElement>('main > section + section, .site-footer')
+    .forEach((el) => seen.observe(el));
 
   document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
     settle(el);

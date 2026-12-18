@@ -12,7 +12,7 @@ export type BuildKey =
   | 'kanbot';
 
 /** Finished, live client projects with their own case-study page. */
-export type CaseKey = 'physio' | 'ikuna' | 'kreisel';
+export type CaseKey = 'physio' | 'ikuna' | 'kreisel' | 'brickwater';
 
 /** Real relaunches the hero transformer can compare (screenshots in public/images/relaunch). */
 export type RelaunchKey = 'kreisel' | 'physio' | 'bauernfeind' | 'homemed' | 'davidleutert';

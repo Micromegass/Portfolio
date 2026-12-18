@@ -32,6 +32,11 @@ export const en: SiteContent = {
       description:
         'Website design and development for a physiotherapy practice in Fürth, Germany — every treatment and therapist explained in plain language, mobile-first.',
     },
+    'case-brickwater': {
+      title: "Case study: Brickwater — a songwriter’s website | RENOVO",
+      description:
+        "Relaunch of the website of Brickwater, an indie, folk and punk solo project from Nuremberg: releases with lyrics, videos and show dates in German and English, without cookies.",
+    },
     'case-kreisel': {
       title: 'Case study: Therapiezentrum am Kreisel — practice relaunch | RENOVO',
       description:
@@ -146,8 +151,8 @@ export const en: SiteContent = {
     },
     work: {
       eyebrow: 'Selected work',
-      title: 'Real businesses. See exactly what we built.',
-      intro: 'Websites that real businesses rely on every day.',
+      title: 'Real projects. See exactly what we built.',
+      intro: 'Websites that are online and in use every day, from therapy practices to a songwriter.',
       more: 'All work',
     },
     process: {
@@ -357,15 +362,15 @@ export const en: SiteContent = {
 
   work: {
     eyebrow: 'Work',
-    title: 'Websites businesses run on every day.',
+    title: 'Websites in use every day.',
     intro:
-      'Live businesses whose digital presence we designed and built — plus what the studio is working on right now.',
+      'Live websites we designed and built for businesses, freelancers and artists — plus what the studio is working on right now.',
     visitLabel: 'Visit live site',
     readLabel: 'Read case study',
     casesEyebrow: 'Live client work',
-    casesTitle: 'Multiple businesses run on these sites today',
+    casesTitle: 'Multiple clients rely on these sites today',
     casesIntro:
-      'These sites are online and in daily use by real businesses. Read how they were built, or visit them directly.',
+      'These sites are online and in daily use. Read how they were built, or visit them directly.',
     liveBadge: 'Live',
     buildsEyebrow: 'Current builds',
     buildsTitle: 'What the studio is building right now',
@@ -586,6 +591,49 @@ export const en: SiteContent = {
         'Shows the neurological specialisation at first glance',
         'Puts hours, address and a one-tap call on the first screen',
         'Serves German and English visitors without cookies or tracking',
+      ],
+    },
+    brickwater: {
+      client: 'Brickwater',
+      sector: "Music · Germany",
+      url: 'https://www.brickwater.de',
+      urlLabel: 'brickwater.de',
+      imageAlt: "Home page of the Brickwater website: the name in watercolour tones, the next show date, a song player and a black-and-white photo of the singer at the microphone",
+      cardTitle: "The website of a songwriter from Nuremberg",
+      cardDesc:
+        "A relaunch for the indie-folk solo project Brickwater: music, lyrics, videos and show dates in German and English, in the colours of the record sleeve.",
+      metrics: [
+        { value: "Relaunch", label: "replacing a 2018 one-pager" },
+        { value: "DE · EN", label: "two languages" },
+      ],
+      title: "The website of a songwriter from Nuremberg",
+      summary:
+        "Brickwater is the indie, folk and punk solo project of a songwriter from Nuremberg. The old website was a single page from 2018. We rebuilt it as a bilingual site around the music itself: releases with lyrics, videos, a gallery and show dates. It has been live since September 2026.",
+      specs: [
+        { label: "Sector", value: "Music · Germany" },
+        { label: "Scope", value: "Relaunch · design & development" },
+        { label: "Languages", value: "German, English" },
+        { label: "Status", value: "Live" },
+      ],
+      sections: [
+        {
+          heading: "What did the artist need?",
+          body: "A musician’s website has a few clear jobs: let people hear the songs, read the lyrics, see when the next show is and get in touch for a booking. The old single page from 2018 did little of that, and keeping show dates current should not need a developer.",
+        },
+        {
+          heading: "What did RENOVO build?",
+          body: "A site that looks like the record. Every colour is sampled from the sleeve of the album, and each release page takes its colours from its own cover. Every song opens its lyrics in a panel, one song plays right at the top of the home page, and a gallery shows the photos. Show dates come straight from the artist’s Bandsintown profile: he enters a show there and it appears on the website within about fifteen minutes.",
+        },
+        {
+          heading: "Why does it work?",
+          body: "It respects both the artist and the visitor. The artist updates his shows where he already manages them, and nothing else needs maintaining. Visitors get a fast site with no cookies, no tracking and no consent banner: videos and the music player load only after a click. It is hosted in Germany.",
+        },
+      ],
+      outcomeLabel: "What the website does",
+      outcomes: [
+        "Presents every release with its tracklist and lyrics",
+        "Shows upcoming concerts without anyone editing the site",
+        "Runs in German and English without cookies or tracking",
       ],
     },
   },

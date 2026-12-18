@@ -37,6 +37,7 @@ export type PageKey =
   | 'case-physio'
   | 'case-ikuna'
   | 'case-kreisel'
+  | 'case-brickwater'
   | 'about'
   | 'contact'
   | 'imprint'
@@ -82,6 +83,11 @@ export const routes: Record<PageKey, Record<Locale, string>> = {
     de: '/de/projekte/therapiezentrum-am-kreisel/',
     es: '/es/proyectos/therapiezentrum-am-kreisel/',
   },
+  'case-brickwater': {
+    en: '/work/brickwater/',
+    de: '/de/projekte/brickwater/',
+    es: '/es/proyectos/brickwater/',
+  },
   about: { en: '/studio/', de: '/de/studio/', es: '/es/estudio/' },
   contact: { en: '/contact/', de: '/de/kontakt/', es: '/es/contacto/' },
   imprint: { en: '/imprint/', de: '/de/impressum/', es: '/es/aviso-legal/' },
@@ -116,7 +122,7 @@ export const servicePages = ['relaunch', 'ai', 'apps'] as const;
 export type ServiceKey = (typeof servicePages)[number];
 
 /** Case studies in reading order; the case page's "next" link follows it. */
-export const caseOrder = ['kreisel', 'physio', 'ikuna'] as const;
+export const caseOrder = ['kreisel', 'brickwater', 'physio', 'ikuna'] as const;
 export type CaseKeyOrdered = (typeof caseOrder)[number];
 
 /** The page that holds a case study. */

@@ -32,6 +32,11 @@ export const de: SiteContent = {
       description:
         'Website-Design und -Entwicklung für eine Physiotherapiepraxis in Fürth — jede Behandlung verständlich erklärt, konsequent mobile-first gebaut.',
     },
+    'case-brickwater': {
+      title: "Fallstudie: Brickwater — die Website eines Songwriters",
+      description:
+        "Relaunch der Website von Brickwater, einem Indie-, Folk- und Punk-Soloprojekt aus Nürnberg: Veröffentlichungen mit Songtexten, Videos und Konzertterminen auf Deutsch und Englisch, ohne Cookies.",
+    },
     'case-kreisel': {
       title: 'Fallstudie: Therapiezentrum am Kreisel — Relaunch einer Praxis',
       description:
@@ -146,8 +151,8 @@ export const de: SiteContent = {
     },
     work: {
       eyebrow: 'Ausgewählte Projekte',
-      title: 'Echte Unternehmen. Sehen Sie genau, was wir gebaut haben.',
-      intro: 'Websites, auf die sich echte Unternehmen jeden Tag verlassen.',
+      title: 'Echte Projekte. Sehen Sie genau, was wir gebaut haben.',
+      intro: 'Websites, die online und täglich im Einsatz sind, von der Therapiepraxis bis zum Songwriter.',
       more: 'Alle Projekte',
     },
     process: {
@@ -354,15 +359,15 @@ export const de: SiteContent = {
 
   work: {
     eyebrow: 'Projekte',
-    title: 'Websites, auf denen Unternehmen täglich arbeiten.',
+    title: 'Websites, die täglich im Einsatz sind.',
     intro:
-      'Laufende Unternehmen, deren digitalen Auftritt wir gestaltet und gebaut haben — dazu das, was im Studio gerade entsteht.',
+      'Live-Websites, die wir für Unternehmen, Selbstständige und Künstler gestaltet und gebaut haben — dazu das, was im Studio gerade entsteht.',
     visitLabel: 'Website ansehen',
     readLabel: 'Fallstudie lesen',
     casesEyebrow: 'Live im Einsatz',
-    casesTitle: 'Mit diesen Websites arbeiten heute mehrere Unternehmen',
+    casesTitle: 'Auf diese Websites verlassen sich heute mehrere Kunden',
     casesIntro:
-      'Diese Websites sind online und bei echten Unternehmen täglich im Einsatz. Lesen Sie, wie sie entstanden sind — oder besuchen Sie sie direkt.',
+      'Diese Websites sind online und täglich im Einsatz. Lesen Sie, wie sie entstanden sind — oder besuchen Sie sie direkt.',
     liveBadge: 'Live',
     buildsEyebrow: 'Aktuelle Projekte',
     buildsTitle: 'Woran wir gerade bauen',
@@ -583,6 +588,49 @@ export const de: SiteContent = {
         'Zeigt den neurologischen Schwerpunkt auf den ersten Blick',
         'Öffnungszeiten, Adresse und Anruf mit einem Tipp auf dem ersten Bildschirm',
         'Bedient deutsche und englische Besucher ohne Cookies und Tracking',
+      ],
+    },
+    brickwater: {
+      client: 'Brickwater',
+      sector: "Musik · Deutschland",
+      url: 'https://www.brickwater.de',
+      urlLabel: 'brickwater.de',
+      imageAlt: "Startseite der Brickwater-Website: der Name in Aquarelltönen, der nächste Konzerttermin, ein Song-Player und ein Schwarz-Weiß-Foto des Sängers am Mikrofon",
+      cardTitle: "Die Website eines Songwriters aus Nürnberg",
+      cardDesc:
+        "Ein Relaunch für das Indie-Folk-Soloprojekt Brickwater: Musik, Songtexte, Videos und Konzerttermine auf Deutsch und Englisch, in den Farben des Plattencovers.",
+      metrics: [
+        { value: "Relaunch", label: "ersetzt einen Onepager von 2018" },
+        { value: "DE · EN", label: "zwei Sprachen" },
+      ],
+      title: "Die Website eines Songwriters aus Nürnberg",
+      summary:
+        "Brickwater ist das Indie-, Folk- und Punk-Soloprojekt eines Songwriters aus Nürnberg. Die alte Website war eine einzelne Seite von 2018. Wir haben sie als zweisprachige Website rund um die Musik neu gebaut: Veröffentlichungen mit Songtexten, Videos, eine Galerie und Konzerttermine. Sie ist seit September 2026 live.",
+      specs: [
+        { label: "Branche", value: "Musik · Deutschland" },
+        { label: "Umfang", value: "Relaunch · Design & Entwicklung" },
+        { label: "Sprachen", value: "Deutsch, Englisch" },
+        { label: "Status", value: "Live" },
+      ],
+      sections: [
+        {
+          heading: "Was brauchte der Künstler?",
+          body: "Die Website eines Musikers hat wenige, klare Aufgaben: Songs hörbar machen, Texte zeigen, den nächsten Konzerttermin nennen und Booking-Anfragen ermöglichen. Die alte Einzelseite von 2018 leistete davon wenig, und für aktuelle Konzerttermine sollte niemand einen Entwickler brauchen.",
+        },
+        {
+          heading: "Was hat RENOVO gebaut?",
+          body: "Eine Website, die aussieht wie die Platte. Jede Farbe stammt vom Cover des Albums, und jede Veröffentlichung bekommt die Farben ihres eigenen Covers. Jeder Song öffnet seinen Text in einem Panel, ein Song lässt sich direkt oben auf der Startseite abspielen, und eine Galerie zeigt die Fotos. Die Konzerttermine kommen direkt aus dem Bandsintown-Profil des Künstlers: Er trägt dort ein Konzert ein, und es erscheint innerhalb von etwa fünfzehn Minuten auf der Website.",
+        },
+        {
+          heading: "Warum funktioniert es?",
+          body: "Die Website nimmt Künstler und Besucher gleichermaßen ernst. Der Künstler pflegt seine Konzerte dort, wo er sie ohnehin verwaltet, und sonst muss nichts gepflegt werden. Besucher bekommen eine schnelle Website ohne Cookies, ohne Tracking und ohne Consent-Banner: Videos und der Musik-Player laden erst nach einem Klick. Gehostet wird in Deutschland.",
+        },
+      ],
+      outcomeLabel: "Was die Website leistet",
+      outcomes: [
+        "Zeigt jede Veröffentlichung mit Titelliste und Songtexten",
+        "Zeigt kommende Konzerte, ohne dass jemand die Website bearbeitet",
+        "Läuft auf Deutsch und Englisch ohne Cookies und Tracking",
       ],
     },
   },
