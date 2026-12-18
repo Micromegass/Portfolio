@@ -759,6 +759,10 @@ export const de: SiteContent = {
         name: 'Website',
         price: '1.200 €',
         priceNote: 'Festpreis, zzgl. USt.',
+        links: [
+          { label: 'Therapiezentrum am Kreisel', url: 'https://www.therapie-am-kreisel.de' },
+          { label: 'Physio & Ergo Fürth', url: 'https://www.physio-und-ergo-fuerth.de' },
+        ],
         desc: 'Eine vollständige Website mit bis zu sechs Seiten, ohne Backend: Leistungen, Team, Preise, Kontakt. Gebaut wie unsere Websites für das Therapiezentrum am Kreisel und Physio & Ergo Fürth.',
         timeLabel: 'Üblicher Zeitrahmen',
         time: '2–4 Wochen',
@@ -780,6 +784,7 @@ export const de: SiteContent = {
         from: 'ab',
         price: '1.900 €',
         priceNote: 'Einstiegspreis, zzgl. USt.',
+        links: [{ label: 'Betten Bauernfeind', workAnchor: 'build-bauernfeind' }],
         desc: 'Alles aus der Website, dazu ein Content-Management-System, das um Ihre Seiten herum gebaut ist: Sie melden sich an und ändern Texte, Bilder, Angebote und Öffnungszeiten selbst. Unser Beispiel ist das Bettenfachgeschäft Betten Bauernfeind.',
         timeLabel: 'Üblicher Zeitrahmen',
         time: '3–6 Wochen',

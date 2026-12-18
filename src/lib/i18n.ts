@@ -122,7 +122,7 @@ export const servicePages = ['relaunch', 'ai', 'apps'] as const;
 export type ServiceKey = (typeof servicePages)[number];
 
 /** Case studies in reading order; the case page's "next" link follows it. */
-export const caseOrder = ['kreisel', 'brickwater', 'physio', 'ikuna'] as const;
+export const caseOrder = ['kreisel', 'physio', 'ikuna', 'brickwater'] as const;
 export type CaseKeyOrdered = (typeof caseOrder)[number];
 
 /** The page that holds a case study. */

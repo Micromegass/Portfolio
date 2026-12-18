@@ -64,7 +64,7 @@ function knowledgeFor(c, locale) {
 
   L.push('');
   L.push('## Case studies');
-  for (const key of ['kreisel', 'brickwater', 'physio', 'ikuna']) {
+  for (const key of ['kreisel', 'physio', 'ikuna', 'brickwater']) {
     const cs = c.cases[key];
     L.push('');
     L.push(`### ${cs.title} — ${cs.client} (${cs.sector})`);

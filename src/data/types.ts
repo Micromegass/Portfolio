@@ -258,6 +258,10 @@ export interface SiteContent {
        *  and its figure is never presented as a quote. */
       from?: string;
       priceNote: string;
+      /** Names in `desc` that become links, opening in a new tab. `url` is a
+       *  published website; `workAnchor` points at the project on our Work
+       *  page, for sites that are not public yet (never link a preview). */
+      links?: { label: string; url?: string; workAnchor?: string }[];
       desc: string;
       timeLabel: string;
       time: string;

@@ -12,6 +12,24 @@ interface Props {
 const { locale } = Astro.props;
 const c = t(locale);
 const p = c.pricing;
+
+// Project names in a tier's description become links. A label that no longer
+// appears in the text fails the build instead of silently losing its link.
+type Segment = { text: string; to?: string };
+const linkify = (text: string, links: NonNullable<(typeof p.tiers)[number]['links']> = []) =>
+  links.reduce<Segment[]>((segments, link) => {
+    if (!text.includes(link.label)) throw new Error(`Pricing link "${link.label}" not found in: ${text}`);
+    const to = link.url ?? `${href('work', locale)}#${link.workAnchor}`;
+    return segments.flatMap((s) => {
+      const i = s.to ? -1 : s.text.indexOf(link.label);
+      if (i < 0) return [s];
+      return [
+        { text: s.text.slice(0, i) },
+        { text: link.label, to },
+        { text: s.text.slice(i + link.label.length) },
+      ];
+    });
+  }, [{ text }]);
 ---
 
 <Base locale={locale} page="pricing">
@@ -41,7 +59,18 @@ const p = c.pricing;
                 {tier.price ?? p.talkLabel}
               </p>
               {tier.priceNote && <p class="tier__price-note">{tier.priceNote}</p>}
-              <p class="tier__desc">{tier.desc}</p>
+              <p class="tier__desc">
+                {linkify(tier.desc, tier.links).map((s) =>
+                  s.to ? (
+                    <a href={s.to} target="_blank" rel="noopener">
+                      {s.text}
+                      <span class="sr-only"> ({c.work.newTab})</span>
+                    </a>
+                  ) : (
+                    s.text
+                  )
+                )}
+              </p>
 
               <dl class="tier__time">
                 <dt>{tier.timeLabel}</dt>
@@ -254,6 +283,19 @@ const p = c.pricing;
     line-height: 1;
     margin: 0;
     text-wrap: balance;
+  }
+
+  .tier__desc a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    transition: color 160ms ease;
+  }
+
+  .tier__desc a:hover {
+    color: var(--accent-text);
   }
 
   .tier__from {

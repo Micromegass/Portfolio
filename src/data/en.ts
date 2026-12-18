@@ -762,6 +762,10 @@ export const en: SiteContent = {
         name: 'Website',
         price: '€1,200',
         priceNote: 'fixed price, plus VAT',
+        links: [
+          { label: 'Therapiezentrum am Kreisel', url: 'https://www.therapie-am-kreisel.de' },
+          { label: 'Physio & Ergo Fürth', url: 'https://www.physio-und-ergo-fuerth.de' },
+        ],
         desc: 'A complete website of up to six pages, without a backend: services, team, prices, contact. Built the same way as our sites for the Therapiezentrum am Kreisel and Physio & Ergo Fürth.',
         timeLabel: 'Typical timeline',
         time: '2–4 weeks',
@@ -783,6 +787,7 @@ export const en: SiteContent = {
         from: 'from',
         price: '€1,900',
         priceNote: 'starting price, plus VAT',
+        links: [{ label: 'Betten Bauernfeind', workAnchor: 'build-bauernfeind' }],
         desc: 'Everything in the website, plus a content management system built around your pages: you sign in and change texts, images, offers and opening hours yourself. Our example is the bed shop Betten Bauernfeind.',
         timeLabel: 'Typical timeline',
         time: '3–6 weeks',
