@@ -121,7 +121,7 @@ export const en: SiteContent = {
     ctaSecondary: 'See the work',
     checkNote: 'Free, no sign-up. Google’s own measurements in about 30 seconds.',
     checkPrivacyNote:
-      'Nothing is sent until you start the check on the next page. Then the address and your IP address go to Google PageSpeed Insights.',
+      'Nothing is sent until you press the button. Then the address and your IP address go to Google PageSpeed Insights.',
     facts: [
       { value: '3–5 weeks', label: 'from kickoff to launch' },
       { value: '100/100', label: 'typical Lighthouse score' },
@@ -1087,7 +1087,7 @@ export const en: SiteContent = {
       title: 'Privacy policy',
       intro:
         'This website is built to collect as little data as possible. It sets no cookies, runs no analytics or tracking, and loads no fonts or scripts from third-party servers. There are two exceptions, both described in detail below: the website check tool and the chat assistant. Neither sends anything anywhere until you actively start it.',
-      updated: 'Last updated: October 2026',
+      updated: 'Last updated: December 2026',
       sections: [
         {
           heading: '1. Controller',
@@ -1109,7 +1109,7 @@ export const en: SiteContent = {
         {
           heading: '3. Website check tool (Google PageSpeed Insights)',
           body: [
-            'On our website check page you can enter the address of a website and have it analysed. The analysis is not performed by us: when you press the button, your browser sends the address you entered directly to the Google PageSpeed Insights API, operated by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.',
+            'On our homepage and on our website check page you can enter the address of a website and have it analysed. The analysis is not performed by us: when you press the button, your browser sends the address you entered directly to the Google PageSpeed Insights API, operated by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.',
             'In doing so, your IP address and the technical details of your browser request are transmitted to Google and may be transferred to servers in the United States. Google may process this data according to its own privacy policy: https://policies.google.com/privacy',
             'Purpose and legal basis: the analysis is only carried out at your explicit request, so the legal basis is your consent under Art. 6 para. 1 lit. a GDPR, given by actively starting the check. You can withdraw your consent at any time with effect for the future simply by not using the tool. Without starting a check, no data is sent to Google.',
             'Third-country transfer: Google LLC is certified under the EU-US Data Privacy Framework, which the European Commission has recognised as providing an adequate level of protection (adequacy decision of 10 July 2023). Google additionally relies on the European Commission’s standard contractual clauses.',

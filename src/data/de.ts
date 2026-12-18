@@ -121,7 +121,7 @@ export const de: SiteContent = {
     ctaSecondary: 'Projekte ansehen',
     checkNote: 'Kostenlos, ohne Anmeldung. Googles eigene Messwerte in etwa 30 Sekunden.',
     checkPrivacyNote:
-      'Übermittelt wird erst, wenn Sie den Check auf der nächsten Seite starten. Dann gehen die Adresse und Ihre IP-Adresse an Google PageSpeed Insights.',
+      'Übermittelt wird erst, wenn Sie auf den Button klicken. Dann gehen die Adresse und Ihre IP-Adresse an Google PageSpeed Insights.',
     facts: [
       { value: '3–5 Wochen', label: 'von Kickoff bis Launch' },
       { value: '100/100', label: 'typischer Lighthouse-Score' },
@@ -1088,7 +1088,7 @@ export const de: SiteContent = {
       title: 'Datenschutzerklärung',
       intro:
         'Diese Website ist so gebaut, dass so wenig Daten wie möglich anfallen. Sie setzt keine Cookies, nutzt keine Analyse- oder Tracking-Werkzeuge und lädt weder Schriften noch Skripte von fremden Servern. Es gibt zwei Ausnahmen, die unten ausführlich beschrieben werden: den Website-Check und den Chat-Assistenten. Beide übermitteln erst dann Daten, wenn Sie sie aktiv starten.',
-      updated: 'Stand: Oktober 2026',
+      updated: 'Stand: Dezember 2026',
       sections: [
         {
           heading: '1. Verantwortlicher',
@@ -1110,7 +1110,7 @@ export const de: SiteContent = {
         {
           heading: '3. Website-Check (Google PageSpeed Insights)',
           body: [
-            'Auf unserer Seite „Website-Check“ können Sie die Adresse einer Website eingeben und analysieren lassen. Die Analyse führen nicht wir durch: Mit dem Klick auf den Button sendet Ihr Browser die eingegebene Adresse unmittelbar an die Google-PageSpeed-Insights-API der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.',
+            'Auf unserer Startseite und auf unserer Seite „Website-Check“ können Sie die Adresse einer Website eingeben und analysieren lassen. Die Analyse führen nicht wir durch: Mit dem Klick auf den Button sendet Ihr Browser die eingegebene Adresse unmittelbar an die Google-PageSpeed-Insights-API der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.',
             'Dabei werden Ihre IP-Adresse sowie die technischen Angaben Ihrer Browseranfrage an Google übermittelt und können auf Server in den USA übertragen werden. Google verarbeitet diese Daten nach seiner eigenen Datenschutzerklärung: https://policies.google.com/privacy',
             'Zweck und Rechtsgrundlage: Die Analyse erfolgt ausschließlich auf Ihre ausdrückliche Veranlassung hin. Rechtsgrundlage ist daher Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die Sie durch das aktive Starten des Checks erteilen. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie das Werkzeug nicht nutzen. Ohne gestarteten Check werden keine Daten an Google übermittelt.',
             'Drittlandübermittlung: Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert, für das die Europäische Kommission mit Angemessenheitsbeschluss vom 10. Juli 2023 ein angemessenes Schutzniveau festgestellt hat. Ergänzend stützt sich Google auf die Standardvertragsklauseln der Europäischen Kommission.',

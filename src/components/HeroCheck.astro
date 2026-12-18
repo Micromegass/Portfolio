@@ -1,5 +1,5 @@
 ---
-import { href, type Locale } from '@/lib/i18n';
+import { href, studio, type Locale } from '@/lib/i18n';
 import { t } from '@/data';
 
 interface Props {
@@ -12,10 +12,20 @@ const k = c.check;
 const checkHref = href('check', locale);
 ---
 
-<!-- Immediate action on arrival: type an address, land on the check page with
-     it prefilled. The check (and the request to Google) only runs once the
-     visitor presses start there — that click is the consent. -->
-<form class="hero-check" id="hero-check" action={checkHref} method="get" data-target={checkHref}>
+<!-- Immediate action on arrival: type an address, press the button, and the
+     check runs right here; the results open in a band under the hero
+     (`data-results`). Pressing the button, next to the privacy note, is the
+     consent. Without JavaScript the form falls back to the check page with
+     the address prefilled, where nothing runs until the visitor starts it. -->
+<form
+  class="hero-check"
+  id="hero-check"
+  action={checkHref}
+  method="get"
+  data-target={checkHref}
+  data-results="hero-results"
+  novalidate
+>
   <label class="sr-only" for="hero-check-url">{k.inputLabel}</label>
 
   <div class="hero-check__field">
@@ -39,8 +49,10 @@ const checkHref = href('check', locale);
       <span class="hero-check__go-text">{k.submit}</span>
       <span class="hero-check__go-icon" aria-hidden="true">→</span>
     </button>
+    <span class="hero-check__progress" aria-hidden="true"></span>
   </div>
 
+  <p class="hero-check__status" id="hero-check-status" role="status" aria-live="polite"></p>
   <p class="hero-check__note" id="hero-check-note">{c.home.checkNote}</p>
   <p class="hero-check__privacy" id="hero-check-privacy">
     {c.home.checkPrivacyNote}{' '}
@@ -49,43 +61,94 @@ const checkHref = href('check', locale);
   <p class="hero-check__error" id="hero-check-error" role="alert"></p>
 </form>
 
-<script is:inline define:vars={{ checkStrings: k }}>
-  // The hero needs the same error copy as the check page
+<script is:inline define:vars={{ checkStrings: { ...k, email: studio.email, locale } }}>
+  // The hero runs the same check as the check page, with the same copy
   window.__CHECK_STRINGS__ = checkStrings;
 </script>
 
 <script>
-  import { normaliseUrl } from '@/scripts/websiteCheck';
+  import { normaliseUrl, runCheck, CheckError } from '@/scripts/websiteCheck';
+  import { fillResults, errorMailto } from '@/scripts/checkResults';
 
   const form = document.getElementById('hero-check') as HTMLFormElement | null;
   const input = document.getElementById('hero-check-url') as HTMLInputElement | null;
   const error = document.getElementById('hero-check-error');
+  const status = document.getElementById('hero-check-status');
+  const go = form?.querySelector<HTMLButtonElement>('.hero-check__go');
+  const goText = form?.querySelector('.hero-check__go-text');
+  const results = document.getElementById(form?.dataset.results ?? '');
+  const band = results?.closest('section');
   const strings = (window as any).__CHECK_STRINGS__;
+  const apiKey = import.meta.env.PUBLIC_PSI_KEY as string | undefined;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let busy = false;
 
-  form?.addEventListener('submit', (e) => {
-    if (!input || !error) return;
+  function showError(message: string, typed = '') {
+    if (!error) return;
+    error.textContent = message;
+    // A failed check still converts: hand the typed address to an email.
+    if (typed) {
+      const link = document.createElement('a');
+      link.href = errorMailto(typed, strings);
+      link.textContent = strings.errorCta;
+      error.append(' ', link);
+    }
+  }
+
+  function clearError() {
+    if (error?.textContent) error.textContent = '';
+    input?.removeAttribute('aria-invalid');
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    if (!input || !error || !status) return;
     e.preventDefault();
+    if (busy) return;
 
-    const url = normaliseUrl(input.value);
+    const typed = input.value.trim();
+    const url = normaliseUrl(typed);
     if (!url) {
-      error.textContent = strings?.errors?.invalid ?? '';
+      showError(typed ? strings.errors.invalid : strings.errors.empty);
       input.setAttribute('aria-invalid', 'true');
       input.focus();
       return;
     }
+    clearError();
 
-    error.textContent = '';
-    input.removeAttribute('aria-invalid');
-    const target = form.dataset.target ?? '/';
-    window.location.href = `${target}?url=${encodeURIComponent(url)}`;
+    // No results block on this page: hand over to the check page instead.
+    if (!results || !band) {
+      window.location.href = `${form.dataset.target ?? '/'}?url=${encodeURIComponent(url)}`;
+      return;
+    }
+
+    busy = true;
+    form.dataset.busy = '';
+    // aria-disabled, not disabled: a disabled button drops keyboard focus.
+    go?.setAttribute('aria-disabled', 'true');
+    goText && (goText.textContent = strings.running);
+    status.textContent = strings.runningNote;
+
+    try {
+      const r = await runCheck(url, strings.locale, apiKey);
+      fillResults(results, r, strings);
+      band.hidden = false;
+      status.textContent = strings.doneNote;
+      results.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    } catch (err) {
+      const kind = err instanceof CheckError ? err.kind : 'failed';
+      status.textContent = '';
+      showError(strings.errors[kind] ?? strings.errors.failed, typed);
+    } finally {
+      busy = false;
+      delete form.dataset.busy;
+      go?.removeAttribute('aria-disabled');
+      goText && (goText.textContent = strings.submit);
+    }
   });
 
   // Clear the error as soon as the visitor starts fixing it
   input?.addEventListener('input', () => {
-    if (error?.textContent) {
-      error.textContent = '';
-      input.removeAttribute('aria-invalid');
-    }
+    if (!busy) clearError();
   });
 </script>
 
@@ -97,6 +160,7 @@ const checkHref = href('check', locale);
 
   /* One pill containing the input and its button */
   .hero-check__field {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--space-2);
@@ -166,6 +230,61 @@ const checkHref = href('check', locale);
 
   .hero-check__go:hover .hero-check__go-icon {
     transform: translateX(3px);
+  }
+
+  .hero-check__go[aria-disabled='true'] {
+    cursor: progress;
+    background: color-mix(in srgb, var(--accent) 75%, var(--bg));
+  }
+
+  /* While Google measures (20-40s), a hairline runs under the field: the
+     only sign of life during the wait besides the button label. */
+  .hero-check__progress {
+    position: absolute;
+    left: var(--space-5);
+    right: var(--space-5);
+    bottom: -7px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    background-size: 40% 100%;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .hero-check[data-busy] .hero-check__progress {
+    opacity: 1;
+    animation: hero-check-sweep 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  @keyframes hero-check-sweep {
+    from { background-position: -40% 0; }
+    to { background-position: 140% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-check[data-busy] .hero-check__progress {
+      animation: none;
+      background: color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+  }
+
+  .hero-check__status {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+    color: var(--accent-text);
+  }
+
+  .hero-check__status:empty {
+    margin: 0;
+  }
+
+  .hero-check__error a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.2em;
   }
 
   .hero-check__note {

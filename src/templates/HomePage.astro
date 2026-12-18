@@ -2,6 +2,7 @@
 import Base from '@/layouts/Base.astro';
 import Transformer from '@/components/Transformer.astro';
 import HeroCheck from '@/components/HeroCheck.astro';
+import CheckResults from '@/components/CheckResults.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import CaseCard from '@/components/CaseCard.astro';
 import BuildCard from '@/components/BuildCard.astro';
@@ -63,6 +64,18 @@ const serviceCards = [
       </div>
 
       <Transformer locale={locale} />
+    </div>
+  </section>
+
+  <!-- Website check results: filled by the hero form, hidden until a check
+       has run on this page -->
+  <section class="band band--curve check-band" data-tone="light" hidden>
+    <div class="wrap">
+      <CheckResults locale={locale} id="hero-results">
+        <p class="check-band__more">
+          <a class="arrow-link" href={`${href('check', locale)}#explain`}>{c.check.explainTitle} <span>→</span></a>
+        </p>
+      </CheckResults>
     </div>
   </section>
 
@@ -362,5 +375,13 @@ const serviceCards = [
     .steps {
       grid-template-columns: 1fr;
     }
+  }
+
+  .check-band[hidden] {
+    display: none;
+  }
+
+  .check-band__more {
+    margin: var(--space-3) 0 0;
   }
 </style>

@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import CheckResults from '@/components/CheckResults.astro';
 import { href, studio, type Locale } from '@/lib/i18n';
 import { t } from '@/data';
 
@@ -66,30 +67,7 @@ const k = c.check;
 
   <section class="band band--curve" data-tone="light">
     <div class="wrap">
-      <div class="results" id="check-results" hidden>
-        <p class="results__for">
-          {k.resultFor} <span id="result-url"></span>
-        </p>
-
-        <h2 class="results__head">{k.scoresLabel}</h2>
-        <div class="scores" id="result-scores"></div>
-
-        <h2 class="results__head">{k.vitalsLabel}</h2>
-        <dl class="vitals" id="result-vitals"></dl>
-
-        <h2 class="results__head">{k.opportunitiesLabel}</h2>
-        <ul class="opps" id="result-opps"></ul>
-
-        <p class="results__disclaimer">{k.disclaimer}</p>
-
-        <aside class="after">
-          <h2 class="after__title">{k.afterTitle}</h2>
-          <p class="after__body">{k.afterBody}</p>
-          <a class="button button--primary" href={`mailto:${studio.email}`}>
-            {k.afterButton} <span>→</span>
-          </a>
-        </aside>
-      </div>
+      <CheckResults locale={locale} id="check-results" />
 
       <!-- Shown before the first run so the section is never empty -->
       <div class="placeholder" id="check-placeholder">
@@ -107,7 +85,7 @@ const k = c.check;
       </div>
 
       <!-- Always visible: what the numbers mean, in plain language -->
-      <section class="explain" data-reveal>
+      <section class="explain" id="explain" data-reveal>
         <h2 class="explain__title">{k.explainTitle}</h2>
         <dl class="explain__list">
           {
@@ -132,7 +110,8 @@ const k = c.check;
 </script>
 
 <script>
-  import { runCheck, band, CheckError, escapeHtml } from '@/scripts/websiteCheck';
+  import { runCheck, CheckError } from '@/scripts/websiteCheck';
+  import { fillResults, errorMailto } from '@/scripts/checkResults';
 
   const strings = (window as any).__CHECK_STRINGS__;
   const form = document.getElementById('check-form') as HTMLFormElement | null;
@@ -148,26 +127,6 @@ const k = c.check;
 
   const apiKey = import.meta.env.PUBLIC_PSI_KEY as string | undefined;
 
-  const CATS = ['performance', 'accessibility', 'bestPractices', 'seo'] as const;
-
-  function ring(score: number | null, label: string) {
-    const b = band(score);
-    const circumference = 2 * Math.PI * 26;
-    // An unmeasured score draws an empty ring and a dash, not a red zero.
-    const offset = circumference * (1 - (score ?? 0) / 100);
-    return `
-      <div class="score score--${b}">
-        <svg viewBox="0 0 60 60" aria-hidden="true">
-          <circle class="score__track" cx="30" cy="30" r="26"></circle>
-          <circle class="score__value" cx="30" cy="30" r="26"
-            stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"></circle>
-        </svg>
-        <span class="score__num">${score ?? '–'}</span>
-        <span class="score__label">${label}</span>
-        <span class="score__band">${strings.scale[b]}</span>
-      </div>`;
-  }
-
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!input || !status) return;
@@ -182,39 +141,7 @@ const k = c.check;
     try {
       const r = await runCheck(input.value, strings.locale, apiKey);
 
-      (document.getElementById('result-url') as HTMLElement).textContent = r.finalUrl;
-
-      document.getElementById('result-scores')!.innerHTML = CATS.map((key) =>
-        ring(r.scores[key], strings.categories[key])
-      ).join('');
-
-      document.getElementById('result-vitals')!.innerHTML = r.vitals
-        .map(
-          (v) => `
-          <div class="vital vital--${band(v.score === null ? null : Math.round(v.score * 100))}">
-            <dt class="vital__label">${strings.vitals[v.id]}</dt>
-            <dd class="vital__value">${escapeHtml(v.display)}</dd>
-          </div>`
-        )
-        .join('');
-
-      const opps = document.getElementById('result-opps')!;
-      opps.innerHTML = r.opportunities.length
-        ? r.opportunities
-            .map(
-              (o) => `
-              <li class="opp">
-                <span class="opp__title">${escapeHtml(o.title)}</span>
-                <span class="opp__saving">${(o.savingsMs / 1000).toLocaleString(strings.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s ${strings.savingsLabel}</span>
-              </li>`
-            )
-            .join('')
-        : // "No major issues" under a red ring would contradict the measurement.
-          `<li class="opp opp--none">${
-            (r.scores.performance ?? 0) >= 90 ? strings.opportunitiesNone : strings.opportunitiesNoStandout
-          }</li>`;
-
-      results!.hidden = false;
+      fillResults(results!, r, strings);
       placeholder!.hidden = true;
       // Tell screen readers the wait is over — the results appear silently.
       status.textContent = strings.doneNote;
@@ -230,12 +157,7 @@ const k = c.check;
       // The recovery has to be a real action: hand the address we already have
       // to a prefilled email so a failed check still converts.
       const typed = input!.value.trim();
-      errorCta!.setAttribute(
-        'href',
-        `mailto:${strings.email}?subject=${encodeURIComponent(strings.errorSubject)}${
-          typed ? `&body=${encodeURIComponent(typed)}` : ''
-        }`
-      );
+      errorCta!.setAttribute('href', errorMailto(typed, strings));
       errorBox!.hidden = false;
     } finally {
       submitBtn && (submitBtn.disabled = false);
@@ -243,8 +165,8 @@ const k = c.check;
     }
   });
 
-  // Handoff from the homepage hero: ?url=… only prefills, so a visitor who
-  // typed on the landing page never types twice. It must never run on its
+  // Handoff from the homepage hero when JavaScript is off (with it, the hero
+  // runs the check in place): ?url=… only prefills, so nobody types twice. It must never run on its
   // own — a shared link would otherwise send the address and the visitor's IP
   // to Google without consent. Pressing start (next to the privacy note) is
   // the consent the privacy policy describes.
@@ -401,197 +323,6 @@ const k = c.check;
     color: var(--fg);
   }
 
-  /* ---- results ---- */
-  /* Auto-scroll lands here; clear the sticky header (~77px) plus breathing room. */
-  .results {
-    scroll-margin-top: calc(77px + var(--space-4));
-  }
-
-  .results__for {
-    font-size: var(--text-sm);
-    color: var(--fg-mute);
-    overflow-wrap: anywhere;
-  }
-
-  .results__for span {
-    font-weight: 700;
-    color: var(--fg);
-  }
-
-  .results__head {
-    font-size: var(--text-lg);
-    margin: var(--space-6) 0 var(--space-4);
-  }
-
-  .results__head:first-of-type {
-    margin-top: var(--space-4);
-  }
-
-  .scores {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-3);
-  }
-
-  :global(.score) {
-    display: grid;
-    justify-items: center;
-    text-align: center;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: var(--space-4) var(--space-2);
-    position: relative;
-  }
-
-  :global(.score svg) {
-    width: 76px;
-    height: 76px;
-    transform: rotate(-90deg);
-    grid-area: 1 / 1;
-  }
-
-  :global(.score__track) {
-    fill: none;
-    stroke: var(--line);
-    stroke-width: 5;
-  }
-
-  :global(.score__value) {
-    fill: none;
-    stroke-width: 5;
-    stroke-linecap: round;
-    transition: stroke-dashoffset 900ms var(--ease);
-  }
-
-  :global(.score--good .score__value) { stroke: var(--status-good); }
-  :global(.score--ok .score__value) { stroke: var(--status-warn); }
-  :global(.score--poor .score__value) { stroke: var(--status-bad); }
-
-  :global(.score__num) {
-    grid-area: 1 / 1;
-    align-self: center;
-    font-family: var(--font-display);
-    font-weight: 780;
-    font-size: 1.5rem;
-    letter-spacing: -0.03em;
-  }
-
-  :global(.score--good .score__num) { color: var(--status-good); }
-  :global(.score--ok .score__num) { color: var(--status-warn); }
-  :global(.score--poor .score__num) { color: var(--status-bad); }
-  :global(.score--na .score__num) { color: var(--fg-mute); }
-
-  :global(.score__label) {
-    margin-top: var(--space-3);
-    font-size: var(--text-sm);
-    font-weight: 650;
-  }
-
-  :global(.score__band) {
-    font-size: var(--text-xs);
-    color: var(--fg-mute);
-    margin-top: 2px;
-  }
-
-  .vitals {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-3);
-    margin: 0;
-  }
-
-  :global(.vital) {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--line);
-    border-radius: var(--radius);
-    padding: var(--space-3) var(--space-4);
-  }
-
-  :global(.vital--good) { border-left-color: var(--status-good); }
-  :global(.vital--ok) { border-left-color: var(--status-warn); }
-  :global(.vital--poor) { border-left-color: var(--status-bad); }
-
-  :global(.vital__label) {
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--fg-mute);
-  }
-
-  :global(.vital__value) {
-    margin: var(--space-1) 0 0;
-    font-family: var(--font-display);
-    font-weight: 780;
-    letter-spacing: -0.02em;
-    font-size: 1.25rem;
-  }
-
-  .opps {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    max-width: 46rem;
-  }
-
-  :global(.opp) {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-4);
-    padding: var(--space-3) 0;
-    border-top: 1px solid var(--line);
-  }
-
-  :global(.opp:last-child) {
-    border-bottom: 1px solid var(--line);
-  }
-
-  :global(.opp__title) {
-    font-weight: 600;
-  }
-
-  :global(.opp__saving) {
-    flex: none;
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--accent-text);
-    white-space: nowrap;
-  }
-
-  :global(.opp--none) {
-    color: var(--fg-mute);
-    justify-content: flex-start;
-  }
-
-  .results__disclaimer {
-    margin-top: var(--space-4);
-    font-size: var(--text-xs);
-    color: var(--fg-mute);
-    max-width: 44rem;
-  }
-
-  .after {
-    margin-top: var(--space-6);
-    background: var(--contrast);
-    color: var(--on-contrast);
-    border-radius: var(--radius-lg);
-    padding: var(--space-5);
-  }
-
-  .after__title {
-    font-size: var(--text-lg);
-    margin: 0 0 var(--space-3);
-    color: var(--on-contrast);
-  }
-
-  .after__body {
-    color: var(--on-contrast-mute);
-    margin-bottom: var(--space-4);
-  }
-
   /* ---- explainer ---- */
   .explain {
     margin-top: var(--space-7);
@@ -662,11 +393,6 @@ const k = c.check;
   }
 
   @media (max-width: 860px) {
-    .scores,
-    .vitals {
-      grid-template-columns: 1fr 1fr;
-    }
-
     .steps,
     .explain__list {
       grid-template-columns: 1fr;

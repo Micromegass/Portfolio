@@ -121,7 +121,7 @@ export const es: SiteContent = {
     ctaSecondary: 'Ver proyectos',
     checkNote: 'Gratis, sin registro. Las mediciones de Google en unos 30 segundos.',
     checkPrivacyNote:
-      'No se envía nada hasta que inicie el análisis en la página siguiente. Entonces la dirección y su dirección IP se envían a Google PageSpeed Insights.',
+      'No se envía nada hasta que pulse el botón. Entonces la dirección y su dirección IP se envían a Google PageSpeed Insights.',
     facts: [
       { value: '3–5 semanas', label: 'del inicio al lanzamiento' },
       { value: '100/100', label: 'puntuación Lighthouse habitual' },
@@ -1087,7 +1087,7 @@ export const es: SiteContent = {
       title: 'Política de privacidad',
       intro:
         'Este sitio está construido para recoger la menor cantidad de datos posible. No usa cookies, no ejecuta analítica ni rastreo, y no carga fuentes ni scripts desde servidores de terceros. Hay dos excepciones, ambas descritas en detalle más abajo: la herramienta de análisis web y el asistente de chat. Ninguna transmite nada hasta que usted la inicia activamente.',
-      updated: 'Última actualización: octubre de 2026',
+      updated: 'Última actualización: diciembre de 2026',
       sections: [
         {
           heading: '1. Responsable del tratamiento',
@@ -1109,7 +1109,7 @@ export const es: SiteContent = {
         {
           heading: '3. Herramienta de análisis web (Google PageSpeed Insights)',
           body: [
-            'En nuestra página de análisis web puede introducir la dirección de un sitio y hacer que se analice. El análisis no lo realizamos nosotros: al pulsar el botón, su navegador envía la dirección introducida directamente a la API de Google PageSpeed Insights, operada por Google Ireland Limited, Gordon House, Barrow Street, Dublín 4, Irlanda.',
+            'En nuestra página de inicio y en nuestra página de análisis web puede introducir la dirección de un sitio y hacer que se analice. El análisis no lo realizamos nosotros: al pulsar el botón, su navegador envía la dirección introducida directamente a la API de Google PageSpeed Insights, operada por Google Ireland Limited, Gordon House, Barrow Street, Dublín 4, Irlanda.',
             'En ese proceso, su dirección IP y los datos técnicos de la solicitud de su navegador se transmiten a Google y pueden transferirse a servidores en Estados Unidos. Google trata estos datos conforme a su propia política de privacidad: https://policies.google.com/privacy',
             'Finalidad y base jurídica: el análisis se realiza únicamente a petición expresa suya, por lo que la base jurídica es su consentimiento conforme al art. 6 apdo. 1 lit. a RGPD, otorgado al iniciar activamente el análisis. Puede retirar su consentimiento en cualquier momento con efectos para el futuro simplemente no utilizando la herramienta. Sin iniciar un análisis, no se envía ningún dato a Google.',
             'Transferencia internacional: Google LLC está certificada bajo el Marco de Privacidad de Datos UE-EE. UU., para el que la Comisión Europea reconoció un nivel adecuado de protección mediante decisión de adecuación de 10 de julio de 2023. Google se apoya además en las cláusulas contractuales tipo de la Comisión Europea.',

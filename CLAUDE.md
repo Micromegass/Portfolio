@@ -26,7 +26,7 @@ Trilingual (EN/DE/ES) static marketing site for **RENOVO**, a one-person AI-firs
 
 ## Free website check (lead magnet)
 
-`/website-check/` runs Google PageSpeed Insights **from the visitor's browser** (`scripts/websiteCheck.ts`) — the site is static, and CORS makes fetching a stranger's site impossible otherwise. It is the homepage's primary CTA.
+`/website-check/` runs Google PageSpeed Insights **from the visitor's browser** (`scripts/websiteCheck.ts`) — the site is static, and CORS makes fetching a stranger's site impossible otherwise. It is the homepage's primary CTA, and **since 2026-12-18 it runs right in the hero** (Axel's request): pressing the hero button, next to the privacy note, is the consent; results appear in a band under the hero (`CheckResults.astro` + `scripts/checkResults.ts`, shared with `/website-check/`). Without JavaScript the hero form falls back to the check page, prefilled, where nothing runs until the visitor starts it. Privacy policy section 3 names both places. `PUBLIC_PSI_KEY` is set as an Actions variable since 2026-12-18 and verified live.
 
 - Without an API key Google applies a low anonymous quota that is often already exhausted (a 429 is shown as a friendly "try later" message). Set `PUBLIC_PSI_KEY` (see `.env.example`) to make it reliable; such a key is public by design and must be restricted by HTTP referrer.
 - The results markup is injected with `innerHTML`, so it never receives Astro's scoping attribute — **its CSS must stay inside `:global(...)`**, or the score rings render as black discs.
