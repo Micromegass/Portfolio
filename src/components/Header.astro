@@ -34,9 +34,9 @@ const langLinks = alternates(page).map(({ locale: l, path }) => ({
       {
         c.nav.items.map((item) => (
           <a
-            class:list={['nav__link', { 'nav__link--active': item.page === page }]}
-            href={href(item.page, locale)}
-            aria-current={item.page === page ? 'page' : undefined}
+            class:list={['nav__link', { 'nav__link--active': !item.hash && item.page === page }]}
+            href={item.hash ? `${href(item.page, locale)}#${item.hash}` : href(item.page, locale)}
+            aria-current={!item.hash && item.page === page ? 'page' : undefined}
           >
             {item.label}
           </a>
@@ -102,6 +102,18 @@ const langLinks = alternates(page).map(({ locale: l, path }) => ({
       (open ? burger.dataset.closeLabel : burger.dataset.openLabel) ?? ''
     );
   });
+
+  // A same-page link (home#references) does not navigate, so close the menu
+  // ourselves or it stays open over the section it just scrolled to.
+  document.querySelectorAll<HTMLAnchorElement>('#site-nav a[href*="#"]').forEach((link) =>
+    link.addEventListener('click', () => {
+      if (!header?.classList.contains('site-header--open')) return;
+      header.classList.remove('site-header--open');
+      burger?.setAttribute('aria-expanded', 'false');
+      burger?.setAttribute('aria-label', burger.dataset.openLabel ?? '');
+      document.getElementById('site-nav')?.removeAttribute('data-lenis-prevent');
+    })
+  );
 
   // Solidify the bar once the page scrolls away from the hero
   const onScroll = () => header?.classList.toggle('site-header--stuck', window.scrollY > 20);

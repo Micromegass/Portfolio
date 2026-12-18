@@ -1,8 +1,17 @@
 ---
 /**
- * Client references on the homepage. Every quote here was approved in writing
- * by the client (`approvedOn`); without that it would be a fake review under
- * the UWG / EU Omnibus Directive. No items means no section.
+ * Client references on the homepage: one slow band of compact cards.
+ *
+ * Every quote was approved in writing by the client (`approvedOn`); without
+ * that it would be a fake review under the UWG / EU Omnibus Directive. The
+ * wording is shown in full, exactly as approved.
+ *
+ * Motion: with JS and no reduced-motion preference the band drifts sideways
+ * (two copies of the list, the second inert and hidden from assistive tech,
+ * translated by -50% for a seamless loop). Hover, keyboard focus and the
+ * Pause button stop it; the button exists because moving content needs a
+ * visible pause control (WCAG 2.2.2). Otherwise it is a still row that
+ * scrolls sideways.
  */
 import type { Locale } from '@/lib/i18n';
 import { t } from '@/data';
@@ -28,32 +37,39 @@ const marks: Record<Locale, [string, string]> = {
   es: ['«', '»'],
 };
 const [open, close] = marks[locale];
+const copies = [false, true]; // the second copy only exists to close the loop
 ---
 
 {
   r.items.length > 0 && (
     <section class="band references" data-tone="light" id="references">
-      <div class="wrap">
-        <div class="references__head" data-reveal>
+      <div class="wrap references__head" data-reveal>
+        <div>
           <h2>{r.title}</h2>
           <p class="lead">{r.intro}</p>
         </div>
+        <button
+          class="references__toggle"
+          type="button"
+          aria-pressed="false"
+          aria-controls="references-band"
+          data-pause={r.pause}
+          data-play={r.play}
+          hidden
+        >
+          {r.pause}
+        </button>
+      </div>
 
-        <ul class="refs" data-reveal-group>
-          {r.items.map((ref, i) => (
-            <li class:list={['ref', { 'ref--featured': i === 0 }]}>
-              <figure>
-                <blockquote class="ref__quote">
-                  <p>
-                    <span class="ref__mark ref__mark--open" aria-hidden="true">{open}</span>
-                    {ref.quote}
-                    <span class="ref__mark" aria-hidden="true">{close}</span>
-                  </p>
-                </blockquote>
-                <figcaption class="ref__by">
-                  {/* The business name sits right beside it, so the logo is decorative. */}
-                  <span class="ref__logo">
+      <div class="band-viewport" id="references-band" tabindex="0" role="region" aria-label={r.title} data-reveal>
+        <div class="band-track">
+          {copies.map((clone) => (
+            <ul class="band-list" aria-hidden={clone ? 'true' : undefined} inert={clone}>
+              {r.items.map((ref) => (
+                <li class="card ref">
+                  <figure>
                     <img
+                      class:list={['ref__logo', { 'ref__logo--emblem': ref.logo.width < ref.logo.height * 1.3 }]}
                       src={`${base}/images/references/${ref.key}.webp`}
                       alt=""
                       width={ref.logo.width}
@@ -61,51 +77,158 @@ const [open, close] = marks[locale];
                       loading="lazy"
                       decoding="async"
                     />
-                  </span>
-                  <span class="ref__who">
-                    {ref.name && (
-                      <span class="ref__name">
-                        {ref.name}
-                        {ref.role && <span class="ref__role">, {ref.role}</span>}
-                      </span>
-                    )}
-                    {ref.url ? (
-                      <a class="ref__client" href={ref.url} target="_blank" rel="noopener">
-                        {ref.client}
-                        <span class="sr-only"> ({c.work.newTab})</span>
-                        <span aria-hidden="true"> ↗</span>
-                      </a>
-                    ) : (
-                      <span class="ref__client">{ref.client}</span>
-                    )}
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
+                    <blockquote class="ref__quote">
+                      <p>
+                        {open}
+                        {ref.quote}
+                        {close}
+                      </p>
+                    </blockquote>
+                    <figcaption class="ref__by">
+                      {ref.name && (
+                        <span class="ref__name">
+                          {ref.name}
+                          {ref.role && `, ${ref.role}`}
+                        </span>
+                      )}
+                      {ref.url ? (
+                        <a class="ref__client" href={ref.url} target="_blank" rel="noopener">
+                          {ref.client}
+                          <span class="sr-only"> ({c.work.newTab})</span>
+                          <span aria-hidden="true"> ↗</span>
+                        </a>
+                      ) : (
+                        <span class="ref__client">{ref.client}</span>
+                      )}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   )
 }
 
+<script>
+  const viewport = document.getElementById('references-band');
+  const toggle = document.querySelector<HTMLButtonElement>('.references__toggle');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (viewport && toggle) {
+    const sync = () => {
+      const moving = !still.matches;
+      viewport.toggleAttribute('data-moving', moving);
+      toggle.hidden = !moving;
+    };
+    sync();
+    still.addEventListener('change', sync);
+
+    toggle.addEventListener('click', () => {
+      const paused = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.textContent = (paused ? toggle.dataset.play : toggle.dataset.pause) ?? '';
+      viewport.toggleAttribute('data-paused', paused);
+    });
+  }
+</script>
+
 <style>
+  .references {
+    scroll-margin-top: 4.5rem; /* clear the sticky header when reached from the nav */
+    --ref-gap: var(--space-4);
+    --ref-width: clamp(17rem, 78vw, 23rem);
+    /* Where the page's text column starts, so the still row lines up with it. */
+    --ref-inset: calc(max(0px, (100vw - var(--wrap-max)) / 2) + var(--wrap-pad));
+  }
+
   .references__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+
+  .references__head > div {
     max-width: 44rem;
-    margin-bottom: var(--space-6);
   }
 
   .references__head h2 {
     margin: 0 0 var(--space-3);
   }
 
-  .refs {
-    list-style: none;
+  .references__head .lead {
     margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-5) var(--space-6);
+  }
+
+  .references__toggle {
+    flex: none;
+    min-height: 2.25rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg-mute);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+
+  .references__toggle:hover {
+    color: var(--fg);
+    border-color: var(--fg-mute);
+  }
+
+  .references__toggle[hidden] {
+    display: none;
+  }
+
+  /* Still by default: a row that scrolls sideways, starting at the text column. */
+  .band-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--ref-inset);
+    padding-block: 4px; /* room for the card outline */
+    scrollbar-width: thin;
+  }
+
+  .band-viewport:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .band-track {
+    display: flex;
+    width: max-content;
+  }
+
+  .band-list {
+    display: flex;
+    gap: var(--ref-gap);
+    margin: 0;
+    padding: 0 var(--ref-gap) 0 0;
+    list-style: none;
+  }
+
+  .band-list:first-child {
+    padding-left: var(--ref-inset);
+  }
+
+  .band-list[aria-hidden='true'] {
+    display: none;
+  }
+
+  .ref {
+    width: var(--ref-width);
+    scroll-snap-align: start;
+    padding: var(--space-4);
   }
 
   .ref figure {
@@ -113,103 +236,58 @@ const [open, close] = marks[locale];
     height: 100%;
     display: flex;
     flex-direction: column;
-    border-top: 1px solid var(--line);
-    padding-top: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .ref__logo {
+    display: block;
+    height: 2.25rem;
+    width: auto;
+    max-width: 9rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  /* A round emblem carries its name in tiny lettering; give it more height
+     so it weighs about as much as the wide wordmarks. */
+  .ref__logo--emblem {
+    height: 3.25rem;
+    margin-block: -0.5rem;
   }
 
   .ref__quote {
-    margin: 0 0 var(--space-4);
+    margin: 0;
     flex: 1;
   }
 
   .ref__quote p {
     margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-md);
-    font-weight: 560;
-    letter-spacing: -0.012em;
-    line-height: 1.45;
-    max-width: 38rem;
-  }
-
-  .ref__mark {
-    color: var(--accent-text);
-    font-weight: 700;
-  }
-
-  /* The lead quote: larger, with the opening mark hung in the margin so the
-     text block keeps a clean left edge. */
-  .ref--featured figure {
-    border-top-color: var(--accent);
-    padding-top: var(--space-5);
-  }
-
-  .ref--featured .ref__quote p {
-    font-size: clamp(1.35rem, 1.05rem + 1.1vw, 1.85rem);
-    font-weight: 620;
-    letter-spacing: -0.024em;
-    line-height: 1.28;
-    max-width: 64rem;
+    font-size: 0.97rem;
+    line-height: 1.6;
+    color: var(--fg);
   }
 
   .ref__by {
     display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    font-size: var(--text-sm);
-  }
-
-  /* Logos come in every shape (a round emblem, a wide wordmark): a fixed
-     height with a capped width keeps their visual weight roughly even. */
-  .ref__logo {
-    flex: none;
-    display: flex;
-    align-items: center;
-    height: 2.75rem;
-    max-width: 9.5rem;
-  }
-
-  .ref__logo img {
-    display: block;
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: left center;
-  }
-
-  .ref--featured .ref__logo {
-    height: 3.5rem;
-    max-width: 12rem;
-  }
-
-  .ref__who {
-    display: flex;
     flex-direction: column;
-    gap: 0.15rem;
-    min-width: 0;
-  }
-
-  .ref__name {
-    font-weight: 680;
-    color: var(--fg);
-  }
-
-  .ref__role {
-    font-weight: 450;
+    gap: 0.1rem;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+    font-size: var(--text-sm);
     color: var(--fg-mute);
   }
 
-  .ref__client {
+  .ref__name {
     color: var(--fg);
     font-weight: 600;
   }
 
   a.ref__client {
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
-    text-underline-offset: 0.2em;
     align-self: flex-start;
+    color: var(--fg-mute);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    text-underline-offset: 0.2em;
     transition: color 0.2s var(--ease);
   }
 
@@ -217,26 +295,48 @@ const [open, close] = marks[locale];
     color: var(--accent-text);
   }
 
-  @media (min-width: 760px) {
-    .refs {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .ref--featured {
-      grid-column: 1 / -1;
-    }
-
-    /* Hang the opening mark outside the text column, so the quote's first
-       letter lines up with the heading above it. */
-    .ref--featured .ref__mark--open {
-      margin-left: -0.45em;
+  /* Moving: switched on by the script only when motion is allowed. */
+  @keyframes refs-drift {
+    to {
+      transform: translateX(-50%);
     }
   }
 
-  /* An odd trailing quote spans the row instead of leaving a hole. */
-  @media (min-width: 760px) {
-    .ref:not(.ref--featured):last-child:nth-child(even) {
-      grid-column: 1 / -1;
+  .band-viewport[data-moving] {
+    overflow: hidden;
+    scroll-snap-type: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .band-viewport[data-moving] .band-list[aria-hidden='true'] {
+    display: flex;
+  }
+
+  .band-viewport[data-moving] .band-list:first-child {
+    padding-left: 0;
+  }
+
+  .band-viewport[data-moving] .band-track {
+    animation: refs-drift 95s linear infinite;
+  }
+
+  .band-viewport[data-moving]:hover .band-track,
+  .band-viewport[data-moving]:focus-within .band-track,
+  .band-viewport[data-paused] .band-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .band-viewport[data-moving] .band-track {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .references__head {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 </style>

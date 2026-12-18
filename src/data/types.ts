@@ -22,7 +22,8 @@ export interface SiteContent {
   meta: Record<PageKey, { title: string; description: string }>;
 
   nav: {
-    items: { page: PageKey; label: string }[];
+    /** `hash` links to a section of that page (e.g. home#references). */
+    items: { page: PageKey; label: string; hash?: string }[];
     cta: string;
     menuLabel: string;
     langsLabel: string;
@@ -100,7 +101,7 @@ export interface SiteContent {
      * here: an unapproved testimonial is a fake review (UWG, EU Omnibus
      * Directive). Record the approval date in `approvedOn`.
      */
-    references: { title: string; intro: string; items: Reference[] };
+    references: { title: string; intro: string; pause: string; play: string; items: Reference[] };
   };
 
   /** Websites with their own content management system: a homepage card and

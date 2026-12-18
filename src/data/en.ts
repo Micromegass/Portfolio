@@ -83,6 +83,7 @@ export const en: SiteContent = {
       { page: 'ai', label: 'AI assistant' },
       { page: 'apps', label: 'Web apps' },
       { page: 'work', label: 'Work' },
+      { page: 'home', hash: 'references', label: 'References' },
       { page: 'pricing', label: 'Pricing' },
       { page: 'about', label: 'Studio' },
       { page: 'check', label: 'Free check' },
@@ -180,6 +181,8 @@ export const en: SiteContent = {
     references: {
       title: 'What our clients say.',
       intro: 'In their own words, from the people whose websites we built.',
+      pause: 'Pause',
+      play: 'Play',
       items: [
         {
           key: 'kreisel',

@@ -83,6 +83,7 @@ export const es: SiteContent = {
       { page: 'ai', label: 'Asistente IA' },
       { page: 'apps', label: 'Aplicaciones' },
       { page: 'work', label: 'Proyectos' },
+      { page: 'home', hash: 'references', label: 'Referencias' },
       { page: 'pricing', label: 'Precios' },
       { page: 'about', label: 'Estudio' },
       { page: 'check', label: 'Análisis gratis' },
@@ -180,6 +181,8 @@ export const es: SiteContent = {
     references: {
       title: 'Lo que dicen nuestros clientes.',
       intro: 'En sus propias palabras, de las personas cuyos sitios web hemos creado.',
+      pause: 'Pausar',
+      play: 'Reanudar',
       items: [
         {
           key: 'kreisel',
