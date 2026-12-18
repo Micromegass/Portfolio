@@ -1,0 +1,19 @@
+function e(e){let t=e.trim();if(!t)return null;let n=/^https?:\/\//i.test(t)?t:`https://${t}`,r;try{r=new URL(n)}catch{return null}return/^[^\s.]+(\.[^\s.]+)+$/.test(r.hostname)?r.toString():null}var t=class extends Error{kind;constructor(e){super(e),this.kind=e}},n={lcp:`largest-contentful-paint`,cls:`cumulative-layout-shift`,tbt:`total-blocking-time`,si:`speed-index`};async function r(r,i,a){let o=e(r);if(!o)throw new t(`invalid`);let s=new URLSearchParams({url:o,strategy:`mobile`,locale:i});for(let e of[`performance`,`accessibility`,`best-practices`,`seo`])s.append(`category`,e);a&&s.set(`key`,a);let c=new AbortController,l=setTimeout(()=>c.abort(),9e4),u;try{u=await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${s}`,{signal:c.signal})}catch{throw new t(`failed`)}finally{clearTimeout(l)}if(!u.ok)throw u.status===429||u.status===403?new t(`quota`):u.status===400||u.status===500?new t(`unreachable`):new t(`failed`);let d=(await u.json())?.lighthouseResult;if(!d?.categories||d.runtimeError&&d.runtimeError.code!==`NO_ERROR`)throw new t(`unreachable`);let f=e=>typeof e==`number`?Math.round(e*100):null,p=Object.keys(n).map(e=>{let t=d.audits?.[n[e]];if(!t?.displayValue)return null;let r=typeof t.score==`number`?t.score:null;return{id:e,display:String(t.displayValue),score:r}}).filter(Boolean),m=Object.values(d.audits??{}).map(e=>({title:String(e?.title??``),savingsMs:Number(e?.details?.overallSavingsMs??0)})).filter(e=>e.savingsMs>=150).sort((e,t)=>t.savingsMs-e.savingsMs).slice(0,5);return{finalUrl:String(d.finalUrl??d.requestedUrl??o),scores:{performance:f(d.categories.performance?.score),accessibility:f(d.categories.accessibility?.score),bestPractices:f(d.categories[`best-practices`]?.score),seo:f(d.categories.seo?.score)},vitals:p,opportunities:m}}function i(e){return e===null?`na`:e>=90?`good`:e>=50?`ok`:`poor`}function a(e){return e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`).replace(/"/g,`&quot;`).replace(/'/g,`&#39;`)}var o=[`performance`,`accessibility`,`bestPractices`,`seo`];function s(e,t,n){let r=t=>e.querySelector(`[data-r="${t}"]`);r(`url`).textContent=t.finalUrl,r(`scores`).innerHTML=o.map(e=>function(e,t,n){let r=i(e),a=2*Math.PI*26;return`
+    <div class="score score--${r}">
+      <svg viewBox="0 0 60 60" aria-hidden="true">
+        <circle class="score__track" cx="30" cy="30" r="26"></circle>
+        <circle class="score__value" cx="30" cy="30" r="26"
+          stroke-dasharray="${a}" stroke-dashoffset="${a*(1-(e??0)/100)}"></circle>
+      </svg>
+      <span class="score__num">${e??`–`}</span>
+      <span class="score__label">${t}</span>
+      <span class="score__band">${n.scale[r]}</span>
+    </div>`}(t.scores[e],n.categories[e],n)).join(``),r(`vitals`).innerHTML=t.vitals.map(e=>`
+      <div class="vital vital--${i(e.score===null?null:Math.round(e.score*100))}">
+        <dt class="vital__label">${n.vitals[e.id]}</dt>
+        <dd class="vital__value">${a(e.display)}</dd>
+      </div>`).join(``),r(`opps`).innerHTML=t.opportunities.length?t.opportunities.map(e=>`
+          <li class="opp">
+            <span class="opp__title">${a(e.title)}</span>
+            <span class="opp__saving">${(e.savingsMs/1e3).toLocaleString(n.locale,{minimumFractionDigits:1,maximumFractionDigits:1})} s ${n.savingsLabel}</span>
+          </li>`).join(``):`<li class="opp opp--none">${(t.scores.performance??0)>=90?n.opportunitiesNone:n.opportunitiesNoStandout}</li>`,e.hidden=!1}function c(e,t){return`mailto:${t.email}?subject=${encodeURIComponent(t.errorSubject)}${e?`&body=${encodeURIComponent(e)}`:``}`}export{r as a,e as i,s as n,t as r,c as t};
