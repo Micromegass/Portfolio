@@ -25,7 +25,7 @@ const p = c.pricing;
     </div>
   </section>
 
-  <!-- Building your website: two published prices and one conversation -->
+  <!-- Websites and web apps: one fixed price, two starting prices -->
   <section class="band band--curve" data-tone="light">
     <div class="wrap">
       <h2 class="band__title" data-reveal>{p.buildsLabel}</h2>
@@ -36,7 +36,10 @@ const p = c.pricing;
               <h3 class="tier__name">{tier.name}</h3>
               {/* Price and "let's talk" occupy the same slot at the same size,
                   so the three cards read as one row of answers. */}
-              <p class="tier__price">{tier.price ?? p.talkLabel}</p>
+              <p class="tier__price">
+                {tier.from && <span class="tier__from">{tier.from} </span>}
+                {tier.price ?? p.talkLabel}
+              </p>
               {tier.priceNote && <p class="tier__price-note">{tier.priceNote}</p>}
               <p class="tier__desc">{tier.desc}</p>
 
@@ -56,12 +59,13 @@ const p = c.pricing;
                 class:list={['button', tier.featured ? 'button--primary' : 'button--ghost', 'tier__cta']}
                 href={href('contact', locale)}
               >
-                {tier.price ? c.nav.cta : p.talkCta} <span aria-hidden="true">→</span>
+                {tier.price && !tier.from ? c.nav.cta : p.talkCta} <span aria-hidden="true">→</span>
               </a>
             </article>
           ))
         }
       </div>
+      <p class="tiers-note" data-reveal>{p.tiersNote}</p>
     </div>
   </section>
 
@@ -250,6 +254,19 @@ const p = c.pricing;
     line-height: 1;
     margin: 0;
     text-wrap: balance;
+  }
+
+  .tier__from {
+    font-size: 0.5em;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--fg-mute);
+  }
+
+  .tiers-note {
+    margin: var(--space-4) 0 0;
+    max-width: 62ch;
+    color: var(--fg-mute);
   }
 
   .tier__price-note,

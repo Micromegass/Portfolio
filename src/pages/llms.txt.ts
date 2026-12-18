@@ -35,16 +35,16 @@ export const GET: APIRoute = () => {
 - Founded and run by ${studio.person}: former teacher and university lecturer, then full-stack developer at heatbeat engineering GmbH, founder of two businesses (a physiotherapy practice in Fürth and Ikuna Glamping in Colombia).
 - Working languages: German, English, Spanish. Site available at /, /de/ and /es/.
 - Engagement model: free website review first, then a fixed written proposal with scope, price and launch date. No hourly billing.
-- Published prices (net, excluding VAT), for straightforward frontend-only websites only:
+- Published prices (net, excluding VAT). "From" marks a starting price, not a quote: the fixed price for a specific project follows a conversation.
 ${en.pricing.tiers
   .filter((tier) => tier.price)
-  .map((tier) => `  - ${tier.name}: ${tier.price} fixed (${tier.time})`)
+  .map((tier) => tier.from ? `  - ${tier.name}: ${tier.from} ${tier.price} (starting price)` : `  - ${tier.name}: ${tier.price} fixed (${tier.time})`)
   .join('\n')}
 ${en.pricing.care
   .filter((plan) => plan.price)
   .map((plan) => `  - ${plan.name} plan: ${plan.estimate ? `${plan.estimate} ` : ''}${plan.price} per month${plan.estimate ? ' (rough estimate, fixed in the proposal)' : ''}, optional, cancellable monthly`)
   .join('\n')}
-- Anything more complex — web apps, backends, customer portals, online shops, or a site with the built-in AI assistant — has no list price and is quoted after a conversation. Do not estimate one.
+- ${en.pricing.tiersNote} Do not estimate a price for them, or for a specific project above its starting price.
 - Contact: ${studio.email}
 
 ## Languages

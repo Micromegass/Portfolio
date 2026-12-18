@@ -253,6 +253,10 @@ export interface SiteContent {
       name: string;
       /** `null` = no published price; the card shows `talkLabel` instead. */
       price: string | null;
+      /** Set ("from" / "ab" / "desde") when `price` is a starting price, not
+       *  a fixed one. Such a tier leads to a conversation, not the review CTA,
+       *  and its figure is never presented as a quote. */
+      from?: string;
       priceNote: string;
       desc: string;
       timeLabel: string;
@@ -262,7 +266,9 @@ export interface SiteContent {
       /** Marks the card visitors should look at first. */
       featured?: boolean;
     }[];
-    /** CTA on a tier without a published price. */
+    /** Offers with no published price at all (shops, the AI assistant). */
+    tiersNote: string;
+    /** CTA on a tier without a fixed price. */
     talkLabel: string;
     talkCta: string;
     careEyebrow: string;

@@ -99,13 +99,17 @@ function knowledgeFor(c, locale) {
   for (const tier of c.pricing.tiers) {
     L.push('');
     L.push(
-      tier.price
-        ? `### ${tier.name}: ${tier.price} (${tier.priceNote}) — ${tier.time}`
-        : `### ${tier.name}: no published price — quoted after a conversation. Never estimate one.`
+      !tier.price
+        ? `### ${tier.name}: no published price — quoted after a conversation. Never estimate one.`
+        : tier.from
+          ? `### ${tier.name}: ${tier.from} ${tier.price} (${tier.priceNote}) — a starting price, not a quote. The fixed price for a specific project follows a conversation; never estimate it.`
+          : `### ${tier.name}: ${tier.price} (${tier.priceNote}) — ${tier.time}`
     );
     L.push(tier.desc);
     L.push(`${tier.includesLabel}: ${tier.includes.join('; ')}`);
   }
+  L.push('');
+  L.push(`${c.pricing.tiersNote} Never estimate one.`);
   for (const plan of c.pricing.care) {
     L.push('');
     L.push(
