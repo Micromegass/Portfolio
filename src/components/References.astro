@@ -1,0 +1,242 @@
+---
+/**
+ * Client references on the homepage. Every quote here was approved in writing
+ * by the client (`approvedOn`); without that it would be a fake review under
+ * the UWG / EU Omnibus Directive. No items means no section.
+ */
+import type { Locale } from '@/lib/i18n';
+import { t } from '@/data';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = t(locale);
+const r = c.home.references;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+for (const item of r.items) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(item.approvedOn)) {
+    throw new Error(`Reference "${item.key}" (${locale}) has no written-approval date.`);
+  }
+}
+
+const marks: Record<Locale, [string, string]> = {
+  en: ['“', '”'],
+  de: ['„', '“'],
+  es: ['«', '»'],
+};
+const [open, close] = marks[locale];
+---
+
+{
+  r.items.length > 0 && (
+    <section class="band references" data-tone="light" id="references">
+      <div class="wrap">
+        <div class="references__head" data-reveal>
+          <h2>{r.title}</h2>
+          <p class="lead">{r.intro}</p>
+        </div>
+
+        <ul class="refs" data-reveal-group>
+          {r.items.map((ref, i) => (
+            <li class:list={['ref', { 'ref--featured': i === 0 }]}>
+              <figure>
+                <blockquote class="ref__quote">
+                  <p>
+                    <span class="ref__mark ref__mark--open" aria-hidden="true">{open}</span>
+                    {ref.quote}
+                    <span class="ref__mark" aria-hidden="true">{close}</span>
+                  </p>
+                </blockquote>
+                <figcaption class="ref__by">
+                  {/* The business name sits right beside it, so the logo is decorative. */}
+                  <span class="ref__logo">
+                    <img
+                      src={`${base}/images/references/${ref.key}.webp`}
+                      alt=""
+                      width={ref.logo.width}
+                      height={ref.logo.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span class="ref__who">
+                    {ref.name && (
+                      <span class="ref__name">
+                        {ref.name}
+                        {ref.role && <span class="ref__role">, {ref.role}</span>}
+                      </span>
+                    )}
+                    {ref.url ? (
+                      <a class="ref__client" href={ref.url} target="_blank" rel="noopener">
+                        {ref.client}
+                        <span class="sr-only"> ({c.work.newTab})</span>
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                    ) : (
+                      <span class="ref__client">{ref.client}</span>
+                    )}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .references__head {
+    max-width: 44rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .references__head h2 {
+    margin: 0 0 var(--space-3);
+  }
+
+  .refs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5) var(--space-6);
+  }
+
+  .ref figure {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-4);
+  }
+
+  .ref__quote {
+    margin: 0 0 var(--space-4);
+    flex: 1;
+  }
+
+  .ref__quote p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 560;
+    letter-spacing: -0.012em;
+    line-height: 1.45;
+    max-width: 38rem;
+  }
+
+  .ref__mark {
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  /* The lead quote: larger, with the opening mark hung in the margin so the
+     text block keeps a clean left edge. */
+  .ref--featured figure {
+    border-top-color: var(--accent);
+    padding-top: var(--space-5);
+  }
+
+  .ref--featured .ref__quote p {
+    font-size: clamp(1.35rem, 1.05rem + 1.1vw, 1.85rem);
+    font-weight: 620;
+    letter-spacing: -0.024em;
+    line-height: 1.28;
+    max-width: 64rem;
+  }
+
+  .ref__by {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  /* Logos come in every shape (a round emblem, a wide wordmark): a fixed
+     height with a capped width keeps their visual weight roughly even. */
+  .ref__logo {
+    flex: none;
+    display: flex;
+    align-items: center;
+    height: 2.75rem;
+    max-width: 9.5rem;
+  }
+
+  .ref__logo img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .ref--featured .ref__logo {
+    height: 3.5rem;
+    max-width: 12rem;
+  }
+
+  .ref__who {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .ref__name {
+    font-weight: 680;
+    color: var(--fg);
+  }
+
+  .ref__role {
+    font-weight: 450;
+    color: var(--fg-mute);
+  }
+
+  .ref__client {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  a.ref__client {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 0.2em;
+    align-self: flex-start;
+    transition: color 0.2s var(--ease);
+  }
+
+  a.ref__client:hover {
+    color: var(--accent-text);
+  }
+
+  @media (min-width: 760px) {
+    .refs {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ref--featured {
+      grid-column: 1 / -1;
+    }
+
+    /* Hang the opening mark outside the text column, so the quote's first
+       letter lines up with the heading above it. */
+    .ref--featured .ref__mark--open {
+      margin-left: -0.45em;
+    }
+  }
+
+  /* An odd trailing quote spans the row instead of leaving a hole. */
+  @media (min-width: 760px) {
+    .ref:not(.ref--featured):last-child:nth-child(even) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

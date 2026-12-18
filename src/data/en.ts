@@ -177,9 +177,54 @@ export const en: SiteContent = {
         },
       ],
     },
-    testimonial: {
-      quote: '', // TODO-CONTENT: LinkedIn testimonial pending
-      attribution: '',
+    references: {
+      title: 'What our clients say.',
+      intro: 'In their own words, from the people whose websites we built.',
+      items: [
+        {
+          key: 'kreisel',
+          client: 'Therapiezentrum am Kreisel',
+          approvedOn: '2026-12-18',
+          logo: { width: 180, height: 192 },
+          url: 'https://www.therapie-am-kreisel.de',
+          quote:
+            'Our new website finally shows what we stand for: neurology, physiotherapy and occupational therapy, clear and modern. We were involved at every step, and it went faster than we thought possible.',
+        },
+        {
+          key: 'physio',
+          client: 'Physio & Ergo am Fürther Hauptbahnhof',
+          approvedOn: '2026-12-18',
+          logo: { width: 751, height: 192 },
+          url: 'https://www.physio-und-ergo-fuerth.de',
+          quote:
+            'Working together was easy and always personal. We saw the current version every week and could weigh in right away. The result looks high-end, and it is just as clear on a phone as on a computer.',
+        },
+        {
+          key: 'bauernfeind',
+          client: 'Betten Bauernfeind',
+          approvedOn: '2026-12-18',
+          logo: { width: 489, height: 192 },
+          quote:
+            'After more than 70 years in business, we wanted a website that matches the quality of our craft. That is exactly what we got, with a real eye for detail. And now we can change offers and opening hours ourselves.',
+        },
+        {
+          key: 'homemed',
+          client: 'HomeMed Heilpraktikerschule',
+          approvedOn: '2026-12-18',
+          logo: { width: 334, height: 192 },
+          quote:
+            'Website, member area, course management: a big project, and still the communication was always clear and on equal terms. Our ideas were taken seriously and put into practice quickly.',
+        },
+        {
+          key: 'ikuna',
+          client: 'Ikuna Glamping',
+          approvedOn: '2026-12-18',
+          logo: { width: 316, height: 192 },
+          url: 'https://ikunaglamping.com',
+          quote:
+            'They built our brand and our website together, and it shows: everything carries the calm of the mountains. We always felt part of the process, and the result went beyond what we imagined.',
+        },
+      ],
     },
   },
 
@@ -927,7 +972,7 @@ export const en: SiteContent = {
     placeholder: 'your-company.com',
     submit: 'Run the check',
     running: 'Analysing…',
-    runningNote: 'Google is loading your site on a simulated mobile device. This usually takes 20–40 seconds.',
+    runningNote: 'Loading your site on a simulated mobile device. This usually takes 20–40 seconds.',
     doneNote: 'The check is complete. Your results are below.',
     privacyNote:
       'Only when you start the check are the address you enter and your IP address sent to the Google PageSpeed Insights API. We do not store either.',

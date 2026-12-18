@@ -95,7 +95,12 @@ export interface SiteContent {
       title: string;
       steps: { title: string; body: string }[];
     };
-    testimonial: { quote: string; attribution: string };
+    /**
+     * Client references. Only wording the client approved in writing goes
+     * here: an unapproved testimonial is a fake review (UWG, EU Omnibus
+     * Directive). Record the approval date in `approvedOn`.
+     */
+    references: { title: string; intro: string; items: Reference[] };
   };
 
   /** Websites with their own content management system: a homepage card and
@@ -397,4 +402,20 @@ export interface SiteContent {
   };
 
   notFound: { title: string; body: string; link: string };
+}
+
+export interface Reference {
+  /** Matches a case or build key; also names the logo in public/images/references/<key>.webp. */
+  key: string;
+  quote: string;
+  client: string;
+  /** Date (YYYY-MM-DD) the client approved this wording in writing. Required to publish. */
+  approvedOn: string;
+  /** Optional person quoted; without it the quote is attributed to the business. */
+  name?: string;
+  role?: string;
+  /** Logo size in public/images/references/<key>.webp, to reserve space (no layout shift). */
+  logo: { width: number; height: number };
+  /** Only for sites that are publicly live; never a password-protected preview. */
+  url?: string;
 }

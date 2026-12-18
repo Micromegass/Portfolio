@@ -16,3 +16,6 @@ backend/.dev.vars
 # SEO audit: keep the reports (CLAUDE.md links them), not the 3.7MB of
 # regenerable screenshots
 renovostudio.com-audit/screenshots/
+
+# Client-facing drafts (testimonial texts sent for approval); the repo is public
+drafts/

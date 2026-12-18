@@ -32,6 +32,14 @@ Trilingual (EN/DE/ES) static marketing site for **RENOVO**, a one-person AI-firs
 - The results markup is injected with `innerHTML`, so it never receives Astro's scoping attribute — **its CSS must stay inside `:global(...)`**, or the score rings render as black discs.
 - Sending a visitor's URL to Google is a third-country transfer and is disclosed in the privacy policy under consent (Art. 6(1)(a)); nothing is stored on our side. If this tool changes, the privacy policy must change with it.
 
+## Client references (homepage)
+
+`References.astro`, between Process and the CTA band: five quotes (Kreisel, Physio, Betten Bauernfeind, HomeMed, Ikuna), each with the client's logo (`public/images/references/<key>.webp`, trimmed from the client repos, dark-on-light because the section is always a light tone). Axel drafted the wording with Claude on 2026-12-18 and **reported all five clients' written approval the same day** (`approvedOn` in the data). Clients gave no personal names, so quotes are attributed to the business; `name`/`role` are optional fields for later.
+
+- **Never publish a testimonial without the client's written OK.** An unapproved quote is a fake review under the UWG and the EU Omnibus Directive. The build fails if an item has no `approvedOn` date. Wording changes need a fresh approval, including the EN/ES translations if a client reads them.
+- The client-facing texts that were sent live in git-ignored `drafts/referenzen-zur-freigabe.md` (the repo is public).
+- Links only for publicly live sites (Kreisel, Physio, Ikuna); Betten Bauernfeind and HomeMed stay unlinked until go-live. No Review/AggregateRating JSON-LD: Google ignores self-serving reviews and marking them up invites a manual action. The assistant's knowledge does not include the references yet.
+
 ## Studio assistant (chat)
 
 The one server-side piece: `backend/` is a Cloudflare Worker that holds the Anthropic key and streams replies over SSE. The widget is `ChatWidget.astro` + `scripts/chat.ts`. It dogfoods the "websites with a built-in AI assistant" service — when it is broken, so is the sales pitch.
@@ -110,6 +118,6 @@ The local Lighthouse CLI returns `NO_FCP` for every URL including `example.com` 
 
 1. ✅ Strategy, concept, full trilingual build, deploy
 2. At go-live of Betten Bauernfeind and HomeMed: re-capture their "after" screenshots, flip status to live, add links (incl. the switcher `link: { label, url }`), consider case studies. Give Kanbot its link once public.
-3. Fill `TODO-CONTENT`: testimonial, lab project links, Impressum data, final domain + email
+3. Fill `TODO-CONTENT`: lab project links, Impressum data, final domain + email
 4. Deploy the assistant worker (`backend/README.md`), set `PUBLIC_CHAT_ENDPOINT`, bind KV for rate limiting
 5. Then: real domain + hosting (Cloudflare Pages/Vercel), flip noindex, OG images, first real AI-assistant reference project
