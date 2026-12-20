@@ -19,3 +19,6 @@ renovostudio.com-audit/screenshots/
 
 # Client-facing drafts (testimonial texts sent for approval); the repo is public
 drafts/
+
+# Worker test bundle
+backend/.test-build/

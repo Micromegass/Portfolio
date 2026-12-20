@@ -32,6 +32,7 @@ const ERROR_KEYS: Record<string, keyof ChatStrings['errors']> = {
   busy: 'busy',
   rate_limited: 'rateLimited',
   too_long: 'tooLong',
+  too_large: 'tooLong',
   unreachable: 'offline',
   not_configured: 'failed',
   forbidden: 'failed',

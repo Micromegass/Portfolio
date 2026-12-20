@@ -20,6 +20,9 @@ export interface Env {
   RATE?: KVNamespace;
   /** Requests per IP per hour (default 30). */
   RATE_PER_HOUR?: string;
+  /** Requests per UTC day across all visitors (default 200) — the ceiling on spend
+      that rotating IP addresses cannot get around. */
+  DAILY_LIMIT?: string;
 }
 
 type Locale = 'en' | 'de' | 'es';
@@ -33,6 +36,8 @@ const MAX_TURNS = 24;
 const MAX_CHARS_PER_TURN = 2_000;
 const MAX_CHARS_TOTAL = 16_000;
 const MAX_OUTPUT_TOKENS = 900;
+/** No legitimate request comes near this: 16k characters of conversation plus JSON. */
+const MAX_BODY_BYTES = 64_000;
 
 const DEFAULT_ORIGINS = [
   'https://renovostudio.com',
@@ -101,21 +106,33 @@ function validate(body: unknown): { messages: Turn[]; locale: Locale } | string 
   return { messages: clean, locale: loc };
 }
 
-/** Fixed-window counter per IP. Skipped entirely when no KV namespace is bound. */
-async function overRateLimit(request: Request, env: Env): Promise<boolean> {
-  if (!env.RATE) return false;
-  const limit = Number(env.RATE_PER_HOUR ?? '30');
-  if (!Number.isFinite(limit) || limit <= 0) return false;
+function limitFrom(value: string | undefined, fallback: number): number {
+  const n = Number(value ?? fallback);
+  return Number.isFinite(n) && n > 0 ? n : fallback;
+}
 
+/** Fixed-window counter in KV. KV is eventually consistent, so a burst can slip a
+    few requests past the limit; it bounds spend, it is not an exact meter. */
+async function bump(kv: KVNamespace, key: string, limit: number, ttl: number): Promise<boolean> {
+  const used = Number((await kv.get(key)) ?? '0');
+  if (used >= limit) return false;
+  await kv.put(key, String(used + 1), { expirationTtl: ttl });
+  return true;
+}
+
+/** Per-IP hourly limit, then a global daily limit. Returns an error code or null. */
+async function rateLimit(request: Request, kv: KVNamespace, env: Env): Promise<string | null> {
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  const window = Math.floor(Date.now() / 3_600_000);
-  const key = `chat:${ip}:${window}`;
-
-  const used = Number((await env.RATE.get(key)) ?? '0');
-  if (used >= limit) return true;
-  // TTL slightly over the window so the key cleans itself up.
-  await env.RATE.put(key, String(used + 1), { expirationTtl: 3_900 });
-  return false;
+  const hour = Math.floor(Date.now() / 3_600_000);
+  const day = Math.floor(Date.now() / 86_400_000);
+  // TTLs slightly over each window so the keys clean themselves up.
+  if (!(await bump(kv, `chat:${ip}:${hour}`, limitFrom(env.RATE_PER_HOUR, 30), 3_900))) {
+    return 'rate_limited';
+  }
+  if (!(await bump(kv, `chat:all:${day}`, limitFrom(env.DAILY_LIMIT, 200), 90_000))) {
+    return 'busy';
+  }
+  return null;
 }
 
 export default {
@@ -132,16 +149,31 @@ export default {
     if (cors['Access-Control-Allow-Origin'] === 'null') {
       return json({ error: 'forbidden' }, 403, cors);
     }
+    if (Number(request.headers.get('Content-Length') ?? '0') > MAX_BODY_BYTES) {
+      return json({ error: 'too_large' }, 413, cors);
+    }
+    // Fail closed: without the limiter, every request would be free spend on our key.
+    if (!env.RATE) return json({ error: 'not_configured' }, 503, cors);
+    let limited: string | null;
+    try {
+      limited = await rateLimit(request, env.RATE, env);
+    } catch (error) {
+      console.error('rate limiter unavailable', error);
+      return json({ error: 'busy' }, 503, cors);
+    }
+    if (limited) return json({ error: limited }, 429, cors);
     if (!env.ANTHROPIC_API_KEY) {
       return json({ error: 'not_configured' }, 503, cors);
-    }
-    if (await overRateLimit(request, env)) {
-      return json({ error: 'rate_limited' }, 429, cors);
     }
 
     let raw: unknown;
     try {
-      raw = await request.json();
+      // Content-Length can be absent or wrong, so measure what actually arrived.
+      const text = await request.text();
+      if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) {
+        return json({ error: 'too_large' }, 413, cors);
+      }
+      raw = JSON.parse(text);
     } catch {
       return json({ error: 'bad_request' }, 400, cors);
     }
