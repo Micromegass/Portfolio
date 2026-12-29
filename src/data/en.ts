@@ -25,12 +25,22 @@ export const en: SiteContent = {
     work: {
       title: 'Work — websites and web apps we have built | RENOVO',
       description:
-        'Selected projects: a physiotherapy practice website, a hospitality brand and booking site, plus the client work and studio products we are building right now.',
+        'Live projects: therapy practices, a bed shop, a school with its own member area, a glamping brand and a songwriter, plus what we are building right now.',
     },
     'case-physio': {
       title: 'Case study: website for a physiotherapy practice | RENOVO',
       description:
         'Website design and development for a physiotherapy practice in Fürth, Germany — every treatment and therapist explained in plain language, mobile-first.',
+    },
+    'case-bauernfeind': {
+      title: "Case study: Betten Bauernfeind — bed shop relaunch | RENOVO",
+      description:
+        "Relaunch of a family-run bed shop in Fürth, Germany: a new website whose offers, opening hours and news the shop edits itself. No cookies, no tracking.",
+    },
+    'case-homemed': {
+      title: "Case study: HomeMed — website with member area | RENOVO",
+      description:
+        "From Wix to a website with its own member area: teaching videos, live seminars, exam preparation and a forum for a naturopath school in Germany.",
     },
     'case-brickwater': {
       title: "Case study: Brickwater — a songwriter’s website | RENOVO",
@@ -138,8 +148,8 @@ export const en: SiteContent = {
       projects: [
         { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'Live', alt: 'The old and the new home page of Therapiezentrum am Kreisel, a therapy practice in Herzogenaurach', link: { label: 'therapie-am-kreisel.de', url: 'https://www.therapie-am-kreisel.de' } },
         { key: 'physio', label: 'Physio & Ergo Fürth', status: 'Live', alt: 'The old and the new home page of Physio & Ergo am Fürther Hauptbahnhof, a therapy practice in Fürth', link: { label: 'physio-und-ergo-fuerth.de', url: 'https://www.physio-und-ergo-fuerth.de' } },
-        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Launching soon', alt: 'The old and the new home page of Betten Bauernfeind, a bed shop in Fürth' },
-        { key: 'homemed', label: 'HomeMed', status: 'Launching soon', alt: 'The old and the new home page of HomeMed, a school for naturopathic practitioners' },
+        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Live', alt: 'The old and the new home page of Betten Bauernfeind, a bed shop in Fürth', link: { label: 'bettenbauernfeind.de', url: 'https://bettenbauernfeind.de' } },
+        { key: 'homemed', label: 'HomeMed', status: 'Live', alt: 'The old and the new home page of HomeMed, a school for naturopathic practitioners', link: { label: 'homemed.info', url: 'https://homemed.info' } },
         { key: 'davidleutert', label: 'David Leutert', status: 'With the client for review', alt: 'The old and the new home page of David Leutert, an illustrator and lettering artist in Berlin' },
       ],
     },
@@ -207,6 +217,7 @@ export const en: SiteContent = {
           client: 'Betten Bauernfeind',
           approvedOn: '2026-12-18',
           logo: { width: 489, height: 192 },
+          url: 'https://bettenbauernfeind.de',
           quote:
             'After more than 70 years in business, we wanted a website that matches the quality of our craft. That is exactly what we got, with a real eye for detail. And now we can change offers and opening hours ourselves.',
         },
@@ -215,6 +226,7 @@ export const en: SiteContent = {
           client: 'HomeMed Heilpraktikerschule',
           approvedOn: '2026-12-18',
           logo: { width: 334, height: 192 },
+          url: 'https://homemed.info',
           quote:
             'Website, member area, course management: a big project, and still the communication was always clear and on equal terms. Our ideas were taken seriously and put into practice quickly.',
         },
@@ -292,7 +304,7 @@ export const en: SiteContent = {
         },
         {
           q: 'Can we edit the site ourselves afterwards?',
-          a: 'Yes. We agree upfront which parts you want to change yourself. For a few lines of text that can be a simple setup; if you update content regularly, we build the site with its own content management system: your pages, offers, opening hours or team as clear forms, nothing else to learn. The bed shop Betten Bauernfeind, for example, gets one for its offers and opening hours. We walk you through it at handover. A site with its own editing system needs a backend; it starts at €1,900.',
+          a: 'Yes. We agree upfront which parts you want to change yourself. For a few lines of text that can be a simple setup; if you update content regularly, we build the site with its own content management system: your pages, offers, opening hours or team as clear forms, nothing else to learn. The bed shop Betten Bauernfeind, for example, has one for its offers and opening hours. We walk you through it at handover. A site with its own editing system needs a backend; it starts at €1,900.',
         },
         {
           q: 'What does it cost?',
@@ -429,7 +441,7 @@ export const en: SiteContent = {
       items: [
         { title: "Online booking", desc: "Availability calendar, booking flow and a calendar that stays in sync with Airbnb.", proof: "Ikuna Glamping" },
         { title: "Member areas & online courses", desc: "Logins, course access per booking, video lessons, live seminars with calendar invites and a forum.", proof: "HomeMed" },
-        { title: "Moving off a website builder", desc: "Every old address is redirected, so existing links and search results keep working.", proof: "Therapiezentrum am Kreisel · Physio & Ergo Fürth · Fritz Lösel" },
+        { title: "Moving off a website builder", desc: "Every old address is redirected, so existing links and search results keep working.", proof: "Therapiezentrum am Kreisel · Physio & Ergo Fürth · HomeMed · Fritz Lösel" },
         { title: "No cookies, no tracking", desc: "No requests to third parties: maps and 360° tours load only when the visitor clicks.", proof: "Therapiezentrum am Kreisel · Fritz Lösel" },
         { title: "Accessibility, tested", desc: "Automated WCAG checks on every page in light and dark mode, plus an accessibility statement.", proof: "Therapiezentrum am Kreisel" },
         { title: "Blog & job listings", desc: "Articles in two languages with an RSS feed, and a careers page.", proof: "Physio & Ergo Fürth" },
@@ -475,22 +487,6 @@ export const en: SiteContent = {
         status: 'With the client for review',
         preview: { url: 'https://micromegass.github.io/harmonia/es/', label: 'See the preview' },
         imageAlt: 'Home page of the Harmonia Baila dance academy website, with a dancing couple beside the headline',
-      },
-      {
-        key: 'bauernfeind',
-        client: 'Betten Bauernfeind',
-        sector: 'Bed shop · Fürth',
-        desc: 'A relaunch for a family-run bed shop in Fürth with more than 70 years behind it: beds, mattresses and slatted frames, its own feather cleaning and sewing studio. The owners can update offers and opening hours themselves in a content management system built for their shop. No cookies for visitors, no tracking.',
-        status: 'Launching soon',
-        imageAlt: 'Home page of the new Betten Bauernfeind website: the handwritten logo and drifting feathers on a night-blue background',
-      },
-      {
-        key: 'homemed',
-        client: 'HomeMed Heilpraktikerschule',
-        sector: 'Naturopath school · Fürth',
-        desc: 'Website and member area for a school that prepares students for the German naturopathic practitioner exam. Staff manage courses, dates and prices themselves; members get teaching videos, course material and practice exams behind a protected login, and staff sign in with two-factor authentication.',
-        status: 'Launching soon',
-        imageAlt: 'Home page of the new HomeMed website: a lecturer teaching a class, beside the headline about exam preparation',
       },
       {
         key: 'trazo',
@@ -639,6 +635,92 @@ export const en: SiteContent = {
         'Shows the neurological specialisation at first glance',
         'Puts hours, address and a one-tap call on the first screen',
         'Serves German and English visitors without cookies or tracking',
+      ],
+    },
+    bauernfeind: {
+      client: "Betten Bauernfeind",
+      sector: "Retail · Germany",
+      url: 'https://bettenbauernfeind.de',
+      urlLabel: 'bettenbauernfeind.de',
+      imageAlt: "Home page of the new Betten Bauernfeind website: the handwritten logo and drifting feathers on a deep blue background",
+      cardTitle: "The relaunch of a family bed shop in Fürth",
+      cardDesc:
+        "A new website for a bed shop with more than 70 years behind it. The family can change offers, opening hours and news itself, in a content management system built for the shop.",
+      metrics: [
+        { value: "Relaunch", label: "design & build" },
+        { value: "CMS", label: "edited by the shop" },
+      ],
+      title: "The relaunch of a family bed shop in Fürth",
+      summary:
+        "Betten Bauernfeind has been a family business in Fürth since 1954: beds, mattresses and slatted frames, with its own feather cleaning and sewing studio. We rebuilt the website from scratch, with a content management system the family can use without a developer. It has been live since December 2026.",
+      specs: [
+        { label: "Sector", value: "Retail · Germany" },
+        { label: "Scope", value: "Relaunch · design & development · content management" },
+        { label: "Languages", value: "German" },
+        { label: "Status", value: "Live" },
+      ],
+      sections: [
+        {
+          heading: "What did the shop need?",
+          body: "Customers mostly want three things: the phone number, the address and whether the shop is open right now. On the old website, special closing days sat in running text, and the offers existed only as a PDF to download, so none of the products or prices could be read on the page. And because offers change regularly, the family needed to be able to publish them itself.",
+        },
+        {
+          heading: "What did RENOVO build?",
+          body: "A website in the shop’s own blue, with the feather from its logo drifting across the first screen. The family signs in to a content management system made for this shop, where offers, opening hours, closing days, news and products are plain forms. An offer has an end date and disappears by itself when it is over, and Bavarian public holidays count as closed without anyone entering them.",
+        },
+        {
+          heading: "Why does it work?",
+          body: "It puts the phone call first, because that is how the shop likes to talk to its customers. Offers appear on the page as text that people and search engines can read. There are no cookies, no tracking and no requests to third parties: even the map is a drawing made for this site. And anyone who prefers a still page can pause the feathers with one button.",
+        },
+      ],
+      outcomeLabel: "What the website does",
+      outcomes: [
+        "Shows on every page whether the shop is open right now",
+        "Lets the family change offers, opening hours and news without a developer",
+        "Runs without cookies, tracking or requests to third parties",
+      ],
+    },
+    homemed: {
+      client: "HomeMed Heilpraktikerschule",
+      sector: "Education · Germany",
+      url: 'https://homemed.info',
+      urlLabel: 'homemed.info',
+      imageAlt: "Home page of the new HomeMed website: a lecturer teaching a class, with the headline about preparing for the naturopath exam",
+      cardTitle: "Website and member area for a naturopath school",
+      cardDesc:
+        "From Wix to a website with its own member area: teaching videos, course material, live seminars and a forum behind a login, run by the school itself.",
+      metrics: [
+        { value: "Web app", label: "website with member area" },
+        { value: "14", label: "course days online" },
+      ],
+      title: "Website and member area for a naturopath school",
+      summary:
+        "HomeMed Heilpraktikerschule prepares students for the German naturopathic practitioner exam, online and in person. We replaced its Wix site with a new website and a member area built around the way the school teaches. Both have been live since December 2026.",
+      specs: [
+        { label: "Sector", value: "Education · Germany" },
+        { label: "Scope", value: "Relaunch · web app · member area" },
+        { label: "Languages", value: "German" },
+        { label: "Status", value: "Live" },
+      ],
+      sections: [
+        {
+          heading: "What did the school need?",
+          body: "Students book different things: the online course, an intensive course, exam preparation or a single course day. Each booking opens different videos, documents and live seminars. The school needed one place for all of it, and a way to run it day to day without a developer.",
+        },
+        {
+          heading: "What did RENOVO build?",
+          body: "A public website with courses, dates and prices, and a member area behind the login: 14 course days with teaching videos and PDFs, recordings of the live seminars, exam preparation, a forum and a personal calendar. The team gives each member access to what they booked and looks after courses, dates and prices in its own administration area. Reminders before live seminars go out automatically.",
+        },
+        {
+          heading: "Why does it work?",
+          body: "Access follows the booking: every page and every download checks what the member is entitled to, and staff sign in with two-factor authentication. The addresses of the old Wix site are redirected, so existing links keep working. Encrypted backups run every night, and a weekly test checks that they can be restored.",
+        },
+      ],
+      outcomeLabel: "What the website does",
+      outcomes: [
+        "Gives each member the content they booked",
+        "Lets the team manage members, courses, dates and prices itself",
+        "Keeps old links working after the move from Wix",
       ],
     },
     brickwater: {
@@ -835,7 +917,7 @@ export const en: SiteContent = {
         from: 'from',
         price: '€1,900',
         priceNote: 'starting price, plus VAT',
-        links: [{ label: 'Betten Bauernfeind', workAnchor: 'build-bauernfeind' }],
+        links: [{ label: 'Betten Bauernfeind', url: 'https://bettenbauernfeind.de' }],
         desc: 'Everything in the website, plus a content management system built around your pages: you sign in and change texts, images, offers and opening hours yourself. Our example is the bed shop Betten Bauernfeind.',
         timeLabel: 'Typical timeline',
         time: '3–6 weeks',

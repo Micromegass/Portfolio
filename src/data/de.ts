@@ -25,12 +25,22 @@ export const de: SiteContent = {
     work: {
       title: 'Projekte — Websites und Web-Apps aus dem Studio | RENOVO',
       description:
-        'Ausgewählte Projekte: die Website einer Physiotherapiepraxis, eine Hospitality-Marke mit Buchungsseite, dazu die Projekte, an denen wir gerade bauen.',
+        'Live-Projekte: Therapiepraxen, ein Bettenfachgeschäft, eine Schule mit Mitgliederbereich, eine Glamping-Marke, ein Songwriter, dazu aktuelle Projekte.',
     },
     'case-physio': {
       title: 'Fallstudie: Website für eine Physiotherapiepraxis | RENOVO',
       description:
         'Website-Design und -Entwicklung für eine Physiotherapiepraxis in Fürth — jede Behandlung verständlich erklärt, konsequent mobile-first gebaut.',
+    },
+    'case-bauernfeind': {
+      title: "Fallstudie: Betten Bauernfeind — Relaunch eines Bettengeschäfts",
+      description:
+        "Relaunch für ein Fürther Bettenfachgeschäft: eine neue Website, deren Angebote, Öffnungszeiten und Aktuelles das Geschäft selbst pflegt. Ohne Cookies.",
+    },
+    'case-homemed': {
+      title: "Fallstudie: HomeMed — Website mit Mitgliederbereich | RENOVO",
+      description:
+        "Von Wix zur Website mit eigenem Mitgliederbereich: Lehrvideos, Live-Seminare, Prüfungsvorbereitung und Forum für eine Heilpraktikerschule in Fürth.",
     },
     'case-brickwater': {
       title: "Fallstudie: Brickwater — die Website eines Songwriters",
@@ -138,8 +148,8 @@ export const de: SiteContent = {
       projects: [
         { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'Live', alt: 'Die alte und die neue Startseite des Therapiezentrums am Kreisel, einer Therapiepraxis in Herzogenaurach', link: { label: 'therapie-am-kreisel.de', url: 'https://www.therapie-am-kreisel.de' } },
         { key: 'physio', label: 'Physio & Ergo Fürth', status: 'Live', alt: 'Die alte und die neue Startseite von Physio & Ergo am Fürther Hauptbahnhof, einer Therapiepraxis in Fürth', link: { label: 'physio-und-ergo-fuerth.de', url: 'https://www.physio-und-ergo-fuerth.de' } },
-        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von Betten Bauernfeind, einem Bettenfachgeschäft in Fürth' },
-        { key: 'homemed', label: 'HomeMed', status: 'Startet in Kürze', alt: 'Die alte und die neue Startseite von HomeMed, einer Heilpraktikerschule' },
+        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Live', alt: 'Die alte und die neue Startseite von Betten Bauernfeind, einem Bettenfachgeschäft in Fürth', link: { label: 'bettenbauernfeind.de', url: 'https://bettenbauernfeind.de' } },
+        { key: 'homemed', label: 'HomeMed', status: 'Live', alt: 'Die alte und die neue Startseite von HomeMed, einer Heilpraktikerschule', link: { label: 'homemed.info', url: 'https://homemed.info' } },
         { key: 'davidleutert', label: 'David Leutert', status: 'Beim Kunden in Review', alt: 'Die alte und die neue Startseite von David Leutert, Illustrator und Letterer in Berlin' },
       ],
     },
@@ -207,6 +217,7 @@ export const de: SiteContent = {
           client: 'Betten Bauernfeind',
           approvedOn: '2026-12-18',
           logo: { width: 489, height: 192 },
+          url: 'https://bettenbauernfeind.de',
           quote:
             'Nach über 70 Jahren im Geschäft wollten wir einen Auftritt, der zu unserer handwerklichen Qualität passt. Genau den haben wir bekommen, mit viel Gespür fürs Detail. Und Angebote und Öffnungszeiten können wir jetzt selbst ändern.',
         },
@@ -215,6 +226,7 @@ export const de: SiteContent = {
           client: 'HomeMed Heilpraktikerschule',
           approvedOn: '2026-12-18',
           logo: { width: 334, height: 192 },
+          url: 'https://homemed.info',
           quote:
             'Website, Mitgliederbereich, Kursverwaltung: ein großes Projekt, und trotzdem lief die Kommunikation immer klar und auf Augenhöhe. Unsere Wünsche wurden ernst genommen und schnell umgesetzt.',
         },
@@ -292,7 +304,7 @@ export const de: SiteContent = {
         },
         {
           q: 'Können wir die Seite danach selbst bearbeiten?',
-          a: 'Ja. Wir klären vorab, welche Bereiche Sie selbst ändern möchten. Für ein paar Textzeilen reicht eine einfache Lösung; wenn Sie Inhalte regelmäßig pflegen, bauen wir die Seite mit einem eigenen Content-Management-System: Seiten, Angebote, Öffnungszeiten oder Team als übersichtliche Formulare, sonst nichts zu lernen. Das Bettenfachgeschäft Betten Bauernfeind etwa bekommt eines für seine Angebote und Öffnungszeiten. Bei der Übergabe zeigen wir Ihnen alles. Eine Seite mit eigenem Redaktionssystem braucht ein Backend; sie beginnt bei 1.900 €.',
+          a: 'Ja. Wir klären vorab, welche Bereiche Sie selbst ändern möchten. Für ein paar Textzeilen reicht eine einfache Lösung; wenn Sie Inhalte regelmäßig pflegen, bauen wir die Seite mit einem eigenen Content-Management-System: Seiten, Angebote, Öffnungszeiten oder Team als übersichtliche Formulare, sonst nichts zu lernen. Das Bettenfachgeschäft Betten Bauernfeind etwa hat eines für seine Angebote und Öffnungszeiten. Bei der Übergabe zeigen wir Ihnen alles. Eine Seite mit eigenem Redaktionssystem braucht ein Backend; sie beginnt bei 1.900 €.',
         },
         {
           q: 'Was kostet das?',
@@ -429,7 +441,7 @@ export const de: SiteContent = {
       items: [
         { title: "Online-Buchung", desc: "Verfügbarkeitskalender, Buchungsablauf und ein Kalender, der sich mit Airbnb abgleicht.", proof: "Ikuna Glamping" },
         { title: "Mitgliederbereiche & Online-Kurse", desc: "Logins, Kurszugang je nach Buchung, Videolektionen, Live-Seminare mit Kalendereinladung und ein Forum.", proof: "HomeMed" },
-        { title: "Umzug vom Website-Baukasten", desc: "Jede alte Adresse wird weitergeleitet, damit bestehende Links und Suchergebnisse weiter funktionieren.", proof: "Therapiezentrum am Kreisel · Physio & Ergo Fürth · Fritz Lösel" },
+        { title: "Umzug vom Website-Baukasten", desc: "Jede alte Adresse wird weitergeleitet, damit bestehende Links und Suchergebnisse weiter funktionieren.", proof: "Therapiezentrum am Kreisel · Physio & Ergo Fürth · HomeMed · Fritz Lösel" },
         { title: "Keine Cookies, kein Tracking", desc: "Keine Anfragen an Dritte: Karten und 360°-Rundgänge laden erst, wenn Besucher klicken.", proof: "Therapiezentrum am Kreisel · Fritz Lösel" },
         { title: "Barrierefreiheit, geprüft", desc: "Automatische WCAG-Prüfung jeder Seite im hellen und dunklen Modus, dazu eine Erklärung zur Barrierefreiheit.", proof: "Therapiezentrum am Kreisel" },
         { title: "Blog & Stellenangebote", desc: "Beiträge in zwei Sprachen mit RSS-Feed und eine Karriereseite.", proof: "Physio & Ergo Fürth" },
@@ -475,22 +487,6 @@ export const de: SiteContent = {
         status: 'Beim Kunden in Review',
         preview: { url: 'https://micromegass.github.io/harmonia/es/', label: 'Vorschau ansehen' },
         imageAlt: 'Startseite der Website der Tanzakademie Harmonia Baila mit einem tanzenden Paar neben der Überschrift',
-      },
-      {
-        key: 'bauernfeind',
-        client: 'Betten Bauernfeind',
-        sector: 'Bettenfachgeschäft · Fürth',
-        desc: 'Relaunch für ein Fürther Familiengeschäft mit über 70 Jahren Geschichte: Betten, Matratzen und Lattenroste, eigene Bettfedernreinigung und Nähatelier. Angebote und Öffnungszeiten können die Inhaber selbst ändern, in einem Content-Management-System, das für ihr Geschäft gebaut ist. Keine Cookies für Besucher, kein Tracking.',
-        status: 'Startet in Kürze',
-        imageAlt: 'Startseite der neuen Website von Betten Bauernfeind: das handgeschriebene Logo und schwebende Federn auf nachtblauem Grund',
-      },
-      {
-        key: 'homemed',
-        client: 'HomeMed Heilpraktikerschule',
-        sector: 'Heilpraktikerschule · Fürth',
-        desc: 'Website und Mitgliederbereich für eine Schule, die auf die Heilpraktikerprüfung vorbereitet. Kurse, Termine und Preise pflegt das Team selbst; Mitglieder finden Lehrvideos, Kursunterlagen und Übungsprüfungen hinter einem geschützten Login, und das Team meldet sich mit Zwei-Faktor-Anmeldung an.',
-        status: 'Startet in Kürze',
-        imageAlt: 'Startseite der neuen HomeMed-Website: ein Dozent unterrichtet eine Klasse, daneben die Überschrift zur Prüfungsvorbereitung',
       },
       {
         key: 'trazo',
@@ -639,6 +635,92 @@ export const de: SiteContent = {
         'Zeigt den neurologischen Schwerpunkt auf den ersten Blick',
         'Öffnungszeiten, Adresse und Anruf mit einem Tipp auf dem ersten Bildschirm',
         'Bedient deutsche und englische Besucher ohne Cookies und Tracking',
+      ],
+    },
+    bauernfeind: {
+      client: "Betten Bauernfeind",
+      sector: "Einzelhandel · Deutschland",
+      url: 'https://bettenbauernfeind.de',
+      urlLabel: 'bettenbauernfeind.de',
+      imageAlt: "Startseite der neuen Website von Betten Bauernfeind: das handgeschriebene Logo und schwebende Federn auf tiefblauem Grund",
+      cardTitle: "Der Relaunch eines Bettenfachgeschäfts in Fürth",
+      cardDesc:
+        "Eine neue Website für ein Familiengeschäft mit über 70 Jahren Geschichte. Angebote, Öffnungszeiten und Aktuelles kann die Familie selbst ändern, in einem Content-Management-System, das für das Geschäft gebaut ist.",
+      metrics: [
+        { value: "Relaunch", label: "Design & Umsetzung" },
+        { value: "CMS", label: "vom Geschäft selbst gepflegt" },
+      ],
+      title: "Der Relaunch eines Bettenfachgeschäfts in Fürth",
+      summary:
+        "Betten Bauernfeind ist seit 1954 ein Familienbetrieb in Fürth: Betten, Matratzen und Lattenroste, mit eigener Bettfedernreinigung und Nähatelier. Wir haben die Website von Grund auf neu gebaut, mit einem Content-Management-System, das die Familie ohne Entwickler bedienen kann. Seit Dezember 2026 ist sie online.",
+      specs: [
+        { label: "Branche", value: "Einzelhandel · Deutschland" },
+        { label: "Umfang", value: "Relaunch · Design & Entwicklung · Content-Management" },
+        { label: "Sprachen", value: "Deutsch" },
+        { label: "Status", value: "Live" },
+      ],
+      sections: [
+        {
+          heading: "Was brauchte das Geschäft?",
+          body: "Kunden wollen meist drei Dinge wissen: die Telefonnummer, die Adresse und ob das Geschäft gerade geöffnet hat. Auf der alten Website standen besondere Schließtage im Fließtext, und die Angebote gab es nur als PDF zum Herunterladen, Produkte und Preise waren auf der Seite selbst also nicht zu lesen. Und weil die Angebote regelmäßig wechseln, sollte die Familie sie selbst veröffentlichen können.",
+        },
+        {
+          heading: "Was hat RENOVO gebaut?",
+          body: "Eine Website im Blau des Geschäfts, auf deren erstem Bildschirm die Feder aus dem Logo schwebt. Die Familie meldet sich in einem Content-Management-System an, das für dieses Geschäft gemacht ist: Angebote, Öffnungszeiten, Schließtage, Aktuelles und Produkte sind einfache Formulare. Ein Angebot hat ein Enddatum und verschwindet danach von selbst, und bayerische Feiertage gelten als geschlossen, ohne dass jemand sie einträgt.",
+        },
+        {
+          heading: "Warum funktioniert es?",
+          body: "Der Anruf steht an erster Stelle, denn so spricht das Geschäft am liebsten mit seinen Kunden. Angebote stehen als Text auf der Seite, den Menschen und Suchmaschinen lesen können. Es gibt keine Cookies, kein Tracking und keine Anfragen an Dritte: Selbst die Karte ist eine eigens für diese Website gezeichnete. Und wer es ruhiger mag, hält die Federn mit einem Knopf an.",
+        },
+      ],
+      outcomeLabel: "Was die Website leistet",
+      outcomes: [
+        "Zeigt auf jeder Seite, ob das Geschäft gerade geöffnet hat",
+        "Angebote, Öffnungszeiten und Aktuelles ändert die Familie ohne Entwickler",
+        "Läuft ohne Cookies, Tracking und Anfragen an Dritte",
+      ],
+    },
+    homemed: {
+      client: "HomeMed Heilpraktikerschule",
+      sector: "Bildung · Deutschland",
+      url: 'https://homemed.info',
+      urlLabel: 'homemed.info',
+      imageAlt: "Startseite der neuen HomeMed-Website: ein Dozent unterrichtet eine Klasse, dazu die Überschrift zur Vorbereitung auf die Heilpraktikerprüfung",
+      cardTitle: "Website und Mitgliederbereich einer Heilpraktikerschule",
+      cardDesc:
+        "Von Wix zu einer Website mit eigenem Mitgliederbereich: Lehrvideos, Kursunterlagen, Live-Seminare und ein Forum hinter einem Login, von der Schule selbst verwaltet.",
+      metrics: [
+        { value: "Web-App", label: "Website mit Mitgliederbereich" },
+        { value: "14", label: "Kurstage online" },
+      ],
+      title: "Website und Mitgliederbereich einer Heilpraktikerschule",
+      summary:
+        "Die HomeMed Heilpraktikerschule bereitet auf die Heilpraktikerprüfung vor, online und in Präsenz. Wir haben die Wix-Seite durch eine neue Website und einen Mitgliederbereich ersetzt, der dem Unterricht der Schule folgt. Beides ist seit Dezember 2026 online.",
+      specs: [
+        { label: "Branche", value: "Bildung · Deutschland" },
+        { label: "Umfang", value: "Relaunch · Web-App · Mitgliederbereich" },
+        { label: "Sprachen", value: "Deutsch" },
+        { label: "Status", value: "Live" },
+      ],
+      sections: [
+        {
+          heading: "Was brauchte die Schule?",
+          body: "Die Schüler buchen Unterschiedliches: den Onlinekurs, einen Intensivkurs, die Prüfungsvorbereitung oder einen einzelnen Kurstag. Jede Buchung öffnet andere Videos, Unterlagen und Live-Seminare. Die Schule brauchte einen Ort für alles und einen Weg, ihn im Alltag ohne Entwickler zu betreiben.",
+        },
+        {
+          heading: "Was hat RENOVO gebaut?",
+          body: "Eine öffentliche Website mit Kursen, Terminen und Preisen und hinter dem Login einen Mitgliederbereich: 14 Kurstage mit Lehrvideos und PDFs, Aufzeichnungen der Live-Seminare, Prüfungsvorbereitung, ein Forum und ein persönlicher Kalender. Das Team schaltet jedem Mitglied frei, was es gebucht hat, und pflegt Kurse, Termine und Preise in einer eigenen Verwaltung. Erinnerungen vor Live-Seminaren gehen automatisch hinaus.",
+        },
+        {
+          heading: "Warum funktioniert es?",
+          body: "Der Zugang folgt der Buchung: Jede Seite und jeder Download prüft, was dem Mitglied zusteht, und das Team meldet sich mit Zwei-Faktor-Anmeldung an. Die Adressen der alten Wix-Seite werden weitergeleitet, bestehende Links funktionieren also weiter. Jede Nacht läuft eine verschlüsselte Datensicherung, und ein wöchentlicher Test prüft, ob sie sich wiederherstellen lässt.",
+        },
+      ],
+      outcomeLabel: "Was die Website leistet",
+      outcomes: [
+        "Gibt jedem Mitglied die Inhalte, die es gebucht hat",
+        "Mitglieder, Kurse, Termine und Preise verwaltet das Team selbst",
+        "Alte Links funktionieren nach dem Umzug von Wix weiter",
       ],
     },
     brickwater: {
@@ -835,7 +917,7 @@ export const de: SiteContent = {
         from: 'ab',
         price: '1.900 €',
         priceNote: 'Einstiegspreis, zzgl. USt.',
-        links: [{ label: 'Betten Bauernfeind', workAnchor: 'build-bauernfeind' }],
+        links: [{ label: 'Betten Bauernfeind', url: 'https://bettenbauernfeind.de' }],
         desc: 'Alles aus der Website, dazu ein Content-Management-System, das um Ihre Seiten herum gebaut ist: Sie melden sich an und ändern Texte, Bilder, Angebote und Öffnungszeiten selbst. Unser Beispiel ist das Bettenfachgeschäft Betten Bauernfeind.',
         timeLabel: 'Üblicher Zeitrahmen',
         time: '3–6 Wochen',

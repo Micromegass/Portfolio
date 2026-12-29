@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { en } = await import(path.join(root, 'src/data/en.ts'));
 const { de } = await import(path.join(root, 'src/data/de.ts'));
 const { es } = await import(path.join(root, 'src/data/es.ts'));
-const { routes, studio } = await import(path.join(root, 'src/lib/i18n.ts'));
+const { caseOrder, routes, studio } = await import(path.join(root, 'src/lib/i18n.ts'));
 
 const SERVICES = ['relaunch', 'ai', 'apps'];
 
@@ -64,7 +64,7 @@ function knowledgeFor(c, locale) {
 
   L.push('');
   L.push('## Case studies');
-  for (const key of ['kreisel', 'physio', 'ikuna', 'brickwater']) {
+  for (const key of caseOrder) {
     const cs = c.cases[key];
     L.push('');
     L.push(`### ${cs.title} — ${cs.client} (${cs.sector})`);

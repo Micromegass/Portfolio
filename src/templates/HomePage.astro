@@ -8,7 +8,7 @@ import CaseCard from '@/components/CaseCard.astro';
 import BuildCard from '@/components/BuildCard.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import References from '@/components/References.astro';
-import { href, servicePages, type Locale } from '@/lib/i18n';
+import { caseOrder, href, servicePages, type Locale } from '@/lib/i18n';
 import { t } from '@/data';
 
 interface Props {
@@ -109,10 +109,7 @@ const serviceCards = [
     <div class="wrap">
       <SectionHead title={h.work.title} intro={h.work.intro} />
       <div class="cases" data-reveal-group>
-        <CaseCard locale={locale} caseKey="kreisel" />
-        <CaseCard locale={locale} caseKey="physio" />
-        <CaseCard locale={locale} caseKey="ikuna" />
-        <CaseCard locale={locale} caseKey="brickwater" />
+        {caseOrder.map((key) => <CaseCard locale={locale} caseKey={key} />)}
       </div>
     </div>
   </section>
@@ -280,7 +277,7 @@ const serviceCards = [
     gap: var(--space-3);
   }
 
-  /* Four live cases sit two by two. */
+  /* Live cases sit two by two: an even count leaves no orphan. */
 
   .more {
     text-align: center;

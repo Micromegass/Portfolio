@@ -19,13 +19,12 @@ type Segment = { text: string; to?: string };
 const linkify = (text: string, links: NonNullable<(typeof p.tiers)[number]['links']> = []) =>
   links.reduce<Segment[]>((segments, link) => {
     if (!text.includes(link.label)) throw new Error(`Pricing link "${link.label}" not found in: ${text}`);
-    const to = link.url ?? `${href('work', locale)}#${link.workAnchor}`;
     return segments.flatMap((s) => {
       const i = s.to ? -1 : s.text.indexOf(link.label);
       if (i < 0) return [s];
       return [
         { text: s.text.slice(0, i) },
-        { text: link.label, to },
+        { text: link.label, to: link.url },
         { text: s.text.slice(i + link.label.length) },
       ];
     });

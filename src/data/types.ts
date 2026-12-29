@@ -6,13 +6,11 @@ export type BuildKey =
   | 'fritzloesel'
   | 'yosoytattoo'
   | 'harmonia'
-  | 'bauernfeind'
-  | 'homemed'
   | 'trazo'
   | 'kanbot';
 
 /** Finished, live client projects with their own case-study page. */
-export type CaseKey = 'physio' | 'ikuna' | 'kreisel' | 'brickwater';
+export type CaseKey = 'physio' | 'ikuna' | 'kreisel' | 'bauernfeind' | 'homemed' | 'brickwater';
 
 /** Real relaunches the hero transformer can compare (screenshots in public/images/relaunch). */
 export type RelaunchKey = 'kreisel' | 'physio' | 'bauernfeind' | 'homemed' | 'davidleutert';
@@ -265,9 +263,8 @@ export interface SiteContent {
       from?: string;
       priceNote: string;
       /** Names in `desc` that become links, opening in a new tab. `url` is a
-       *  published website; `workAnchor` points at the project on our Work
-       *  page, for sites that are not public yet (never link a preview). */
-      links?: { label: string; url?: string; workAnchor?: string }[];
+       *  published website, never a preview. */
+      links?: { label: string; url: string }[];
       desc: string;
       timeLabel: string;
       time: string;

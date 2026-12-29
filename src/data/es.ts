@@ -25,12 +25,22 @@ export const es: SiteContent = {
     work: {
       title: 'Proyectos — sitios web del estudio | RENOVO',
       description:
-        'Proyectos seleccionados: la web de una clínica de fisioterapia, una marca de hospitalidad en Antioquia, y lo que el estudio construye actualmente.',
+        'Proyectos en línea: centros de terapia, una tienda de camas, una escuela con área de miembros, una marca de glamping, un cantautor y lo que construimos ahora.',
     },
     'case-physio': {
       title: 'Caso: web para una clínica de fisioterapia | RENOVO',
       description:
         'Diseño y desarrollo web para una clínica de fisioterapia en Fürth, Alemania — cada tratamiento explicado con claridad y construido mobile-first.',
+    },
+    'case-bauernfeind': {
+      title: "Caso: Betten Bauernfeind — rediseño de una tienda de camas",
+      description:
+        "Rediseño para una tienda familiar de camas en Fürth, Alemania: un sitio nuevo cuyas ofertas, horarios y novedades edita la propia tienda. Sin cookies.",
+    },
+    'case-homemed': {
+      title: "Caso: HomeMed — sitio web con área de miembros | RENOVO",
+      description:
+        "De Wix a un sitio con área de miembros propia: videos, seminarios en vivo, preparación del examen y foro para una escuela de naturopatía en Alemania.",
     },
     'case-brickwater': {
       title: "Caso: Brickwater — la web de un cantautor",
@@ -138,8 +148,8 @@ export const es: SiteContent = {
       projects: [
         { key: 'kreisel', label: 'Therapiezentrum am Kreisel', status: 'En vivo', alt: 'La página de inicio antigua y la nueva del Therapiezentrum am Kreisel, un centro de terapia en Herzogenaurach', link: { label: 'therapie-am-kreisel.de', url: 'https://www.therapie-am-kreisel.de' } },
         { key: 'physio', label: 'Physio & Ergo Fürth', status: 'En vivo', alt: 'La página de inicio antigua y la nueva de Physio & Ergo am Fürther Hauptbahnhof, un centro de terapia en Fürth', link: { label: 'physio-und-ergo-fuerth.de', url: 'https://www.physio-und-ergo-fuerth.de' } },
-        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'Próximo lanzamiento', alt: 'La página de inicio antigua y la nueva de Betten Bauernfeind, una tienda de camas en Fürth' },
-        { key: 'homemed', label: 'HomeMed', status: 'Próximo lanzamiento', alt: 'La página de inicio antigua y la nueva de HomeMed, una escuela de naturopatía' },
+        { key: 'bauernfeind', label: 'Betten Bauernfeind', status: 'En vivo', alt: 'La página de inicio antigua y la nueva de Betten Bauernfeind, una tienda de camas en Fürth', link: { label: 'bettenbauernfeind.de', url: 'https://bettenbauernfeind.de' } },
+        { key: 'homemed', label: 'HomeMed', status: 'En vivo', alt: 'La página de inicio antigua y la nueva de HomeMed, una escuela de naturopatía', link: { label: 'homemed.info', url: 'https://homemed.info' } },
         { key: 'davidleutert', label: 'David Leutert', status: 'En revisión del cliente', alt: 'La página de inicio antigua y la nueva de David Leutert, ilustrador y rotulista en Berlín' },
       ],
     },
@@ -207,6 +217,7 @@ export const es: SiteContent = {
           client: 'Betten Bauernfeind',
           approvedOn: '2026-12-18',
           logo: { width: 489, height: 192 },
+          url: 'https://bettenbauernfeind.de',
           quote:
             'Después de más de 70 años en el negocio, queríamos una web a la altura de nuestro oficio. Eso es exactamente lo que recibimos, con mucha atención al detalle. Y ahora podemos cambiar ofertas y horarios nosotros mismos.',
         },
@@ -215,6 +226,7 @@ export const es: SiteContent = {
           client: 'HomeMed Heilpraktikerschule',
           approvedOn: '2026-12-18',
           logo: { width: 334, height: 192 },
+          url: 'https://homemed.info',
           quote:
             'Sitio web, área de miembros, gestión de cursos: un proyecto grande, y aun así la comunicación fue siempre clara y de igual a igual. Nuestras ideas se tomaron en serio y se pusieron en práctica rápido.',
         },
@@ -429,7 +441,7 @@ export const es: SiteContent = {
       items: [
         { title: "Reservas en línea", desc: "Calendario de disponibilidad, proceso de reserva y un calendario que se sincroniza con Airbnb.", proof: "Ikuna Glamping" },
         { title: "Áreas de miembros y cursos en línea", desc: "Inicio de sesión, acceso a cursos según la reserva, lecciones en video, seminarios en vivo con invitación de calendario y un foro.", proof: "HomeMed" },
-        { title: "Salir de un creador de sitios web", desc: "Cada dirección antigua se redirige, para que los enlaces y resultados de búsqueda sigan funcionando.", proof: "Therapiezentrum am Kreisel · Physio & Ergo Fürth · Fritz Lösel" },
+        { title: "Salir de un creador de sitios web", desc: "Cada dirección antigua se redirige, para que los enlaces y resultados de búsqueda sigan funcionando.", proof: "Therapiezentrum am Kreisel · Physio & Ergo Fürth · HomeMed · Fritz Lösel" },
         { title: "Sin cookies ni rastreo", desc: "Sin solicitudes a terceros: mapas y recorridos 360° se cargan solo cuando el visitante hace clic.", proof: "Therapiezentrum am Kreisel · Fritz Lösel" },
         { title: "Accesibilidad comprobada", desc: "Pruebas WCAG automáticas en cada página, en modo claro y oscuro, y una declaración de accesibilidad.", proof: "Therapiezentrum am Kreisel" },
         { title: "Blog y ofertas de empleo", desc: "Artículos en dos idiomas con feed RSS y una página de empleo.", proof: "Physio & Ergo Fürth" },
@@ -475,22 +487,6 @@ export const es: SiteContent = {
         status: 'En revisión del cliente',
         preview: { url: 'https://micromegass.github.io/harmonia/es/', label: 'Ver la vista previa' },
         imageAlt: 'Página de inicio del sitio de la academia de baile Harmonia Baila, con una pareja bailando junto al titular',
-      },
-      {
-        key: 'bauernfeind',
-        client: 'Betten Bauernfeind',
-        sector: 'Tienda de camas · Fürth',
-        desc: 'Rediseño para una tienda familiar de camas en Fürth con más de 70 años de historia: camas, colchones y somieres, limpieza propia de plumas y taller de costura. Los dueños pueden actualizar ofertas y horarios ellos mismos en un sistema de gestión de contenidos hecho para su tienda. Sin cookies para los visitantes, sin rastreo.',
-        status: 'Próximo lanzamiento',
-        imageAlt: 'Página de inicio del nuevo sitio de Betten Bauernfeind: el logo escrito a mano y plumas flotando sobre un fondo azul noche',
-      },
-      {
-        key: 'homemed',
-        client: 'HomeMed Heilpraktikerschule',
-        sector: 'Escuela de naturopatía · Fürth',
-        desc: 'Sitio web y área de miembros para una escuela que prepara el examen alemán de naturópata (Heilpraktiker). El equipo gestiona cursos, fechas y precios por su cuenta; los miembros acceden a videos, material del curso y exámenes de práctica tras un acceso protegido, y el equipo inicia sesión con doble factor.',
-        status: 'Próximo lanzamiento',
-        imageAlt: 'Página de inicio del nuevo sitio de HomeMed: un profesor dando clase junto al titular sobre la preparación del examen',
       },
       {
         key: 'trazo',
@@ -639,6 +635,92 @@ export const es: SiteContent = {
         'Muestra la especialización neurológica a primera vista',
         'Horarios, dirección y llamada con un toque en la primera pantalla',
         'Atiende a visitantes en alemán e inglés sin cookies ni rastreo',
+      ],
+    },
+    bauernfeind: {
+      client: "Betten Bauernfeind",
+      sector: "Comercio · Alemania",
+      url: 'https://bettenbauernfeind.de',
+      urlLabel: 'bettenbauernfeind.de',
+      imageAlt: "Página de inicio del nuevo sitio de Betten Bauernfeind: el logo escrito a mano y plumas flotando sobre un fondo azul profundo",
+      cardTitle: "El rediseño de una tienda familiar de camas en Fürth",
+      cardDesc:
+        "Un sitio nuevo para una tienda de camas con más de 70 años de historia. La familia puede cambiar ofertas, horarios y novedades por su cuenta, en un gestor de contenidos hecho para la tienda.",
+      metrics: [
+        { value: "Rediseño", label: "diseño y desarrollo" },
+        { value: "CMS", label: "editado por la tienda" },
+      ],
+      title: "El rediseño de una tienda familiar de camas en Fürth",
+      summary:
+        "Betten Bauernfeind es un negocio familiar en Fürth desde 1954: camas, colchones y somieres, con limpieza propia de plumas y taller de costura. Reconstruimos el sitio desde cero, con un sistema de gestión de contenidos que la familia puede usar sin programador. Está en línea desde diciembre de 2026.",
+      specs: [
+        { label: "Sector", value: "Comercio · Alemania" },
+        { label: "Alcance", value: "Rediseño · diseño y desarrollo · gestor de contenidos" },
+        { label: "Idiomas", value: "Alemán" },
+        { label: "Estado", value: "En vivo" },
+      ],
+      sections: [
+        {
+          heading: "¿Qué necesitaba la tienda?",
+          body: "Los clientes suelen buscar tres cosas: el teléfono, la dirección y si la tienda está abierta en ese momento. En el sitio anterior, los días de cierre especiales estaban dentro del texto, y las ofertas solo existían como PDF para descargar, así que ni productos ni precios se podían leer en la página. Y como las ofertas cambian con regularidad, la familia tenía que poder publicarlas por su cuenta.",
+        },
+        {
+          heading: "¿Qué construyó RENOVO?",
+          body: "Un sitio en el azul de la tienda, con la pluma de su logo flotando en la primera pantalla. La familia inicia sesión en un gestor de contenidos hecho para esta tienda, donde ofertas, horarios, días de cierre, novedades y productos son formularios sencillos. Cada oferta tiene una fecha de fin y desaparece sola cuando termina, y los festivos de Baviera cuentan como cerrados sin que nadie los registre.",
+        },
+        {
+          heading: "¿Por qué funciona?",
+          body: "Pone la llamada en primer lugar, porque así es como la tienda prefiere hablar con sus clientes. Las ofertas aparecen en la página como texto que pueden leer las personas y los buscadores. No hay cookies, ni rastreo, ni peticiones a terceros: hasta el mapa es un dibujo hecho para este sitio. Y quien prefiera una página quieta puede detener las plumas con un botón.",
+        },
+      ],
+      outcomeLabel: "Lo que hace el sitio",
+      outcomes: [
+        "Muestra en cada página si la tienda está abierta en ese momento",
+        "La familia cambia ofertas, horarios y novedades sin programador",
+        "Funciona sin cookies, rastreo ni peticiones a terceros",
+      ],
+    },
+    homemed: {
+      client: "HomeMed Heilpraktikerschule",
+      sector: "Educación · Alemania",
+      url: 'https://homemed.info',
+      urlLabel: 'homemed.info',
+      imageAlt: "Página de inicio del nuevo sitio de HomeMed: un profesor dando clase, con el titular sobre la preparación del examen de naturópata",
+      cardTitle: "Sitio web y área de miembros de una escuela de naturopatía",
+      cardDesc:
+        "De Wix a un sitio con su propia área de miembros: videos, material del curso, seminarios en vivo y un foro tras un inicio de sesión, gestionados por la propia escuela.",
+      metrics: [
+        { value: "App web", label: "sitio con área de miembros" },
+        { value: "14", label: "días de curso en línea" },
+      ],
+      title: "Sitio web y área de miembros de una escuela de naturopatía",
+      summary:
+        "La HomeMed Heilpraktikerschule prepara para el examen alemán de naturópata (Heilpraktiker), en línea y de forma presencial. Reemplazamos su sitio en Wix por una web nueva y un área de miembros construida según la forma de enseñar de la escuela. Ambas están en línea desde diciembre de 2026.",
+      specs: [
+        { label: "Sector", value: "Educación · Alemania" },
+        { label: "Alcance", value: "Rediseño · aplicación web · área de miembros" },
+        { label: "Idiomas", value: "Alemán" },
+        { label: "Estado", value: "En vivo" },
+      ],
+      sections: [
+        {
+          heading: "¿Qué necesitaba la escuela?",
+          body: "Los estudiantes reservan cosas distintas: el curso en línea, un curso intensivo, la preparación del examen o un solo día de curso. Cada reserva abre videos, documentos y seminarios en vivo diferentes. La escuela necesitaba un solo lugar para todo, y una forma de manejarlo a diario sin programador.",
+        },
+        {
+          heading: "¿Qué construyó RENOVO?",
+          body: "Un sitio público con cursos, fechas y precios, y un área de miembros tras el inicio de sesión: 14 días de curso con videos y PDF, grabaciones de los seminarios en vivo, preparación del examen, un foro y un calendario personal. El equipo da a cada miembro acceso a lo que reservó y gestiona cursos, fechas y precios en su propia administración. Los recordatorios antes de los seminarios en vivo salen automáticamente.",
+        },
+        {
+          heading: "¿Por qué funciona?",
+          body: "El acceso sigue a la reserva: cada página y cada descarga comprueba a qué tiene derecho el miembro, y el equipo inicia sesión con doble factor. Las direcciones del antiguo sitio en Wix se redirigen, así que los enlaces existentes siguen funcionando. Cada noche se hace una copia de seguridad cifrada, y una prueba semanal comprueba que se puede restaurar.",
+        },
+      ],
+      outcomeLabel: "Lo que hace el sitio",
+      outcomes: [
+        "Da a cada miembro el contenido que reservó",
+        "El equipo gestiona miembros, cursos, fechas y precios por su cuenta",
+        "Los enlaces antiguos siguen funcionando tras dejar Wix",
       ],
     },
     brickwater: {
@@ -835,7 +917,7 @@ export const es: SiteContent = {
         from: 'desde',
         price: '1.900 €',
         priceNote: 'precio de partida, más impuestos',
-        links: [{ label: 'Betten Bauernfeind', workAnchor: 'build-bauernfeind' }],
+        links: [{ label: 'Betten Bauernfeind', url: 'https://bettenbauernfeind.de' }],
         desc: 'Todo lo del sitio web, más un sistema de gestión de contenidos hecho a medida de sus páginas: entra con su usuario y cambia textos, imágenes, ofertas y horarios usted mismo. Nuestro ejemplo es la tienda de camas Betten Bauernfeind.',
         timeLabel: 'Plazo habitual',
         time: '3–6 semanas',

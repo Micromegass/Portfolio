@@ -14,6 +14,9 @@ const { locale, service } = Astro.props;
 const c = t(locale);
 const s = c.services[service];
 const others = servicePages.filter((k) => k !== service);
+// Web apps are proven by the two projects with a backend visitors sign in to
+// or book through; the other services by a relaunch and a booking site.
+const proof = service === 'apps' ? (['homemed', 'ikuna'] as const) : (['kreisel', 'ikuna'] as const);
 ---
 
 <Base locale={locale} page={service}>
@@ -77,7 +80,7 @@ const others = servicePages.filter((k) => k !== service);
             <div class="cms__example">
               <h3 class="cms__example-title">{c.cms.exampleTitle}</h3>
               <p>{c.cms.exampleText}</p>
-              <a class="arrow-link" href={`${href('work', locale)}#build-bauernfeind`}>
+              <a class="arrow-link" href={href('case-bauernfeind', locale)}>
                 {c.cms.exampleLink} <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -112,8 +115,7 @@ const others = servicePages.filter((k) => k !== service);
     <div class="wrap">
       <h2 class="proof__title" data-reveal>{c.home.work.title}</h2>
       <div class="cases" data-reveal-group>
-        <CaseCard locale={locale} caseKey="kreisel" />
-        <CaseCard locale={locale} caseKey="ikuna" />
+        {proof.map((key) => <CaseCard locale={locale} caseKey={key} />)}
       </div>
 
       <nav class="next-services" data-reveal aria-label={c.home.services.eyebrow}>

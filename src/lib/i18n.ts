@@ -37,6 +37,8 @@ export type PageKey =
   | 'case-physio'
   | 'case-ikuna'
   | 'case-kreisel'
+  | 'case-bauernfeind'
+  | 'case-homemed'
   | 'case-brickwater'
   | 'about'
   | 'contact'
@@ -83,6 +85,16 @@ export const routes: Record<PageKey, Record<Locale, string>> = {
     de: '/de/projekte/therapiezentrum-am-kreisel/',
     es: '/es/proyectos/therapiezentrum-am-kreisel/',
   },
+  'case-bauernfeind': {
+    en: '/work/betten-bauernfeind/',
+    de: '/de/projekte/betten-bauernfeind/',
+    es: '/es/proyectos/betten-bauernfeind/',
+  },
+  'case-homemed': {
+    en: '/work/homemed/',
+    de: '/de/projekte/homemed/',
+    es: '/es/proyectos/homemed/',
+  },
   'case-brickwater': {
     en: '/work/brickwater/',
     de: '/de/projekte/brickwater/',
@@ -121,8 +133,18 @@ export const ogLocale: Record<Locale, string> = {
 export const servicePages = ['relaunch', 'ai', 'apps'] as const;
 export type ServiceKey = (typeof servicePages)[number];
 
-/** Case studies in reading order; the case page's "next" link follows it. */
-export const caseOrder = ['kreisel', 'physio', 'ikuna', 'brickwater'] as const;
+/**
+ * Case studies in reading order: home and Work list them this way, the case
+ * page's "next" link follows it, and the assistant's knowledge reads it too.
+ */
+export const caseOrder = [
+  'kreisel',
+  'physio',
+  'bauernfeind',
+  'homemed',
+  'ikuna',
+  'brickwater',
+] as const;
 export type CaseKeyOrdered = (typeof caseOrder)[number];
 
 /** The page that holds a case study. */

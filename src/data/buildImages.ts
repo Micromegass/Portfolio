@@ -4,8 +4,6 @@ import fritzloesel from '@/assets/builds/fritzloesel.webp';
 import yosoytattoo from '@/assets/builds/yosoytattoo.webp';
 import harmonia from '@/assets/builds/harmonia.webp';
 import trazo from '@/assets/builds/trazo.webp';
-import bauernfeind from '@/assets/builds/bauernfeind.webp';
-import homemed from '@/assets/builds/homemed.webp';
 import kanbot from '@/assets/builds/kanbot.webp';
 
 /**
@@ -18,8 +16,6 @@ export const buildImages: Record<BuildKey, ImageMetadata> = {
   fritzloesel,
   yosoytattoo,
   harmonia,
-  bauernfeind,
-  homemed,
   trazo,
   kanbot,
 };
