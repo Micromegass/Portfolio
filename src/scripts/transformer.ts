@@ -355,7 +355,10 @@ function run({ canvas, fallback, frame, slider }: Options): (pair: Pair) => void
 
       const makeTex = (src: CanvasImageSource) => {
         const t = new THREE.Texture(src as TexImageSource);
-        t.colorSpace = THREE.SRGBColorSpace;
+        // Deliberately not tagged sRGB: the GPU would decode the texture to
+        // linear, and this shader writes straight to the canvas without
+        // encoding back, which showed every client's colours far too dark.
+        // Untagged, it blends in display space, like the 2D composite.
         t.minFilter = THREE.LinearFilter;
         t.generateMipmaps = false;
         t.needsUpdate = true;
