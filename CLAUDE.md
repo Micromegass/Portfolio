@@ -2,6 +2,32 @@
 
 Trilingual (EN/DE/ES) static marketing site for **RENOVO**, a one-person AI-first web studio run by Axel Braunschweiger. The site sells services, not a personal story: website relaunches, websites with a built-in AI assistant, and web apps with real backends. Primary conversion goal is the **free website review** lead magnet. Approved plan: `~/.claude/plans/personal-portfolio-project-temporal-bengio.md`.
 
+## Status and next steps (2026-12-29)
+
+**Live:** https://micromegass.github.io/Portfolio/ (GitHub Pages, noindex on purpose). Every push to `main` deploys it. The site is complete in EN/DE/ES with six case studies and six current builds; no feature is half-finished. The chat assistant is built but its worker has never been deployed, so the live site has no chat widget.
+
+**Next, in this order:**
+
+1. **Deploy the assistant worker** (`backend/README.md`). First run a `vibe-security` audit: the last one on record covers up to `0d60e07` (2026-12-17), so the worker hardening, the website check in the hero and the references section are not covered. Check `CHAT_MODEL` in `backend/wrangler.toml` against the current models. Then create and bind the `RATE` KV namespace (required, the worker refuses every request without it), set the Console spend limit, deploy, and set the Actions variable `PUBLIC_CHAT_ENDPOINT`.
+2. **Fill the legal placeholders** (`grep -rn TODO-CONTENT src`): street address, phone, VAT ID, hosting provider, business email. They show as bracketed text on the live legal pages in all three languages. Waiting for Axel.
+3. **Move to `renovostudio.com`:** real hosting (Cloudflare Pages or Vercel), then drop `GITHUB_PAGES=true` so noindex goes, and add OG images. On 2026-12-29 the domain sat on GoDaddy nameservers and served no page, but it has a Microsoft 365 mail record: **keep the MX record** when DNS changes, and ask Axel whether a mailbox exists that can replace the gmail address (`studio.email` in `src/lib/i18n.ts`, plus the legal texts).
+4. **Client projects on their way:** Fritz Lösel and Yo Soy Tattoo are ready to launch (Yo Soy Tattoo would be the first live reference for the AI-assistant service), David Leutert and Harmonia Baila are in client review. When one goes live, follow the checklist below. Kanbot gets a link once it has a public URL.
+
+**Known and accepted:** 4 moderate `css-what` advisories (build-time only, the fix needs a breaking upgrade).
+
+## When a client project goes live
+
+Done twice on 2026-12-28 (commit `1e99749` shows every file involved).
+
+1. Check the client's site from outside first: 200 without a password, no noindex, http and www redirect. Nothing is called live before that.
+2. Case study: text and meta in `src/data/{en,de,es}.ts`, `CaseKey` in `types.ts`, image in `src/assets/cases/` and `caseImages.ts`, page key, three slugs and `caseOrder` in `src/lib/i18n.ts`. Home, Work, the router and the assistant's knowledge follow from `caseOrder`.
+3. Remove the project from `work.builds`, `BuildKey`, `buildImages.ts` and `src/assets/builds/`.
+4. If it is in the hero switcher: status, link and a fresh "after" screenshot (1600×900, `public/images/relaunch/<key>-after.webp`). If it has a reference: its `url`.
+5. Search all three languages for the project's name and for "Launching soon" / "Startet in Kürze" / "Próximo lanzamiento"; pricing, FAQ and service pages mention projects too.
+6. `npm run knowledge` and `npm test` in `backend/`, then `npm run check`, build, and the Playwright + axe pass.
+
+Facts come from the client's repo. No people's names, no member numbers, no results the client has not confirmed.
+
 ## Positioning & voice
 
 - Studio brand, not a personal portfolio. Wordmark `RENOVO` + `AI Web Studio`; Axel appears only on the Studio page (`/studio/`) and in legal pages.
@@ -14,7 +40,7 @@ Trilingual (EN/DE/ES) static marketing site for **RENOVO**, a one-person AI-firs
 ## Scope discipline — what we may promise
 
 - **AI assistant claim is deliberately limited**: we build *new websites that ship with* a chat assistant trained on the client's own content. We do **not** promise retrofitting assistants into arbitrary existing sites, lead qualification, or booking automation. Do not inflate this claim — Axel set this boundary explicitly.
-- **Prices are published as a ladder** (`/pricing/`, since 2026-08-30; ladder set by Axel on 2026-12-18): **Website** up to six pages, frontend only, **€1,200 fixed** (like Kreisel and Physio); **Website with content management from €1,900** (like Betten Bauernfeind); **Web app from €4,900** (with a "let's talk" CTA — Axel picked the figure). Care €39/month **including hosting**; Hosting shown as a rough estimate ("about €10–15", €15–25 with CMS/backend). A tier's `from` field marks a **starting price**: it renders a small "from/ab/desde" prefix, leads to the conversation CTA, becomes `minPrice` (not `price`) in the Offer JSON-LD, and reaches the assistant as "a starting price, not a quote". **Online shops and AI-assistant sites still have no price** (`pricing.tiersNote`). No blog. Contact is email only.
+- **Prices are published as a ladder** (`/pricing/`, since 2026-08-30; ladder set by Axel on 2026-12-18): **Website** up to six pages, frontend only, **€1,200 fixed** (like Kreisel and Physio); **Website with content management from €1,900** (like Betten Bauernfeind); **Web app from €4,900** (with a "let's talk" CTA — Axel picked the figure). Care €39/month **including hosting**; Hosting shown as a rough estimate ("about €10–15", €15–25 with CMS/backend). A tier's `from` field marks a **starting price**: it renders a small "from/ab/desde" prefix, leads to the conversation CTA, becomes `minPrice` (not `price`) in the Offer JSON-LD, and reaches the assistant as "a starting price, not a quote". **Online shops and AI-assistant sites still have no price** (`pricing.tiersNote`). No blog. Contact is email or WhatsApp; there is no contact form.
 
 ## Design system — dark studio
 
@@ -68,16 +94,14 @@ Written to current German law: Impressum cites **§ 5 DDG** and **§ 18(2) MStV*
 
 ## Verification (Lighthouse is currently unreliable here)
 
-The local Lighthouse CLI returns `NO_FCP` for every URL including `example.com` — the tool is broken in this environment, not the site. Verify with Playwright instead: CPU-throttle 4x via CDP, read `first-contentful-paint` / `layout-shift` / `longtask` from the performance timeline, and run `axe-core` for WCAG A/AA. Last run (2026-12-17): **0 axe violations** on 14 pages × 2 themes in 3 languages, CLS ≤ 0.007, no JS errors; switcher passes in chromium/webkit/firefox incl. reduced motion; scroll at 4× throttle: 2 frames over 33ms (was ~27). Playwright is **not** a project dependency — install it in the scratchpad (`npm i playwright @axe-core/playwright`); `npm uninstall` prunes stray copies from the project.
+The local Lighthouse CLI returns `NO_FCP` for every URL including `example.com` — the tool is broken in this environment, not the site. Verify with Playwright instead: CPU-throttle 4x via CDP, read `first-contentful-paint` / `layout-shift` / `longtask` from the performance timeline, and run `axe-core` for WCAG A/AA. Last run (2026-12-28, Chromium): **0 axe violations** on 42 page views (7 pages × 3 languages × 2 themes), no JS errors, no overflow at 320/390/768, no broken internal links. Last cross-browser and performance run (2026-12-17): switcher passes in chromium/webkit/firefox incl. reduced motion, CLS ≤ 0.007, scroll at 4× throttle 2 frames over 33ms. Playwright is **not** a project dependency — install it in the scratchpad (`npm i playwright @axe-core/playwright`); `npm uninstall` prunes stray copies from the project. Astro allows one `astro preview` per project and an old one may still hold port 4990, so serve `dist/` with a small static server on another port, and check first that it answers 200 for the pages under test.
 
 ## Running it (cold-start quickstart)
 
 - **Site:** `npm install`, then `npm run dev` (Astro dev). `npm run build` → `dist/`; `npm run preview` serves the build; `npm run check` is `astro check` (must stay 0/0/0). Port 4321 is usually taken by Axel's other project — pass `--port 4980` (and preview `--port 4990`) if it clashes.
 - **Env:** copy `.env.example` → `.env`. `PUBLIC_PSI_KEY` (optional) makes the website check reliable; `PUBLIC_CHAT_ENDPOINT` (the worker URL) is what switches the chat widget on. Both are public by design. Leaving `PUBLIC_CHAT_ENDPOINT` empty is the correct default until the worker is deployed — an unset endpoint omits the widget entirely.
 - **Assistant backend:** in `backend/`, `npm install` then `npm run dev` (regenerates the knowledge base and runs `wrangler dev`). Deploy steps and cost notes are in `backend/README.md`. Regenerate grounding after any copy change: `npm run knowledge` (in `backend/`, or `node scripts/build-knowledge.mjs` from the root).
-- **Verify** with Playwright + axe-core, not local Lighthouse (see below). Playwright is installed; `@axe-core/playwright` installs into the scratchpad and is imported by absolute path in throwaway test scripts — it is not a project dependency.
-- **State on handoff (2026-12-28):** everything is pushed to `main` and live on GitHub Pages, including the worker hardening `9975645` (the worker itself is still undeployed, so there is no chat widget). Betten Bauernfeind and HomeMed are live case studies. Nothing is half-finished in the tree.
-- **Earlier (2026-12-17):** Dependencies updated the same day (Astro 7.1.3 → 7.5.2 etc.) to clear Critical/High advisories; 4 moderate `css-what` advisories remain (build-time only, fix needs a breaking upgrade). Before that: live site (GitHub Pages, noindex) serves everything except the chat widget, which stays dormant until Axel deploys the worker. Nothing is half-finished in the tree.
+- **Verify** with Playwright + axe-core, not local Lighthouse (see above). Playwright is installed; `@axe-core/playwright` installs into the scratchpad and is imported by absolute path in throwaway test scripts — it is not a project dependency.
 
 ## Decisions log
 
@@ -119,11 +143,3 @@ The local Lighthouse CLI returns `NO_FCP` for every URL including `example.com` 
 - 2026-12-28: **Betten Bauernfeind and HomeMed went live and became case studies five and six** (`/work/betten-bauernfeind/`, `/work/homemed/`; bettenbauernfeind.de since 2026-12-28, homemed.info since 2026-12-22, both checked from outside). `caseOrder` is kreisel, physio, bauernfeind, homemed, ikuna, brickwater; home, Work, the router and `build-knowledge.mjs` now all read that one list, so a new case needs its data, image, route and `caseOrder` entry only. Removed from `work.builds`; linked from switcher, references, pricing and the relaunch page; "after" screenshots re-captured from the live sites. The web-apps page shows HomeMed instead of Kreisel as proof. Facts come from the client repos: no people's names, no member numbers, no results claimed. `workAnchor` on pricing links was removed (nothing unpublished is linked there any more).
 - 2026-12-17: Thin magenta hairline under the header (1px, accent at 80%) in both themes, always visible — Axel's request.
 - 2026-12-17: Case-study outcomes list fixed to `--on-contrast-mute` (was 2.7:1 on the contrast box in every case page).
-
-## Roadmap
-
-1. ✅ Strategy, concept, full trilingual build, deploy
-2. ✅ Betten Bauernfeind and HomeMed live as case studies (2026-12-28). Give Kanbot its link once public.
-3. Fill `TODO-CONTENT`: lab project links, Impressum data, final domain + email
-4. Deploy the assistant worker (`backend/README.md`): create and bind the `RATE` KV namespace (**required** — without it the worker refuses every request), set the Console spend limit, then set `PUBLIC_CHAT_ENDPOINT`
-5. Then: real domain + hosting (Cloudflare Pages/Vercel), flip noindex, OG images, first real AI-assistant reference project
